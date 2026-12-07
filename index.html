@@ -2,13 +2,15 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
 <title>Glaze Studio</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+
 * {
   box-sizing: border-box;
 }
@@ -23,6 +25,7 @@ body {
 header {
   background: #e2e9dc;
   padding: 24px;
+  border-bottom: 1px solid #d4ddce;
 }
 
 h1, h2 {
@@ -53,7 +56,8 @@ input, select, textarea {
 }
 
 textarea {
-  min-height: 85px;
+  min-height: 90px;
+  resize: vertical;
 }
 
 label {
@@ -87,6 +91,14 @@ button:disabled {
   cursor: wait;
 }
 
+button.link {
+  background: transparent;
+  color: #64785d;
+  border: 0;
+  padding: 4px 0;
+  text-decoration: underline;
+}
+
 .card {
   background: white;
   border: 1px solid #ddd;
@@ -99,7 +111,8 @@ button:disabled {
 .grid {
   display: grid;
   grid-template-columns:
-    repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    repeat(auto-fit,
+    minmax(min(100%, 280px), 1fr));
   gap: 14px;
 }
 
@@ -116,17 +129,18 @@ nav {
   display: flex;
   justify-content: center;
   border-top: 1px solid #ddd;
-  padding: 8px 3px max(8px, env(safe-area-inset-bottom));
-  z-index: 2;
+  padding: 8px 3px
+    max(8px, env(safe-area-inset-bottom));
+  z-index: 10;
 }
 
 nav button {
   flex: 1;
-  max-width: 180px;
+  max-width: 160px;
   background: white;
   color: #354638;
   border: 0;
-  font-size: 12px;
+  font-size: 11px;
   padding: 8px 2px;
 }
 
@@ -137,6 +151,7 @@ nav button.active {
 nav span {
   display: block;
   font-size: 24px;
+  margin-bottom: 3px;
 }
 
 .photos {
@@ -231,7 +246,8 @@ fieldset {
 #existingPhotos {
   display: grid;
   grid-template-columns:
-    repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+    repeat(auto-fit,
+    minmax(min(100%, 130px), 1fr));
   gap: 10px;
 }
 
@@ -258,13 +274,101 @@ fieldset {
 #globalMessage {
   max-width: 1000px;
   margin: auto;
-  padding: 0 18px;
+  padding: 12px 18px 0;
   overflow-wrap: anywhere;
 }
 
 a {
   color: #354638;
 }
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e2e9dc;
+  flex-shrink: 0;
+}
+
+.avatar.large {
+  width: 110px;
+  height: 110px;
+}
+
+.avatar.small {
+  width: 36px;
+  height: 36px;
+}
+
+.avatar-placeholder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #64785d;
+  font-family: Georgia, serif;
+  font-size: 25px;
+}
+
+.avatar-placeholder.large {
+  font-size: 42px;
+}
+
+.avatar-placeholder.small {
+  font-size: 16px;
+}
+
+.profile-center {
+  text-align: center;
+}
+
+.profile-center h2,
+.profile-center h3 {
+  margin-bottom: 8px;
+}
+
+.profile-center p {
+  line-height: 1.5;
+}
+
+.bio {
+  white-space: pre-wrap;
+}
+
+.person-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.person-row h3 {
+  margin: 4px 0;
+}
+
+.person-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.person-card button {
+  width: 100%;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 10px 0;
+}
+
+.author button {
+  text-align: left;
+}
+
+.full {
+  width: 100%;
+}
+
 </style>
 </head>
 
@@ -282,7 +386,7 @@ a {
 
 <main>
 
-<!-- COMMUNITY-GALERIE -->
+<!-- ENTDECKEN -->
 
 <section id="gallery">
 
@@ -296,7 +400,6 @@ a {
   </select>
 
   <p id="galleryStatus" role="status"></p>
-
   <div id="galleryGrid" class="grid"></div>
 
 </section>
@@ -308,10 +411,9 @@ a {
   <h2>Glasurbibliothek</h2>
 
   <input id="search"
-    aria-label="Glasuren suchen"
     placeholder="Name, Hersteller oder Nummer">
 
-  <select id="brand" aria-label="Hersteller">
+  <select id="brand">
     <option value="">Alle Hersteller</option>
   </select>
 
@@ -354,7 +456,9 @@ a {
 
 <section id="add" hidden>
 
-  <h2 id="editorTitle">Kombination hinzufügen</h2>
+  <h2 id="editorTitle">
+    Kombination hinzufügen
+  </h2>
 
   <div id="loginNotice" class="card">
     Bitte melde dich zuerst unter Profil an.
@@ -366,7 +470,8 @@ a {
 
       <label>
         Name der Kombination
-        <input name="title" required maxlength="150">
+        <input name="title"
+          required maxlength="150">
       </label>
 
       <h3>Glasurschichten (von unten nach oben)</h3>
@@ -380,8 +485,8 @@ a {
       </button>
 
       <p class="muted">
-        Fehlt eine Glasur?
-        Ergänze sie unter Glasuren.
+        Fehlende Glasuren kannst du
+        unter Glasuren ergänzen.
       </p>
 
       <label>
@@ -418,8 +523,7 @@ a {
         <h3>Bestehende Fotos</h3>
 
         <p class="muted">
-          Entfernte Fotos werden erst beim
-          Speichern endgültig gelöscht.
+          Fotos werden erst beim Speichern entfernt.
         </p>
 
         <div id="existingPhotos"></div>
@@ -428,8 +532,7 @@ a {
 
       <label>
         Neue Fotos (insgesamt maximal 5)
-        <input id="files"
-          type="file"
+        <input id="files" type="file"
           accept="image/jpeg,image/png,image/webp"
           multiple>
       </label>
@@ -439,13 +542,11 @@ a {
       <p class="muted">
         Maximal 5 MB pro Foto.
         Fotos und Angaben werden öffentlich.
-        Lade nur eigene Bilder ohne private
-        Informationen hoch.
       </p>
 
       <label>
-        <input style="width:auto"
-          type="checkbox" required>
+        <input type="checkbox"
+          style="width:auto" required>
         Ich darf diese Fotos veröffentlichen
         und möchte den Beitrag öffentlich teilen.
       </label>
@@ -458,8 +559,7 @@ a {
 
         <button type="button"
           id="cancelEdit"
-          class="secondary"
-          hidden>
+          class="secondary" hidden>
           Abbrechen
         </button>
 
@@ -473,6 +573,42 @@ a {
 
 </section>
 
+<!-- COMMUNITY -->
+
+<section id="community" hidden>
+
+  <h2>Community</h2>
+
+  <p>Entdecke andere kreative Töpfer.</p>
+
+  <input id="peopleSearch"
+    placeholder="Benutzername oder Wohnort suchen">
+
+  <p id="communityStatus" role="status"></p>
+
+  <div id="peopleGrid" class="grid"></div>
+
+</section>
+
+<!-- ÖFFENTLICHES PROFIL -->
+
+<section id="publicProfile" hidden>
+
+  <button id="backCommunity"
+    class="secondary">
+    ← Zur Community
+  </button>
+
+  <div id="publicProfileCard"></div>
+
+  <h2>Glasurkombinationen</h2>
+
+  <p id="publicStatus" role="status"></p>
+
+  <div id="publicGrid" class="grid"></div>
+
+</section>
+
 <!-- FAVORITEN -->
 
 <section id="favorites" hidden>
@@ -483,8 +619,7 @@ a {
 
   <div id="favoriteNotice" class="card" hidden>
 
-    Bitte melde dich an, um deine Favoriten
-    zu speichern und anzuschauen.
+    Bitte melde dich an.
 
     <button id="favoriteLogin">
       Zum Profil
@@ -498,7 +633,7 @@ a {
 
 </section>
 
-<!-- BENUTZERPROFIL -->
+<!-- EIGENES PROFIL -->
 
 <section id="profile" hidden>
 
@@ -507,6 +642,7 @@ a {
   <div id="authForm" class="card">
 
     <h3>Willkommen bei Glaze Studio</h3>
+
     <p>Werde Teil unserer Töpfer-Community.</p>
 
     <label>
@@ -519,8 +655,7 @@ a {
     <label>
       E-Mail-Adresse
       <input id="email"
-        type="email"
-        autocomplete="email">
+        type="email" autocomplete="email">
     </label>
 
     <label>
@@ -530,9 +665,12 @@ a {
         autocomplete="current-password">
     </label>
 
-    <button id="login">Anmelden</button>
+    <button id="login" class="full">
+      Anmelden
+    </button>
 
-    <button id="register" class="secondary">
+    <button id="register"
+      class="secondary full">
       Konto erstellen
     </button>
 
@@ -542,7 +680,7 @@ a {
 
     <div class="card">
 
-      <h3 id="userName"></h3>
+      <div id="myProfileCard"></div>
 
       <p id="userEmail" class="muted"></p>
 
@@ -560,11 +698,24 @@ a {
 
       </div>
 
-      <button id="openFavorites" class="secondary">
+      <button id="editProfileButton"
+        class="full">
+        Profil bearbeiten
+      </button>
+
+      <button id="viewMyProfile"
+        class="secondary full">
+        Öffentliches Profil ansehen
+      </button>
+
+      <button id="openFavorites"
+        class="secondary">
         Meine Favoriten
       </button>
 
-      <button id="logout">Abmelden</button>
+      <button id="logout">
+        Abmelden
+      </button>
 
     </div>
 
@@ -581,6 +732,89 @@ a {
   </div>
 
   <p id="authMessage" role="status"></p>
+
+</section>
+
+<!-- PROFIL BEARBEITEN -->
+
+<section id="editProfile" hidden>
+
+  <h2>Profil bearbeiten</h2>
+
+  <form id="profileForm" class="card">
+
+    <fieldset id="profileFields">
+
+      <div id="avatarPreview"
+        class="profile-center"></div>
+
+      <label>
+        Neues Profilbild
+        <input id="avatarFile"
+          type="file"
+          accept="image/jpeg,image/png,image/webp">
+      </label>
+
+      <p class="muted">
+        JPG, PNG oder WebP. Maximal 2 MB.
+      </p>
+
+      <button type="button"
+        id="removeAvatar"
+        class="danger">
+        Profilbild entfernen
+      </button>
+
+      <label>
+        Benutzername
+        <input name="username"
+          required maxlength="100">
+      </label>
+
+      <label>
+        Über mich
+        <textarea name="bio"
+          maxlength="1000"
+          placeholder="Erzähle etwas über dich und deine Keramik."></textarea>
+      </label>
+
+      <label>
+        Wohnort (freiwillig)
+        <input name="location"
+          maxlength="100"
+          placeholder="z. B. Schweiz">
+      </label>
+
+      <label>
+        Instagram (freiwillig)
+        <input name="instagram"
+          maxlength="31"
+          placeholder="@benutzername">
+      </label>
+
+      <p class="muted">
+        Diese Profilangaben sind öffentlich.
+        Verwende keine private Adresse,
+        Telefonnummer oder E-Mail-Adresse.
+      </p>
+
+      <div class="actions">
+
+        <button>Profil speichern</button>
+
+        <button type="button"
+          id="cancelProfile"
+          class="secondary">
+          Abbrechen
+        </button>
+
+      </div>
+
+    </fieldset>
+
+  </form>
+
+  <p id="profileMessage" role="status"></p>
 
 </section>
 
@@ -602,7 +836,12 @@ a {
 
   <button data-page="add">
     <span>＋</span>
-    Hinzufügen
+    Neu
+  </button>
+
+  <button data-page="community">
+    <span>♧</span>
+    Community
   </button>
 
   <button data-page="favorites">
@@ -621,32 +860,45 @@ a {
 
 'use strict';
 
-const $ = id => document.getElementById(id);
+// SUPABASE VERBINDUNG
+
+const db = window.supabase.createClient(
+  'https://fgmvaabvreanhessomkc.supabase.co',
+  'sb_publishable_qk7llPaddRku0OMxms1xog_n-Xt69oD'
+);
 
 const URL_APP =
   'https://sylvanthepotter.github.io/Glaze-Studio/';
 
 const bucket = 'glaze-photos';
+const avatarBucket = 'avatars';
 
-let db;
+const $ = id => document.getElementById(id);
+
 let user = null;
+let myProfile = null;
+let profiles = new Map();
 let glazes = [];
-
-let authVersion = 0;
-let galleryRequest = 0;
-let favoriteRequest = 0;
-let ownRequest = 0;
 
 let favoriteIds = new Set();
 let favoritesReady = false;
-
-const pendingFavorites = new Set();
+let pendingFavorites = new Set();
 
 let editingId = null;
 let originalPhotos = [];
 let keptPhotos = [];
-let saving = false;
-let deleting = false;
+
+let removeCurrentAvatar = false;
+let avatarPreviewUrl = null;
+
+let publicUserId = null;
+let currentPage = 'gallery';
+
+let busy = false;
+let authVersion = 0;
+let profileRequest = 0;
+
+const requests = {};
 
 const combinationSelect = `
   id,
@@ -669,20 +921,17 @@ const combinationSelect = `
 
 // HILFSFUNKTIONEN
 
-function msg(id, s, error = false) {
+function check(result) {
+  if (result.error) throw result.error;
+  return result.data;
+}
 
-  $(id).textContent = s;
+function msg(id, text, error = false) {
+  $(id).textContent = text;
   $(id).classList.toggle('error', error);
 }
 
-function check(r) {
-
-  if (r.error) throw r.error;
-  return r.data;
-}
-
 function node(tag, text, cls) {
-
   const e = document.createElement(tag);
 
   if (text != null) e.textContent = text;
@@ -692,45 +941,102 @@ function node(tag, text, cls) {
 }
 
 function button(text, cls, action) {
-
   const b = node('button', text, cls);
-
   b.type = 'button';
   b.onclick = action;
-
   return b;
 }
 
-function photoUrl(path) {
-
+function publicUrl(bucketName, path) {
   return db.storage
-    .from(bucket)
+    .from(bucketName)
     .getPublicUrl(path)
     .data.publicUrl;
 }
 
-function setMutationBusy() {
+function setBusy(value) {
+  busy = value;
 
-  const busy = saving || deleting;
-
-  $('comboFields').disabled = busy;
-  $('logout').disabled = busy;
-  $('newCombination').disabled = busy;
+  $('comboFields').disabled = value;
+  $('profileFields').disabled = value;
+  $('logout').disabled = value;
+  $('newCombination').disabled = value;
+  $('editProfileButton').disabled = value;
 
   document.querySelectorAll('.owner-action')
-    .forEach(b => b.disabled = busy);
+    .forEach(b => b.disabled = value);
+}
+
+async function allRows(makeQuery, size = 100) {
+  const result = [];
+
+  for (let offset = 0; ; offset += size) {
+    const rows = check(await makeQuery()
+      .range(offset, offset + size - 1));
+
+    result.push(...rows);
+
+    if (rows.length < size) break;
+  }
+
+  return result;
+}
+
+function validImage(file, maxMB) {
+  return [
+    'image/jpeg',
+    'image/png',
+    'image/webp'
+  ].includes(file.type)
+    && file.size <= maxMB * 1024 * 1024
+    && file.size > 0;
+}
+
+function imageExtension(file) {
+  return {
+    'image/jpeg': 'jpg',
+    'image/png': 'png',
+    'image/webp': 'webp'
+  }[file.type];
+}
+
+async function removeFiles(
+  bucketName, paths, uid, combinationId = null
+) {
+  const prefix = uid + '/' +
+    (combinationId ? combinationId + '/' : '');
+
+  const unique = [...new Set(paths)];
+
+  if (unique.some(p => !p.startsWith(prefix))) {
+    throw Error('Unerwarteter Dateipfad.');
+  }
+
+  if (!unique.length) return;
+
+  check(await db.storage
+    .from(bucketName)
+    .remove(unique));
 }
 
 // NAVIGATION
 
 function page(id) {
 
+  if (busy && id !== currentPage) return;
+
+  currentPage = id;
+
   document.querySelectorAll('main section')
     .forEach(s => s.hidden = s.id !== id);
 
+  const active =
+    id === 'publicProfile' ? 'community' :
+    id === 'editProfile' ? 'profile' : id;
+
   document.querySelectorAll('nav button')
     .forEach(b => b.classList.toggle(
-      'active', b.dataset.page === id
+      'active', b.dataset.page === active
     ));
 
   if (id === 'favorites') {
@@ -738,7 +1044,12 @@ function page(id) {
   }
 
   if (id === 'profile' && user) {
+    renderMyProfile();
     loadOwnCombinations();
+  }
+
+  if (id === 'community') {
+    refreshCommunity();
   }
 
   window.scrollTo(0, 0);
@@ -746,7 +1057,6 @@ function page(id) {
 
 document.querySelectorAll('nav button')
   .forEach(b => {
-
     b.onclick = () => page(b.dataset.page);
   });
 
@@ -756,19 +1066,21 @@ $('favoriteLogin').onclick =
 $('openFavorites').onclick =
   () => page('favorites');
 
+$('backCommunity').onclick =
+  () => page('community');
+
 $('newCombination').onclick = () => {
 
-  if (saving || deleting) return;
+  if (busy) return;
 
-  if (editingId && !confirm(
-    'Aktuelle Bearbeitung verwerfen?'
-  )) return;
+  if (editingId &&
+      !confirm('Bearbeitung verwerfen?')) return;
 
   resetEditor();
   page('add');
 };
 
-// GLASUREN LADEN
+// GLASURBIBLIOTHEK
 
 function fill(select, items, first) {
 
@@ -777,7 +1089,6 @@ function fill(select, items, first) {
   select.replaceChildren(new Option(first, ''));
 
   items.forEach(g => {
-
     select.add(new Option(
       g.brand + ' – ' + g.name +
       (g.code ? ' (' + g.code + ')' : ''),
@@ -794,24 +1105,13 @@ function fill(select, items, first) {
 
 async function loadGlazes() {
 
-  const rows = [];
-
-  for (let offset = 0; ; offset += 500) {
-
-    const batch = check(await db
-      .from('glazes')
+  glazes = await allRows(() =>
+    db.from('glazes')
       .select('id,brand,name,code')
       .order('brand')
       .order('name')
       .order('id')
-      .range(offset, offset + 499));
-
-    rows.push(...batch);
-
-    if (batch.length < 500) break;
-  }
-
-  glazes = rows;
+  );
 
   const old = $('brand').value;
 
@@ -833,9 +1133,9 @@ async function loadGlazes() {
   fill($('filter'), glazes, 'Alle Glasuren');
 
   document.querySelectorAll('.layer select')
-    .forEach(s => {
-      fill(s, glazes, 'Glasur auswählen');
-    });
+    .forEach(s =>
+      fill(s, glazes, 'Glasur auswählen')
+    );
 
   renderGlazes();
 
@@ -844,7 +1144,9 @@ async function loadGlazes() {
 
 function renderGlazes() {
 
-  const q = $('search').value.trim().toLowerCase();
+  const q = $('search').value
+    .trim().toLowerCase();
+
   const b = $('brand').value;
 
   const rows = glazes.filter(g =>
@@ -876,6 +1178,660 @@ function renderGlazes() {
 $('search').oninput = renderGlazes;
 $('brand').onchange = renderGlazes;
 
+$('glazeForm').onsubmit = async e => {
+
+  e.preventDefault();
+
+  if (!user || busy) return;
+
+  const f = e.currentTarget;
+  const b = f.querySelector('button');
+
+  b.disabled = true;
+
+  try {
+
+    const d = Object.fromEntries(new FormData(f));
+
+    for (const k of Object.keys(d)) {
+      d[k] = d[k].trim();
+    }
+
+    if (!d.brand || !d.name) {
+      throw Error('Hersteller und Name fehlen.');
+    }
+
+    if (glazes.some(g =>
+      ['brand','name','code'].every(k =>
+        String(g[k] || '').toLowerCase() ===
+        d[k].toLowerCase()
+      )
+    )) {
+      throw Error('Diese Glasur existiert bereits.');
+    }
+
+    check(await db.from('glazes').insert(d));
+
+    f.reset();
+
+    await loadGlazes();
+
+    msg('glazeMessage', 'Glasur gespeichert.');
+
+  } catch(e) {
+    msg('glazeMessage', e.message, true);
+  } finally {
+    b.disabled = false;
+  }
+};
+
+// ÖFFENTLICHE PROFILE LADEN
+
+async function loadProfiles() {
+
+  const seq = ++profileRequest;
+
+  const rows = await allRows(() =>
+    db.rpc('get_public_profiles_v6')
+      .order('username')
+      .order('id')
+  );
+
+  if (seq !== profileRequest) return;
+
+  profiles = new Map(
+    rows.map(p => [p.id, p])
+  );
+
+  renderCommunity();
+}
+
+function profileFor(id) {
+
+  return profiles.get(id) || {
+    id,
+    username: 'Community-Mitglied',
+    bio: '',
+    location: '',
+    instagram: '',
+    avatar_path: null
+  };
+}
+
+function avatar(p, size = '') {
+
+  const cls = 'avatar ' + size;
+
+  const initial =
+    (p.username || '?').trim()
+      .charAt(0).toUpperCase() || '?';
+
+  const placeholder = () =>
+    node('div', initial,
+      cls + ' avatar-placeholder');
+
+  if (!p.avatar_path ||
+      !p.avatar_path.startsWith(p.id + '/')) {
+    return placeholder();
+  }
+
+  const img = node('img', null, cls);
+
+  img.alt = 'Profilbild von ' + p.username;
+  img.loading = 'lazy';
+
+  img.src = publicUrl(
+    avatarBucket, p.avatar_path
+  );
+
+  img.onerror = () =>
+    img.replaceWith(placeholder());
+
+  return img;
+}
+
+function instagramName(value) {
+
+  const name = String(value || '')
+    .trim().replace(/^@/, '');
+
+  return /^[a-zA-Z0-9._]{1,30}$/.test(name)
+    ? name : '';
+}
+
+function profileContent(p) {
+
+  const box = node(
+    'div', null, 'profile-center'
+  );
+
+  box.append(
+    avatar(p, 'large'),
+    node('h2', p.username)
+  );
+
+  if (p.location) {
+    box.append(node(
+      'p', '⌖ ' + p.location, 'muted'
+    ));
+  }
+
+  if (p.bio) {
+    box.append(node('p', p.bio, 'bio'));
+  }
+
+  const insta = instagramName(p.instagram);
+
+  if (insta) {
+
+    const link = node('a', '@' + insta);
+
+    link.href =
+      'https://www.instagram.com/' +
+      encodeURIComponent(insta) + '/';
+
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+
+    box.append(link);
+  }
+
+  return box;
+}
+
+// COMMUNITY-ÜBERSICHT
+
+function renderCommunity() {
+
+  const q = $('peopleSearch').value
+    .trim().toLowerCase();
+
+  const rows = [...profiles.values()]
+    .filter(p =>
+      [p.username, p.location, p.bio]
+        .join(' ')
+        .toLowerCase()
+        .includes(q)
+    );
+
+  $('peopleGrid').replaceChildren();
+
+  msg('communityStatus',
+    rows.length + ' Töpferprofile gefunden');
+
+  rows.forEach(p => {
+
+    const card = node(
+      'article', null, 'card person-card'
+    );
+
+    const row = node(
+      'div', null, 'person-row'
+    );
+
+    const info = node(
+      'div', null, 'person-info'
+    );
+
+    info.append(node('h3', p.username));
+
+    if (p.location) {
+      info.append(node(
+        'p', p.location, 'muted'
+      ));
+    }
+
+    row.append(avatar(p), info);
+    card.append(row);
+
+    if (p.bio) {
+
+      const short = p.bio.length > 130
+        ? p.bio.slice(0, 130) + ' …'
+        : p.bio;
+
+      card.append(node('p', short));
+    }
+
+    card.append(button(
+      'Profil ansehen',
+      'secondary',
+      () => openPublicProfile(p.id)
+    ));
+
+    $('peopleGrid').append(card);
+  });
+}
+
+$('peopleSearch').oninput = renderCommunity;
+
+async function refreshCommunity() {
+
+  try {
+    await loadProfiles();
+  } catch(e) {
+    msg('communityStatus',
+      'Fehler: ' + e.message, true);
+  }
+}
+
+// ÖFFENTLICHES PROFIL ÖFFNEN
+
+async function openPublicProfile(id) {
+
+  if (busy) return;
+
+  publicUserId = id;
+
+  page('publicProfile');
+
+  await renderPublicProfile();
+}
+
+async function renderPublicProfile() {
+
+  const id = publicUserId;
+
+  if (!id) return;
+
+  const seq = (requests.public || 0) + 1;
+
+  requests.public = seq;
+
+  const p = profileFor(id);
+
+  const card = node('div', null, 'card');
+
+  card.append(profileContent(p));
+
+  const total = node(
+    'p', 'Kombinationen werden geladen …',
+    'muted profile-center'
+  );
+
+  card.append(total);
+
+  if (user && id === user.id) {
+
+    card.append(button(
+      'Profil bearbeiten',
+      'secondary full',
+      openProfileEditor
+    ));
+  }
+
+  $('publicProfileCard').replaceChildren(card);
+  $('publicGrid').replaceChildren();
+
+  msg('publicStatus', 'Laden …');
+
+  try {
+
+    const rows = await allRows(() =>
+      db.from('combinations')
+        .select(combinationSelect)
+        .eq('user_id', id)
+        .order('created_at', {ascending:false})
+        .order('id')
+    );
+
+    if (requests.public !== seq ||
+        publicUserId !== id) return;
+
+    total.textContent =
+      rows.length + ' Glasurkombinationen';
+
+    msg('publicStatus', rows.length
+      ? ''
+      : 'Noch keine Kombinationen veröffentlicht.');
+
+    rows.forEach(c =>
+      $('publicGrid').append(
+        makeCombinationCard(c)
+      )
+    );
+
+  } catch(e) {
+
+    if (requests.public === seq) {
+      msg('publicStatus',
+        'Fehler: ' + e.message, true);
+    }
+  }
+}
+
+// EIGENES PROFIL LADEN
+
+async function loadMyProfile() {
+
+  if (!user) return;
+
+  const uid = user.id;
+  const v = authVersion;
+
+  const p = check(await db
+    .from('profiles')
+    .select(
+      'id,username,bio,location,instagram,avatar_path'
+    )
+    .eq('id', uid)
+    .maybeSingle());
+
+  if (v !== authVersion) return;
+
+  myProfile = p;
+
+  renderMyProfile();
+}
+
+function renderMyProfile() {
+
+  if (!user) return;
+
+  const p = myProfile || {
+    id: user.id,
+    username:
+      user.user_metadata?.username || 'Töpfer'
+  };
+
+  $('myProfileCard').replaceChildren(
+    profileContent(p)
+  );
+
+  $('userEmail').textContent = user.email || '';
+}
+
+$('viewMyProfile').onclick = () => {
+
+  if (user) openPublicProfile(user.id);
+};
+
+// PROFIL BEARBEITEN
+
+function clearAvatarPreview() {
+
+  if (avatarPreviewUrl) {
+    URL.revokeObjectURL(avatarPreviewUrl);
+    avatarPreviewUrl = null;
+  }
+}
+
+function renderAvatarPreview() {
+
+  clearAvatarPreview();
+
+  const file = $('avatarFile').files[0];
+
+  const p = myProfile || {
+    id: user?.id,
+    username: 'Töpfer'
+  };
+
+  $('avatarPreview').replaceChildren();
+
+  if (file && validImage(file, 2)) {
+
+    avatarPreviewUrl = URL.createObjectURL(file);
+
+    const img = node(
+      'img', null, 'avatar large'
+    );
+
+    img.alt = 'Vorschau des Profilbildes';
+    img.src = avatarPreviewUrl;
+
+    $('avatarPreview').append(img);
+
+  } else {
+
+    $('avatarPreview').append(
+      avatar({
+        ...p,
+        avatar_path: removeCurrentAvatar
+          ? null : p.avatar_path
+      }, 'large')
+    );
+  }
+}
+
+function openProfileEditor() {
+
+  if (!user || busy) return;
+
+  if (!myProfile) {
+    msg('globalMessage',
+      'Profil konnte noch nicht geladen werden.',
+      true);
+    return;
+  }
+
+  const f = $('profileForm');
+
+  f.reset();
+
+  removeCurrentAvatar = false;
+
+  for (const key of [
+    'username','bio','location','instagram'
+  ]) {
+    f.elements.namedItem(key).value =
+      myProfile[key] || '';
+  }
+
+  msg('profileMessage', '');
+
+  renderAvatarPreview();
+
+  page('editProfile');
+}
+
+$('editProfileButton').onclick =
+  openProfileEditor;
+
+$('avatarFile').onchange = () => {
+
+  const file = $('avatarFile').files[0];
+
+  if (file && !validImage(file, 2)) {
+
+    $('avatarFile').value = '';
+
+    msg('profileMessage',
+      'Bitte ein JPG-, PNG- oder WebP-Bild ' +
+      'mit maximal 2 MB auswählen.', true);
+
+  } else {
+
+    msg('profileMessage', '');
+
+    if (file) removeCurrentAvatar = false;
+  }
+
+  renderAvatarPreview();
+};
+
+$('removeAvatar').onclick = () => {
+
+  removeCurrentAvatar = true;
+
+  $('avatarFile').value = '';
+
+  renderAvatarPreview();
+
+  msg('profileMessage',
+    'Das Profilbild wird beim Speichern entfernt.');
+};
+
+$('cancelProfile').onclick = () => {
+
+  if (busy) return;
+
+  if (!confirm('Änderungen verwerfen?')) return;
+
+  clearAvatarPreview();
+
+  page('profile');
+};
+
+// PROFIL SPEICHERN
+
+$('profileForm').onsubmit = async e => {
+
+  e.preventDefault();
+
+  if (!user || !myProfile || busy) return;
+
+  const uid = user.id;
+  const v = authVersion;
+
+  const d = Object.fromEntries(
+    new FormData(e.currentTarget)
+  );
+
+  const file = $('avatarFile').files[0];
+
+  const oldPath = myProfile.avatar_path;
+
+  let newPath = removeCurrentAvatar
+    ? null : oldPath;
+
+  let uploaded = null;
+  let updateAttempted = false;
+
+  try {
+
+    for (const key of [
+      'username','bio','location','instagram'
+    ]) {
+      d[key] = d[key].trim();
+    }
+
+    if (!d.username) {
+      throw Error('Bitte Benutzernamen eingeben.');
+    }
+
+    if (d.instagram &&
+        !instagramName(d.instagram)) {
+      throw Error(
+        'Bitte nur den Instagram-Benutzernamen eingeben.'
+      );
+    }
+
+    d.instagram = instagramName(d.instagram);
+
+    if (file && !validImage(file, 2)) {
+      throw Error('Ungültiges Profilbild.');
+    }
+
+    setBusy(true);
+
+    msg('profileMessage',
+      'Profil wird gespeichert …');
+
+    if (file) {
+
+      uploaded = uid + '/' +
+        crypto.randomUUID() + '.' +
+        imageExtension(file);
+
+      check(await db.storage
+        .from(avatarBucket)
+        .upload(uploaded, file, {
+          contentType: file.type,
+          upsert: false
+        }));
+
+      newPath = uploaded;
+    }
+
+    if (v !== authVersion) {
+      throw Error('Anmeldung hat sich geändert.');
+    }
+
+    updateAttempted = true;
+
+    const saved = check(await db
+      .from('profiles')
+      .update({
+        username: d.username,
+        bio: d.bio,
+        location: d.location,
+        instagram: d.instagram,
+        avatar_path: newPath
+      })
+      .eq('id', uid)
+      .select(
+        'id,username,bio,location,instagram,avatar_path'
+      )
+      .single());
+
+    let warning = '';
+
+    if (oldPath && oldPath !== newPath) {
+
+      try {
+
+        await removeFiles(
+          avatarBucket, [oldPath], uid
+        );
+
+      } catch {
+
+        warning =
+          ' Das alte Profilbild konnte nicht ' +
+          'vollständig aus dem Speicher entfernt werden.';
+      }
+    }
+
+    if (v !== authVersion) return;
+
+    myProfile = saved;
+
+    profiles.set(uid, saved);
+
+    clearAvatarPreview();
+
+    renderMyProfile();
+    renderCommunity();
+
+    await refreshViews();
+
+    setBusy(false);
+
+    page('profile');
+
+    msg('globalMessage',
+      'Profil gespeichert!' + warning,
+      !!warning);
+
+  } catch(e) {
+
+    if (uploaded && !updateAttempted &&
+        v === authVersion) {
+
+      try {
+
+        await removeFiles(
+          avatarBucket, [uploaded], uid
+        );
+
+      } catch {}
+    }
+
+    msg('profileMessage',
+      'Fehler: ' + e.message +
+      (updateAttempted
+        ? ' Bitte vor einem erneuten Versuch ' +
+          'das gespeicherte Profil prüfen.'
+        : ''),
+      true);
+
+  } finally {
+
+    setBusy(false);
+  }
+};
+
 // FAVORITEN
 
 function updateHeart(b) {
@@ -889,19 +1845,13 @@ function updateHeart(b) {
 
   b.setAttribute('aria-pressed', String(saved));
 
-  b.setAttribute(
-    'aria-label',
+  b.setAttribute('aria-label',
     saved
       ? 'Aus Favoriten entfernen'
       : 'Zu Favoriten hinzufügen'
   );
 
-  b.title = saved
-    ? 'Aus Favoriten entfernen'
-    : 'Zu Favoriten hinzufügen';
-
-  b.disabled =
-    pendingFavorites.has(id) ||
+  b.disabled = pendingFavorites.has(id) ||
     (!!user && !favoritesReady);
 }
 
@@ -931,27 +1881,19 @@ async function loadFavoriteIds() {
 
   try {
 
-    const ids = new Set();
-
-    for (let offset = 0; ; offset += 500) {
-
-      const rows = check(await db
-        .from('favorites')
+    const rows = await allRows(() =>
+      db.from('favorites')
         .select('combination_id')
         .eq('user_id', uid)
         .order('combination_id')
-        .range(offset, offset + 499));
-
-      if (v !== authVersion) return;
-
-      rows.forEach(r => ids.add(r.combination_id));
-
-      if (rows.length < 500) break;
-    }
+    );
 
     if (v !== authVersion) return;
 
-    favoriteIds = ids;
+    favoriteIds = new Set(
+      rows.map(r => r.combination_id)
+    );
+
     favoritesReady = true;
 
     updateFavoriteUI();
@@ -959,7 +1901,6 @@ async function loadFavoriteIds() {
   } catch(e) {
 
     if (v === authVersion) {
-
       msg('globalMessage',
         'Favoritenfehler: ' + e.message, true);
     }
@@ -973,7 +1914,7 @@ async function toggleFavorite(id) {
     page('profile');
 
     msg('authMessage',
-      'Bitte melde dich an, um Favoriten zu speichern.');
+      'Bitte melde dich zuerst an.');
 
     return;
   }
@@ -1015,48 +1956,42 @@ async function toggleFavorite(id) {
     if (v !== authVersion) return;
 
     if (saved) {
-
       favoriteIds.delete(id);
-
-      msg('globalMessage',
-        'Aus Favoriten entfernt.');
-
     } else {
-
       favoriteIds.add(id);
-
-      msg('globalMessage',
-        'In deinen Favoriten gespeichert.');
     }
 
-    if (!$('favorites').hidden) {
+    msg('globalMessage',
+      saved
+        ? 'Aus Favoriten entfernt.'
+        : 'In Favoriten gespeichert.');
+
+    if (currentPage === 'favorites') {
       await loadFavoriteGallery();
     }
 
   } catch(e) {
 
     if (v === authVersion) {
-
-      msg('globalMessage',
-        'Favoritenfehler: ' + e.message, true);
+      msg('globalMessage', e.message, true);
     }
 
   } finally {
 
     if (v === authVersion) {
-
       pendingFavorites.delete(id);
-
       updateFavoriteUI();
     }
   }
 }
 
-// KOMBINATIONSKARTE
+// KOMBINATIONSKARTEN
 
 function makeCombinationCard(c) {
 
-  const card = node('article', null, 'card');
+  const card = node(
+    'article', null, 'card'
+  );
 
   const photos = node('div', null, 'photos');
 
@@ -1066,7 +2001,10 @@ function makeCombinationCard(c) {
 
     img.alt = c.title;
     img.loading = 'lazy';
-    img.src = photoUrl(p.storage_path);
+
+    img.src = publicUrl(
+      bucket, p.storage_path
+    );
 
     photos.append(img);
   }
@@ -1077,8 +2015,7 @@ function makeCombinationCard(c) {
 
     if (photos.childElementCount > 1) {
 
-      card.append(node(
-        'p',
+      card.append(node('p',
         photos.childElementCount +
         ' Fotos – seitlich wischen',
         'muted'
@@ -1086,9 +2023,9 @@ function makeCombinationCard(c) {
     }
   }
 
-  const heading = node('div', null, 'card-heading');
-
-  const title = node('h3', c.title);
+  const heading = node(
+    'div', null, 'card-heading'
+  );
 
   const heart = button(
     '♡', 'heart-button',
@@ -1099,8 +2036,31 @@ function makeCombinationCard(c) {
 
   updateHeart(heart);
 
-  heading.append(title, heart);
+  heading.append(
+    node('h3', c.title),
+    heart
+  );
+
   card.append(heading);
+
+  // NEU: Anklickbarer Benutzername
+
+  const p = profileFor(c.user_id);
+
+  const author = node(
+    'div', null, 'author'
+  );
+
+  author.append(
+    avatar(p, 'small'),
+    button(
+      p.username,
+      'link',
+      () => openPublicProfile(c.user_id)
+    )
+  );
+
+  card.append(author);
 
   for (const l of [...(c.combination_layers || [])]
     .sort((a,b) => a.layer_order - b.layer_order)) {
@@ -1111,12 +2071,13 @@ function makeCombinationCard(c) {
       l.layer_order + '. ' +
       l.coats + '× ' +
       (g
-        ? g.brand + ' ' + g.name + ' ' + (g.code || '')
+        ? g.brand + ' ' + g.name +
+          ' ' + (g.code || '')
         : 'Unbekannte Glasur')
     ));
   }
 
-  for (const [label, value] of [
+  for (const [label,value] of [
     ['Ton', c.clay_body],
     ['Temperatur', c.firing_temperature
       ? c.firing_temperature + ' °C' : null],
@@ -1126,18 +2087,21 @@ function makeCombinationCard(c) {
   ]) {
 
     if (value) {
-      card.append(node('p', label + ': ' + value));
+      card.append(node(
+        'p', label + ': ' + value
+      ));
     }
   }
 
-  // Nur bei eigenen Kombinationen
-
   if (user && c.user_id === user.id) {
 
-    card.append(node('p',
-      'Deine Kombination', 'muted'));
+    card.append(node(
+      'p', 'Deine Kombination', 'muted'
+    ));
 
-    const actions = node('div', null, 'actions');
+    const actions = node(
+      'div', null, 'actions'
+    );
 
     const edit = button(
       '✎ Bearbeiten',
@@ -1151,8 +2115,8 @@ function makeCombinationCard(c) {
       () => deleteCombination(c.id)
     );
 
-    edit.disabled = saving || deleting;
-    del.disabled = saving || deleting;
+    edit.disabled = busy;
+    del.disabled = busy;
 
     actions.append(edit, del);
     card.append(actions);
@@ -1161,69 +2125,103 @@ function makeCombinationCard(c) {
   return card;
 }
 
-// COMMUNITY-GALERIE
+// GALERIE LADEN
 
-async function loadGallery() {
+async function renderCards(
+  key, gridId, statusId, loader, emptyText
+) {
 
-  const seq = ++galleryRequest;
+  const seq = (requests[key] || 0) + 1;
+  const v = authVersion;
 
-  msg('galleryStatus', 'Laden …');
+  requests[key] = seq;
 
-  $('galleryGrid').replaceChildren();
+  $(gridId).replaceChildren();
+
+  msg(statusId, 'Laden …');
 
   try {
 
-    let q = db.from('combinations')
-      .select(combinationSelect)
-      .order('created_at', {ascending: false})
-      .limit(100);
+    const rows = await loader();
 
-    if ($('filter').value) {
+    if (requests[key] !== seq ||
+        v !== authVersion) return null;
 
-      const ids = [...new Set(
-        check(await db
-          .from('combination_layers')
-          .select('combination_id')
-          .eq('glaze_id', $('filter').value))
-          .map(l => l.combination_id)
-      )];
+    msg(statusId, rows.length
+      ? rows.length + ' Kombinationen'
+      : emptyText);
 
-      if (seq !== galleryRequest) return;
-
-      if (!ids.length) {
-
-        msg('galleryStatus',
-          'Keine passenden Kombinationen.');
-
-        return;
-      }
-
-      q = q.in('id', ids);
-    }
-
-    const rows = check(await q);
-
-    if (seq !== galleryRequest) return;
-
-    msg('galleryStatus', rows.length
-      ? rows.length + ' Kombinationen (max. 100 angezeigt)'
-      : 'Noch keine Kombinationen vorhanden.');
-
-    rows.forEach(c => {
-
-      $('galleryGrid').append(
+    rows.forEach(c =>
+      $(gridId).append(
         makeCombinationCard(c)
-      );
-    });
+      )
+    );
+
+    return rows;
 
   } catch(e) {
 
-    if (seq === galleryRequest) {
+    if (requests[key] === seq &&
+        v === authVersion) {
 
-      msg('galleryStatus',
+      msg(statusId,
         'Fehler: ' + e.message, true);
     }
+
+    return null;
   }
+}
+
+async function loadGallery() {
+
+  const filter = $('filter').value;
+
+  await renderCards(
+    'gallery',
+    'galleryGrid',
+    'galleryStatus',
+
+    async () => {
+
+      if (!filter) {
+
+        return check(await db
+          .from('combinations')
+          .select(combinationSelect)
+          .order('created_at', {ascending:false})
+          .limit(100));
+      }
+
+      const matches = await allRows(() =>
+        db.from('combination_layers')
+          .select('combination_id')
+          .eq('glaze_id', filter)
+          .order('combination_id')
+          .order('layer_order')
+      );
+
+      const ids = [...new Set(
+        matches.map(r => r.combination_id)
+      )];
+
+      const rows = [];
+
+      for (let i = 0; i < ids.length; i += 100) {
+
+        rows.push(...check(await db
+          .from('combinations')
+          .select(combinationSelect)
+          .in('id', ids.slice(i, i + 100))));
+      }
+
+      return rows.sort((a,b) =>
+        new Date(b.created_at) -
+        new Date(a.created_at)
+      ).slice(0,100);
+    },
+
+    'Keine passenden Kombinationen.'
+  );
 }
 
 $('filter').onchange = loadGallery;
@@ -1232,146 +2230,84 @@ $('filter').onchange = loadGallery;
 
 async function loadFavoriteGallery() {
 
-  const seq = ++favoriteRequest;
-  const v = authVersion;
-
-  $('favoritesGrid').replaceChildren();
-
   $('favoriteNotice').hidden = !!user;
 
-  if (!user) {
+  if (!user || !favoritesReady) {
 
-    msg('favoritesStatus', '');
-    return;
-  }
+    requests.favorites =
+      (requests.favorites || 0) + 1;
 
-  if (!favoritesReady) {
+    $('favoritesGrid').replaceChildren();
 
-    msg('favoritesStatus',
-      'Favoriten noch nicht geladen.');
-
-    return;
-  }
-
-  if (!favoriteIds.size) {
-
-    msg('favoritesStatus',
-      'Du hast noch keine Favoriten.');
+    msg('favoritesStatus', user
+      ? 'Favoriten noch nicht geladen.'
+      : '');
 
     return;
   }
 
-  msg('favoritesStatus', 'Favoriten werden geladen …');
+  const ids = [...favoriteIds];
 
-  try {
+  await renderCards(
+    'favorites',
+    'favoritesGrid',
+    'favoritesStatus',
 
-    const ids = [...favoriteIds];
-    const rows = [];
+    async () => {
 
-    for (let i = 0; i < ids.length; i += 100) {
+      const rows = [];
 
-      const batch = check(await db
-        .from('combinations')
-        .select(combinationSelect)
-        .in('id', ids.slice(i, i + 100)));
+      for (let i = 0; i < ids.length; i += 100) {
 
-      if (seq !== favoriteRequest ||
-          v !== authVersion) return;
+        rows.push(...check(await db
+          .from('combinations')
+          .select(combinationSelect)
+          .in('id', ids.slice(i, i + 100))));
+      }
 
-      rows.push(...batch);
-    }
-
-    rows.sort((a,b) =>
-      new Date(b.created_at) - new Date(a.created_at)
-    );
-
-    if (seq !== favoriteRequest ||
-        v !== authVersion) return;
-
-    msg('favoritesStatus', rows.length
-      ? rows.length + ' Lieblingskombinationen'
-      : 'Keine verfügbaren Favoriten.');
-
-    rows.forEach(c => {
-
-      $('favoritesGrid').append(
-        makeCombinationCard(c)
+      return rows.sort((a,b) =>
+        new Date(b.created_at) -
+        new Date(a.created_at)
       );
-    });
+    },
 
-  } catch(e) {
-
-    if (seq === favoriteRequest &&
-        v === authVersion) {
-
-      msg('favoritesStatus',
-        'Fehler: ' + e.message, true);
-    }
-  }
+    'Du hast noch keine Favoriten.'
+  );
 }
 
 // EIGENE KOMBINATIONEN
 
 async function loadOwnCombinations() {
 
-  const seq = ++ownRequest;
+  if (!user) {
+
+    $('ownGrid').replaceChildren();
+    $('ownCount').textContent = '0';
+
+    return;
+  }
+
+  const uid = user.id;
   const v = authVersion;
-  const uid = user?.id;
 
-  $('ownGrid').replaceChildren();
+  const rows = await renderCards(
+    'own',
+    'ownGrid',
+    'ownStatus',
 
-  $('ownCount').textContent = '–';
-
-  if (!uid) return;
-
-  msg('ownStatus', 'Deine Kombinationen werden geladen …');
-
-  try {
-
-    const rows = [];
-
-    for (let offset = 0; ; offset += 100) {
-
-      const batch = check(await db
-        .from('combinations')
+    () => allRows(() =>
+      db.from('combinations')
         .select(combinationSelect)
         .eq('user_id', uid)
-        .order('created_at', {ascending: false})
+        .order('created_at', {ascending:false})
         .order('id')
-        .range(offset, offset + 99));
+    ),
 
-      if (seq !== ownRequest ||
-          v !== authVersion) return;
+    'Du hast noch keine eigenen Kombinationen.'
+  );
 
-      rows.push(...batch);
-
-      if (batch.length < 100) break;
-    }
-
-    if (seq !== ownRequest ||
-        v !== authVersion) return;
-
+  if (rows && v === authVersion) {
     $('ownCount').textContent = rows.length;
-
-    msg('ownStatus', rows.length
-      ? ''
-      : 'Du hast noch keine eigenen Kombinationen.');
-
-    rows.forEach(c => {
-
-      $('ownGrid').append(
-        makeCombinationCard(c)
-      );
-    });
-
-  } catch(e) {
-
-    if (seq === ownRequest &&
-        v === authVersion) {
-
-      msg('ownStatus',
-        'Fehler: ' + e.message, true);
-    }
   }
 }
 
@@ -1382,6 +2318,10 @@ async function refreshViews() {
     loadOwnCombinations(),
     loadFavoriteGallery()
   ]);
+
+  if (currentPage === 'publicProfile') {
+    await renderPublicProfile();
+  }
 }
 
 // GLASURSCHICHTEN
@@ -1404,7 +2344,9 @@ function addLayer(glazeId = '', coats = 1) {
     s.selectedIndex = 0;
   }
 
-  const label = node('label', 'Anzahl Schichten');
+  const label = node(
+    'label', 'Anzahl Schichten'
+  );
 
   const n = node('input');
 
@@ -1416,42 +2358,37 @@ function addLayer(glazeId = '', coats = 1) {
 
   label.append(n);
 
-  const actions = node('div', null, 'actions');
-
-  const up = button(
-    '↑ Nach oben', 'secondary', () => {
-
-      const previous = row.previousElementSibling;
-
-      if (previous) {
-
-        $('layers').insertBefore(row, previous);
-      }
-    }
+  const actions = node(
+    'div', null, 'actions'
   );
 
-  const down = button(
-    '↓ Nach unten', 'secondary', () => {
+  actions.append(
+
+    button('↑ Nach oben', 'secondary', () => {
+
+      const prev = row.previousElementSibling;
+
+      if (prev) {
+        $('layers').insertBefore(row, prev);
+      }
+    }),
+
+    button('↓ Nach unten', 'secondary', () => {
 
       const next = row.nextElementSibling;
 
       if (next) {
-
         $('layers').insertBefore(next, row);
       }
-    }
-  );
+    }),
 
-  const remove = button(
-    'Entfernen', 'danger', () => {
+    button('Entfernen', 'danger', () => {
 
       if ($('layers').children.length > 1) {
         row.remove();
       }
-    }
+    })
   );
-
-  actions.append(up, down, remove);
 
   row.append(s, label, actions);
 
@@ -1460,71 +2397,15 @@ function addLayer(glazeId = '', coats = 1) {
 
 $('addLayer').onclick = () => addLayer();
 
-// NEUE GLASUR SPEICHERN
-
-$('glazeForm').onsubmit = async e => {
-
-  e.preventDefault();
-
-  const f = e.currentTarget;
-  const b = f.querySelector('button');
-
-  if (!user) return;
-
-  b.disabled = true;
-
-  try {
-
-    const d = Object.fromEntries(new FormData(f));
-
-    for (const k of Object.keys(d)) {
-      d[k] = d[k].trim();
-    }
-
-    if (!d.brand || !d.name) {
-
-      throw Error(
-        'Hersteller und Name sind erforderlich.'
-      );
-    }
-
-    if (glazes.some(g =>
-      ['brand', 'name', 'code'].every(k =>
-        String(g[k] || '').toLowerCase() ===
-        d[k].toLowerCase()
-      )
-    )) {
-
-      throw Error('Diese Glasur existiert bereits.');
-    }
-
-    check(await db.from('glazes').insert(d));
-
-    f.reset();
-
-    await loadGlazes();
-
-    msg('glazeMessage', 'Glasur gespeichert.');
-
-  } catch(e) {
-
-    msg('glazeMessage', e.message, true);
-
-  } finally {
-
-    b.disabled = false;
-  }
-};
-
-// FOTOANZEIGE IM EDITOR
+// BESTEHENDE FOTOS
 
 function updatePhotoCount() {
 
-  const total =
-    keptPhotos.length + $('files').files.length;
+  const total = keptPhotos.length +
+    $('files').files.length;
 
   msg('photoCount',
-    total + ' von maximal 5 Fotos ausgewählt',
+    total + ' von maximal 5 Fotos',
     total > 5);
 }
 
@@ -1547,16 +2428,15 @@ function renderExistingPhotos() {
 
     const img = node('img');
 
-    img.src = photoUrl(path);
     img.alt = 'Bestehendes Foto';
+    img.src = publicUrl(bucket, path);
 
-    if (!keep) {
-      img.style.opacity = '.35';
-    }
+    if (!keep) img.style.opacity = '.35';
 
-    const remove = button(
+    const b = button(
       keep ? 'Entfernen' : 'Behalten',
       keep ? 'danger' : 'secondary',
+
       () => {
 
         if (keptPhotos.includes(path)) {
@@ -1574,7 +2454,7 @@ function renderExistingPhotos() {
       }
     );
 
-    box.append(img, remove);
+    box.append(img,b);
 
     $('existingPhotos').append(box);
   });
@@ -1582,12 +2462,11 @@ function renderExistingPhotos() {
   updatePhotoCount();
 }
 
-// EDITOR ZURÜCKSETZEN
+// EDITOR
 
 function resetEditor() {
 
   editingId = null;
-
   originalPhotos = [];
   keptPhotos = [];
 
@@ -1612,24 +2491,22 @@ function resetEditor() {
 
 $('cancelEdit').onclick = () => {
 
-  if (saving) return;
+  if (busy) return;
 
   if (!confirm('Änderungen verwerfen?')) return;
 
   resetEditor();
-
   page('profile');
 };
 
-// BESTEHENDE KOMBINATION BEARBEITEN
+// KOMBINATION BEARBEITEN
 
 async function editCombination(id) {
 
-  if (!user || saving || deleting) return;
+  if (!user || busy) return;
 
-  if (editingId && !confirm(
-    'Aktuelle Bearbeitung verwerfen?'
-  )) return;
+  if (editingId &&
+      !confirm('Bearbeitung verwerfen?')) return;
 
   const uid = user.id;
   const v = authVersion;
@@ -1643,8 +2520,7 @@ async function editCombination(id) {
       .eq('user_id', uid)
       .single());
 
-    if (v !== authVersion ||
-        saving || deleting) return;
+    if (v !== authVersion || busy) return;
 
     resetEditor();
 
@@ -1667,15 +2543,17 @@ async function editCombination(id) {
 
     $('layers').replaceChildren();
 
-    const layers = [...(c.combination_layers || [])]
-      .sort((a,b) => a.layer_order - b.layer_order);
+    [...(c.combination_layers || [])]
+      .sort((a,b) =>
+        a.layer_order - b.layer_order
+      )
+      .forEach(l =>
+        addLayer(l.glaze_id, l.coats)
+      );
 
-    layers.forEach(l => {
-
-      addLayer(l.glaze_id, l.coats);
-    });
-
-    if (!layers.length) addLayer();
+    if (!$('layers').children.length) {
+      addLayer();
+    }
 
     originalPhotos = (c.photos || [])
       .map(p => p.storage_path);
@@ -1697,41 +2575,18 @@ async function editCombination(id) {
   } catch(e) {
 
     msg('globalMessage',
-      'Bearbeiten fehlgeschlagen: ' + e.message,
-      true);
+      'Bearbeiten fehlgeschlagen: ' +
+      e.message, true);
   }
 }
 
-// BILDDATEIEN ENTFERNEN
-
-async function removeStoragePaths(paths, uid, id) {
-
-  const unique = [...new Set(paths)];
-
-  const safe = unique.filter(path =>
-    path.startsWith(uid + '/' + id + '/')
-  );
-
-  if (safe.length !== unique.length) {
-    throw Error('Unerwarteter Fotopfad.');
-  }
-
-  if (!safe.length) return;
-
-  check(await db.storage
-    .from(bucket)
-    .remove(safe));
-}
-
-// KOMBINATION ERSTELLEN ODER SPEICHERN
+// KOMBINATION SPEICHERN
 
 $('comboForm').onsubmit = async e => {
 
   e.preventDefault();
 
-  if (!user || saving || deleting) return;
-
-  const f = e.currentTarget;
+  if (!user || busy) return;
 
   const uid = user.id;
   const v = authVersion;
@@ -1740,25 +2595,28 @@ $('comboForm').onsubmit = async e => {
 
   const id = editingId || crypto.randomUUID();
 
-  const d = Object.fromEntries(new FormData(f));
+  const d = Object.fromEntries(
+    new FormData(e.currentTarget)
+  );
 
   const files = [...$('files').files];
 
   const keep = [...keptPhotos];
 
   const removed = originalPhotos.filter(
-    path => !keep.includes(path)
+    p => !keep.includes(p)
   );
 
   const layers = [...$('layers').children]
     .map(r => ({
       glaze_id: r.querySelector('select').value,
-      coats: Number(r.querySelector('input').value)
+      coats: Number(
+        r.querySelector('input').value
+      )
     }));
 
   const uploaded = [];
 
-  let committed = false;
   let saveAttempted = false;
 
   try {
@@ -1773,30 +2631,23 @@ $('comboForm').onsubmit = async e => {
         )) {
 
       throw Error(
-        'Bitte Titel, Glasuren und gültige Schichtzahlen angeben.'
+        'Bitte Titel und gültige Glasurschichten angeben.'
       );
     }
 
     if (keep.length + files.length > 5 ||
-        files.some(f =>
-          f.size > 5 * 1024 * 1024 ||
-          !['image/jpeg', 'image/png', 'image/webp']
-            .includes(f.type)
-        )) {
+        files.some(f => !validImage(f,5))) {
 
       throw Error(
-        'Maximal fünf JPG-, PNG- oder WebP-Dateien mit je 5 MB.'
+        'Maximal fünf JPG-, PNG- oder WebP-Fotos ' +
+        'mit je 5 MB.'
       );
     }
 
-    saving = true;
-
-    setMutationBusy();
+    setBusy(true);
 
     msg('comboMessage',
       'Kombination wird gespeichert …');
-
-    // Neue Fotos hochladen
 
     for (const file of files) {
 
@@ -1804,15 +2655,9 @@ $('comboForm').onsubmit = async e => {
         throw Error('Anmeldung hat sich geändert.');
       }
 
-      const ext = {
-        'image/jpeg': 'jpg',
-        'image/png': 'png',
-        'image/webp': 'webp'
-      }[file.type];
-
-      const path =
-        uid + '/' + id + '/' +
-        crypto.randomUUID() + '.' + ext;
+      const path = uid + '/' + id + '/' +
+        crypto.randomUUID() + '.' +
+        imageExtension(file);
 
       uploaded.push(path);
 
@@ -1827,8 +2672,6 @@ $('comboForm').onsubmit = async e => {
     if (v !== authVersion) {
       throw Error('Anmeldung hat sich geändert.');
     }
-
-    // Datenbank gemeinsam aktualisieren
 
     saveAttempted = true;
 
@@ -1855,20 +2698,19 @@ $('comboForm').onsubmit = async e => {
 
     }));
 
-    committed = true;
-
-    // Alte Fotos erst nach erfolgreichem Speichern löschen
-
-    let cleanupWarning = '';
+    let warning = '';
 
     try {
 
-      await removeStoragePaths(removed, uid, id);
+      await removeFiles(
+        bucket, removed, uid, id
+      );
 
-    } catch(e) {
+    } catch {
 
-      cleanupWarning =
-        ' Alte Bilddateien konnten nicht vollständig entfernt werden.';
+      warning =
+        ' Alte Bilddateien konnten nicht ' +
+        'vollständig entfernt werden.';
     }
 
     if (v !== authVersion) return;
@@ -1879,54 +2721,50 @@ $('comboForm').onsubmit = async e => {
 
     await refreshViews();
 
+    setBusy(false);
+
     page(isEdit ? 'profile' : 'gallery');
 
     msg('globalMessage',
       (isEdit
         ? 'Änderungen gespeichert!'
         : 'Kombination veröffentlicht!') +
-      cleanupWarning,
-      !!cleanupWarning);
+      warning,
+      !!warning);
 
   } catch(e) {
 
     let warning = '';
 
-    // Vor dem Datenbankaufruf können neue Fotos
-    // gefahrlos entfernt werden.
-    // Bei unklarem Datenbankstatus nichts löschen.
-
-    if (!committed && !saveAttempted &&
-        uploaded.length && v === authVersion) {
+    if (!saveAttempted && uploaded.length &&
+        v === authVersion) {
 
       try {
 
-        await removeStoragePaths(uploaded, uid, id);
+        await removeFiles(
+          bucket, uploaded, uid, id
+        );
 
       } catch {
 
         warning =
-          ' Neue Bilddateien konnten nicht vollständig entfernt werden.';
+          ' Neue Bilddateien konnten nicht ' +
+          'vollständig entfernt werden.';
       }
 
-    } else if (saveAttempted && !committed) {
+    } else if (saveAttempted) {
 
       warning =
-        ' Bitte zuerst prüfen, ob die Kombination gespeichert wurde, bevor du es erneut versuchst.';
+        ' Bitte zuerst prüfen, ob die ' +
+        'Kombination gespeichert wurde.';
     }
 
     msg('comboMessage',
       'Fehler: ' + e.message + warning, true);
 
-    msg('globalMessage',
-      'Speichervorgang prüfen: ' + e.message + warning,
-      true);
-
   } finally {
 
-    saving = false;
-
-    setMutationBusy();
+    setBusy(false);
   }
 };
 
@@ -1934,14 +2772,12 @@ $('comboForm').onsubmit = async e => {
 
 async function deleteCombination(id) {
 
-  if (!user || saving || deleting) return;
+  if (!user || busy) return;
 
   const uid = user.id;
   const v = authVersion;
 
-  deleting = true;
-
-  setMutationBusy();
+  setBusy(true);
 
   try {
 
@@ -1954,41 +2790,34 @@ async function deleteCombination(id) {
 
     if (v !== authVersion) return;
 
-    const confirmed = confirm(
+    if (!confirm(
       'Möchtest du "' + c.title +
       '" wirklich endgültig löschen?\n\n' +
-      'Die Kombination, ihre Glasurschichten und Fotos ' +
-      'werden entfernt. Dieser Vorgang kann nicht ' +
+      'Dieser Vorgang kann nicht ' +
       'rückgängig gemacht werden.'
-    );
-
-    if (!confirmed) return;
-
-    msg('globalMessage',
-      'Kombination wird gelöscht …');
-
-    const paths = (c.photos || [])
-      .map(p => p.storage_path);
-
-    // Zuerst Datenbankeinträge löschen
+    )) return;
 
     check(await db.rpc(
       'delete_combination_v5',
       {p_id: id}
     ));
 
-    // Anschliessend die Bilddateien entfernen
-
     let warning = '';
 
     try {
 
-      await removeStoragePaths(paths, uid, id);
+      await removeFiles(
+        bucket,
+        (c.photos || []).map(p => p.storage_path),
+        uid,
+        id
+      );
 
     } catch {
 
       warning =
-        ' Einige Bilddateien müssen noch im Storage entfernt werden.';
+        ' Einige Bilddateien müssen noch ' +
+        'im Storage entfernt werden.';
     }
 
     if (v !== authVersion) return;
@@ -1997,9 +2826,7 @@ async function deleteCombination(id) {
 
     updateFavoriteUI();
 
-    if (editingId === id) {
-      resetEditor();
-    }
+    if (editingId === id) resetEditor();
 
     await refreshViews();
 
@@ -2010,38 +2837,30 @@ async function deleteCombination(id) {
   } catch(e) {
 
     msg('globalMessage',
-      'Löschen fehlgeschlagen: ' + e.message,
-      true);
+      'Löschen fehlgeschlagen: ' +
+      e.message, true);
 
   } finally {
 
-    deleting = false;
-
-    setMutationBusy();
+    setBusy(false);
   }
 }
 
 // REGISTRIERUNG UND ANMELDUNG
 
-function authBusy(b) {
-
-  ['login', 'register', 'logout']
-    .forEach(id => $(id).disabled = b);
-}
-
 async function auth(action) {
 
-  if (saving || deleting) return;
+  if (busy) return;
 
-  authBusy(true);
+  const buttons = [
+    $('login'), $('register'), $('logout')
+  ];
+
+  buttons.forEach(b => b.disabled = true);
 
   msg('authMessage', 'Bitte warten …');
 
   try {
-
-    const email = $('email').value.trim();
-    const password = $('password').value;
-    const username = $('username').value.trim();
 
     if (action === 'logout') {
 
@@ -2053,6 +2872,10 @@ async function auth(action) {
 
       return;
     }
+
+    const email = $('email').value.trim();
+    const password = $('password').value;
+    const username = $('username').value.trim();
 
     if (!email ||
         !$('email').validity.valid ||
@@ -2068,7 +2891,8 @@ async function auth(action) {
       if (!username || password.length < 8) {
 
         throw Error(
-          'Benutzername und mindestens 8 Zeichen Passwort erforderlich.'
+          'Benutzername und mindestens ' +
+          '8 Zeichen Passwort erforderlich.'
         );
       }
 
@@ -2086,7 +2910,7 @@ async function auth(action) {
 
       msg('authMessage', data.session
         ? 'Konto erstellt.'
-        : 'Bitte bestätige die Registrierung per E-Mail.');
+        : 'Bitte bestätige deine E-Mail-Adresse.');
 
     } else {
 
@@ -2106,50 +2930,54 @@ async function auth(action) {
 
   } finally {
 
-    authBusy(false);
+    buttons.forEach(b => b.disabled = false);
 
-    setMutationBusy();
+    $('logout').disabled = busy;
   }
 }
 
-['login', 'register', 'logout']
-  .forEach(id => {
+['login','register','logout'].forEach(id => {
 
-    $(id).onclick = () => auth(id);
-  });
+  $(id).onclick = () => auth(id);
+});
 
-// BENUTZERPROFIL UND SITZUNG
+// SITZUNG UND BENUTZERPROFIL
+
+let sessionInitialized = false;
 
 async function sessionChanged(session) {
 
-  const nextUser = session?.user || null;
+  const next = session?.user || null;
 
-  if (user && user.id === nextUser?.id) {
+  if (sessionInitialized &&
+      user?.id === next?.id) {
 
-    user = nextUser;
+    user = next;
     return;
   }
 
+  sessionInitialized = true;
+
   const v = ++authVersion;
 
-  ++favoriteRequest;
-  ++ownRequest;
-  ++galleryRequest;
-
-  user = nextUser;
+  user = next;
+  myProfile = null;
 
   favoriteIds.clear();
   pendingFavorites.clear();
 
   favoritesReady = false;
 
-  $('favoritesGrid').replaceChildren();
-  $('ownGrid').replaceChildren();
-  $('galleryGrid').replaceChildren();
+  clearAvatarPreview();
 
-  msg('globalMessage', '');
-  msg('favoritesStatus', '');
-  msg('ownStatus', '');
+  $('ownGrid').replaceChildren();
+  $('favoritesGrid').replaceChildren();
+  $('galleryGrid').replaceChildren();
+  $('myProfileCard').replaceChildren();
+
+  $('userEmail').textContent = '';
+
+  $('profileForm').reset();
 
   resetEditor();
 
@@ -2160,13 +2988,14 @@ async function sessionChanged(session) {
   $('loginNotice').hidden = !!user;
   $('favoriteNotice').hidden = !!user;
 
-  $('userName').textContent =
-    user?.user_metadata?.username || 'Töpfer';
-
-  $('userEmail').textContent =
-    user?.email || '';
-
   updateFavoriteUI();
+
+  if (!user && currentPage === 'editProfile') {
+
+    setBusy(false);
+
+    page('profile');
+  }
 
   if (user) {
 
@@ -2185,13 +3014,16 @@ async function sessionChanged(session) {
 
       }));
 
+      if (v !== authVersion) return;
+
+      await loadMyProfile();
+
     } catch(e) {
 
       if (v === authVersion) {
 
         msg('authMessage',
-          'Profilfehler: ' + e.message,
-          true);
+          'Profilfehler: ' + e.message, true);
       }
     }
 
@@ -2202,40 +3034,57 @@ async function sessionChanged(session) {
 
   if (v !== authVersion) return;
 
+  try {
+
+    await loadProfiles();
+
+  } catch(e) {
+
+    msg('globalMessage',
+      'Community-Profile konnten nicht ' +
+      'geladen werden: ' + e.message,
+      true);
+  }
+
+  if (v !== authVersion) return;
+
   await refreshViews();
 }
 
-// SUPABASE VERBINDEN
+// APP STARTEN
 
 async function start() {
 
   try {
 
-    db = window.supabase.createClient(
-
-      'https://fgmvaabvreanhessomkc.supabase.co',
-
-      'sb_publishable_qk7llPaddRku0OMxms1xog_n-Xt69oD'
-
-    );
-
     resetEditor();
+
+    await loadGlazes();
 
     db.auth.onAuthStateChange((event, session) => {
 
-      setTimeout(() => sessionChanged(session), 0);
+      setTimeout(() => {
 
-      if (event === 'SIGNED_IN' && location.hash) {
+        sessionChanged(session).catch(e => {
+
+          msg('globalMessage',
+            'Sitzungsfehler: ' + e.message, true);
+        });
+
+      }, 0);
+
+      if (event === 'SIGNED_IN' &&
+          location.hash) {
 
         page('profile');
       }
     });
 
-    await loadGlazes();
-
   } catch(e) {
 
-    msg('connection', 'Fehler: ' + e.message, true);
+    msg('connection',
+      'Verbindungsfehler: ' + e.message,
+      true);
   }
 }
 
