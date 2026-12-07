@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glaze Studio</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f7f5ef;
+  color: #354638;
+  font-family: Arial, sans-serif;
+}
+header {
+  background: #e2e9dc;
+  padding: 24px;
+  border-bottom: 1px solid #d4ddce;
+}
+header h1 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 32px;
+}
+header p {
+  margin-bottom: 0;
+  color: #687567;
+}
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 24px 20px 110px;
+}
+h2 {
+  font-family: Georgia, serif;
+  font-size: 28px;
+}
+input, select {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border: 1px solid #ccd4c8;
+  border-radius: 12px;
+  background: white;
+  font-size: 16px;
+}
+.grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(145px, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+.card {
+  background: white;
+  border: 1px solid #e1e5dc;
+  border-radius: 16px;
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+.card h3 {
+  margin: 12px 0 6px;
+}
+.brand {
+  color: #788574;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.code {
+  color: #788574;
+  font-size: 14px;
+}
+nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background: white;
+  border-top: 1px solid #ddd;
+  padding: 12px 5px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+nav button {
+  flex: 1;
+  max-width: 200px;
+  border: none;
+  background: none;
+  color: #63765e;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 8px 2px;
+}
+nav button.active {
+  background: #e2e9dc;
+  border-radius: 12px;
+}
+.symbol {
+  display: block;
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+.empty {
+  background: #eeeee5;
+  padding: 28px;
+  border-radius: 16px;
+  text-align: center;
+  line-height: 1.6;
+}
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>glaze studio.</h1>
+  <p>Die Community für kreative Töpfer.</p>
+</header>
+
+<main>
+
+<section id="gallery">
+  <h2>Entdecken</h2>
+  <p>Finde deine nächste Glasurkombination.</p>
+
+  <select id="glazeFilter">
+    <option value="">Alle Glasuren</option>
+  </select>
+
+  <div id="galleryResults" class="grid"></div>
+  <p id="galleryStatus"></p>
+</section>
+
+<section id="glazes" class="hidden">
+  <h2>Glasurbibliothek</h2>
+
+  <input id="search"
+    placeholder="Glasur, Hersteller oder Nummer suchen">
+
+  <select id="brandFilter">
+    <option value="">Alle Hersteller</option>
+  </select>
+
+  <p id="count"></p>
+  <div id="glazeResults" class="grid"></div>
+</section>
+
+<section id="add" class="hidden">
+  <h2>Kombination hinzufügen</h2>
+  <div class="empty">
+    Hier kannst du bald deine eigenen
+    Glasurkombinationen und Fotos hochladen.
+  </div>
+</section>
+
+<section id="favorites" class="hidden">
+  <h2>Favoriten</h2>
+  <div class="empty">
+    Deine Lieblingskombinationen
+    werden hier gespeichert.
+  </div>
+</section>
+
+<section id="profile" class="hidden">
+  <h2>Mein Profil</h2>
+  <div class="empty">
+    Die Registrierung und Anmeldung
+    folgen im nächsten Entwicklungsschritt.
+  </div>
+</section>
+
+</main>
+
+<nav>
+  <button class="active" data-page="gallery">
+    <span class="symbol">⌂</span>Entdecken
+  </button>
+  <button data-page="glazes">
+    <span class="symbol">◉</span>Glasuren
+  </button>
+  <button data-page="add">
+    <span class="symbol">＋</span>Hinzufügen
+  </button>
+  <button data-page="favorites">
+    <span class="symbol">♡</span>Favoriten
+  </button>
+  <button data-page="profile">
+    <span class="symbol">♙</span>Profil
+  </button>
+</nav>
+
+<script>
+const db = window.supabase.createClient(
+  'https://fgmvaabvreanhessomkc.supabase.co',
+  'sb_publishable_qk7llPaddRku0OMxms1xog_n-Xt69oD'
+);
+
+let allGlazes = [];
+
+function showPage(page) {
+  document.querySelectorAll('main section')
+    .forEach(section => {
+      section.classList.toggle(
+        'hidden', section.id !== page
+      );
+    });
+
+  document.querySelectorAll('nav button')
+    .forEach(button => {
+      button.classList.toggle(
+        'active', button.dataset.page === page
+      );
+    });
+}
+
+document.querySelectorAll('nav button')
+  .forEach(button => {
+    button.addEventListener('click', () => {
+      showPage(button.dataset.page);
+    });
+  });
+
+function makeCard(container, brand, name, code) {
+  const card = document.createElement('article');
+  card.className = 'card';
+
+  const b = document.createElement('div');
+  b.className = 'brand';
+  b.textContent = brand || '';
+
+  const h = document.createElement('h3');
+  h.textContent = name;
+
+  const c = document.createElement('div');
+  c.className = 'code';
+  c.textContent = code || '';
+
+  card.append(b, h, c);
+  container.appendChild(card);
+}
+
+async function loadGlazes() {
+  const { data, error } = await db
+    .from('glazes')
+    .select('id, brand, name, code')
+    .order('brand')
+    .order('name');
+
+  if (error) {
+    document.getElementById('count').textContent =
+      'Datenbankfehler: ' + error.message;
+    return;
+  }
+
+  allGlazes = data;
+
+  const brands = [...new Set(data.map(g => g.brand))];
+
+  brands.forEach(brand => {
+    document.getElementById('brandFilter')
+      .add(new Option(brand, brand));
+  });
+
+  data.forEach(glaze => {
+    document.getElementById('glazeFilter').add(
+      new Option(
+        glaze.brand + ' – ' + glaze.name,
+        glaze.id
+      )
+    );
+  });
+
+  renderGlazes();
+}
+
+function renderGlazes() {
+  const search = document.getElementById('search')
+    .value.toLowerCase().trim();
+
+  const brand = document.getElementById('brandFilter')
+    .value;
+
+  const filtered = allGlazes.filter(g => {
+    const text = `${g.brand} ${g.name} ${g.code}`
+      .toLowerCase();
+
+    return text.includes(search) &&
+      (!brand || g.brand === brand);
+  });
+
+  const results = document.getElementById('glazeResults');
+  results.replaceChildren();
+
+  document.getElementById('count').textContent =
+    filtered.length + ' Glasuren gefunden';
+
+  filtered.forEach(g => {
+    makeCard(results, g.brand, g.name, g.code);
+  });
+}
+
+let galleryRequest = 0;
+
+async function loadGallery() {
+  const request = ++galleryRequest;
+  const filter = document.getElementById('glazeFilter').value;
+  const results = document.getElementById('galleryResults');
+  const status = document.getElementById('galleryStatus');
+
+  results.replaceChildren();
+  status.textContent = 'Laden …';
+
+  let query = db.from('combinations')
+    .select('id, title, firing_temperature')
+    .order('created_at', { ascending: false });
+
+  if (filter) {
+    const { data: layers, error } = await db
+      .from('combination_layers')
+      .select('combination_id')
+      .eq('glaze_id', filter);
+
+    if (request !== galleryRequest) return;
+
+    if (error) {
+      status.textContent = error.message;
+      return;
+    }
+
+    const ids = [...new Set(
+      layers.map(l => l.combination_id)
+    )];
+
+    if (!ids.length) {
+      status.textContent = 'Noch keine passenden Kombinationen.';
+      return;
+    }
+
+    query = query.in('id', ids);
+  }
+
+  const { data, error } = await query;
+
+  if (request !== galleryRequest) return;
+
+  if (error) {
+    status.textContent = error.message;
+    return;
+  }
+
+  status.textContent = data.length
+    ? data.length + ' Kombinationen'
+    : 'Noch keine Kombinationen vorhanden.';
+
+  data.forEach(c => {
+    makeCard(
+      results,
+      'Community',
+      c.title,
+      c.firing_temperature
+        ? c.firing_temperature + ' °C'
+        : ''
+    );
+  });
+}
+
+document.getElementById('search')
+  .addEventListener('input', renderGlazes);
+
+document.getElementById('brandFilter')
+  .addEventListener('change', renderGlazes);
+
+document.getElementById('glazeFilter')
+  .addEventListener('change', loadGallery);
+
+loadGlazes();
+loadGallery();
+</script>
+
+</body>
+</html>
