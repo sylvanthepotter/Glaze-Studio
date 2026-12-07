@@ -52,6 +52,10 @@ input, select, textarea {
   margin: 6px 0 12px;
 }
 
+textarea {
+  min-height: 85px;
+}
+
 label {
   display: block;
   margin-top: 8px;
@@ -70,6 +74,12 @@ button {
 button.secondary {
   background: white;
   color: #354638;
+}
+
+button.danger {
+  background: white;
+  color: #a44747;
+  border-color: #d7a4a4;
 }
 
 button:disabled {
@@ -93,7 +103,7 @@ button:disabled {
   gap: 14px;
 }
 
-.hidden, [hidden] {
+[hidden] {
   display: none !important;
 }
 
@@ -198,16 +208,58 @@ fieldset {
   border-color: #efcecc;
 }
 
-.favorite-count {
-  color: #687567;
-  font-size: 14px;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
 }
 
-#favoriteNotice {
-  padding: 14px;
-  background: #e2e9dc;
+.existing-photo {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.existing-photo img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+#existingPhotos {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+  gap: 10px;
+}
+
+.stats {
+  display: flex;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.stat {
+  flex: 1;
+  text-align: center;
+  background: #f7f5ef;
+  padding: 15px 5px;
   border-radius: 12px;
-  margin-bottom: 16px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 5px;
+}
+
+#globalMessage {
+  max-width: 1000px;
+  margin: auto;
+  padding: 0 18px;
+  overflow-wrap: anywhere;
 }
 
 a {
@@ -226,6 +278,8 @@ a {
   </div>
 </header>
 
+<p id="globalMessage" role="status"></p>
+
 <main>
 
 <!-- COMMUNITY-GALERIE -->
@@ -242,7 +296,6 @@ a {
   </select>
 
   <p id="galleryStatus" role="status"></p>
-  <p id="favoriteMessage" role="status"></p>
 
   <div id="galleryGrid" class="grid"></div>
 
@@ -297,11 +350,11 @@ a {
 
 </section>
 
-<!-- KOMBINATION HINZUFÜGEN -->
+<!-- KOMBINATION ERSTELLEN UND BEARBEITEN -->
 
 <section id="add" hidden>
 
-  <h2>Kombination hinzufügen</h2>
+  <h2 id="editorTitle">Kombination hinzufügen</h2>
 
   <div id="loginNotice" class="card">
     Bitte melde dich zuerst unter Profil an.
@@ -360,15 +413,31 @@ a {
           maxlength="4000"></textarea>
       </label>
 
+      <div id="existingPhotoSection" hidden>
+
+        <h3>Bestehende Fotos</h3>
+
+        <p class="muted">
+          Entfernte Fotos werden erst beim
+          Speichern endgültig gelöscht.
+        </p>
+
+        <div id="existingPhotos"></div>
+
+      </div>
+
       <label>
-        Fotos (bis zu 5, je max. 5 MB)
+        Neue Fotos (insgesamt maximal 5)
         <input id="files"
           type="file"
           accept="image/jpeg,image/png,image/webp"
           multiple>
       </label>
 
+      <p id="photoCount" class="muted"></p>
+
       <p class="muted">
+        Maximal 5 MB pro Foto.
         Fotos und Angaben werden öffentlich.
         Lade nur eigene Bilder ohne private
         Informationen hoch.
@@ -381,7 +450,20 @@ a {
         und möchte den Beitrag öffentlich teilen.
       </label>
 
-      <button>Veröffentlichen</button>
+      <div class="actions">
+
+        <button id="saveCombo">
+          Veröffentlichen
+        </button>
+
+        <button type="button"
+          id="cancelEdit"
+          class="secondary"
+          hidden>
+          Abbrechen
+        </button>
+
+      </div>
 
     </fieldset>
 
@@ -399,13 +481,15 @@ a {
 
   <p>Deine persönlichen Lieblingskombinationen.</p>
 
-  <div id="favoriteNotice" hidden>
+  <div id="favoriteNotice" class="card" hidden>
+
     Bitte melde dich an, um deine Favoriten
     zu speichern und anzuschauen.
 
     <button id="favoriteLogin">
       Zum Profil
     </button>
+
   </div>
 
   <p id="favoritesStatus" role="status"></p>
@@ -454,18 +538,45 @@ a {
 
   </div>
 
-  <div id="userProfile" class="card" hidden>
+  <div id="userProfile" hidden>
 
-    <h3 id="userName"></h3>
-    <p id="userEmail"></p>
+    <div class="card">
 
-    <p id="profileFavoriteCount"></p>
+      <h3 id="userName"></h3>
 
-    <button id="openFavorites" class="secondary">
-      Meine Favoriten ansehen
+      <p id="userEmail" class="muted"></p>
+
+      <div class="stats">
+
+        <div class="stat">
+          <strong id="ownCount">0</strong>
+          Kombinationen
+        </div>
+
+        <div class="stat">
+          <strong id="profileFavoriteCount">0</strong>
+          Favoriten
+        </div>
+
+      </div>
+
+      <button id="openFavorites" class="secondary">
+        Meine Favoriten
+      </button>
+
+      <button id="logout">Abmelden</button>
+
+    </div>
+
+    <h2>Meine Kombinationen</h2>
+
+    <button id="newCombination">
+      + Neue Kombination
     </button>
 
-    <button id="logout">Abmelden</button>
+    <p id="ownStatus" role="status"></p>
+
+    <div id="ownGrid" class="grid"></div>
 
   </div>
 
@@ -520,24 +631,35 @@ const bucket = 'glaze-photos';
 let db;
 let user = null;
 let glazes = [];
-let request = 0;
+
 let authVersion = 0;
+let galleryRequest = 0;
 let favoriteRequest = 0;
+let ownRequest = 0;
 
 let favoriteIds = new Set();
 let favoritesReady = false;
 
 const pendingFavorites = new Set();
 
+let editingId = null;
+let originalPhotos = [];
+let keptPhotos = [];
+let saving = false;
+let deleting = false;
+
 const combinationSelect = `
   id,
+  user_id,
   title,
   description,
   clay_body,
   firing_temperature,
   firing_schedule,
   firing_atmosphere,
+  created_at,
   combination_layers(
+    glaze_id,
     layer_order,
     coats,
     glazes(brand,name,code)
@@ -548,11 +670,13 @@ const combinationSelect = `
 // HILFSFUNKTIONEN
 
 function msg(id, s, error = false) {
+
   $(id).textContent = s;
   $(id).classList.toggle('error', error);
 }
 
 function check(r) {
+
   if (r.error) throw r.error;
   return r.data;
 }
@@ -565,6 +689,36 @@ function node(tag, text, cls) {
   if (cls) e.className = cls;
 
   return e;
+}
+
+function button(text, cls, action) {
+
+  const b = node('button', text, cls);
+
+  b.type = 'button';
+  b.onclick = action;
+
+  return b;
+}
+
+function photoUrl(path) {
+
+  return db.storage
+    .from(bucket)
+    .getPublicUrl(path)
+    .data.publicUrl;
+}
+
+function setMutationBusy() {
+
+  const busy = saving || deleting;
+
+  $('comboFields').disabled = busy;
+  $('logout').disabled = busy;
+  $('newCombination').disabled = busy;
+
+  document.querySelectorAll('.owner-action')
+    .forEach(b => b.disabled = busy);
 }
 
 // NAVIGATION
@@ -583,17 +737,36 @@ function page(id) {
     loadFavoriteGallery();
   }
 
+  if (id === 'profile' && user) {
+    loadOwnCombinations();
+  }
+
   window.scrollTo(0, 0);
 }
 
 document.querySelectorAll('nav button')
   .forEach(b => {
+
     b.onclick = () => page(b.dataset.page);
   });
 
-$('favoriteLogin').onclick = () => page('profile');
+$('favoriteLogin').onclick =
+  () => page('profile');
 
-$('openFavorites').onclick = () => page('favorites');
+$('openFavorites').onclick =
+  () => page('favorites');
+
+$('newCombination').onclick = () => {
+
+  if (saving || deleting) return;
+
+  if (editingId && !confirm(
+    'Aktuelle Bearbeitung verwerfen?'
+  )) return;
+
+  resetEditor();
+  page('add');
+};
 
 // GLASUREN LADEN
 
@@ -610,7 +783,6 @@ function fill(select, items, first) {
       (g.code ? ' (' + g.code + ')' : ''),
       g.id
     ));
-
   });
 
   select.value = old;
@@ -622,11 +794,24 @@ function fill(select, items, first) {
 
 async function loadGlazes() {
 
-  glazes = check(await db
-    .from('glazes')
-    .select('id,brand,name,code')
-    .order('brand')
-    .order('name'));
+  const rows = [];
+
+  for (let offset = 0; ; offset += 500) {
+
+    const batch = check(await db
+      .from('glazes')
+      .select('id,brand,name,code')
+      .order('brand')
+      .order('name')
+      .order('id')
+      .range(offset, offset + 499));
+
+    rows.push(...batch);
+
+    if (batch.length < 500) break;
+  }
+
+  glazes = rows;
 
   const old = $('brand').value;
 
@@ -656,8 +841,6 @@ async function loadGlazes() {
 
   msg('connection', 'Mit Datenbank verbunden');
 }
-
-// GLASUREN SUCHEN
 
 function renderGlazes() {
 
@@ -693,34 +876,31 @@ function renderGlazes() {
 $('search').oninput = renderGlazes;
 $('brand').onchange = renderGlazes;
 
-// FAVORITEN-HERZEN AKTUALISIEREN
+// FAVORITEN
 
-function updateHeart(button) {
+function updateHeart(b) {
 
-  const id = button.dataset.combination;
-
+  const id = b.dataset.combination;
   const saved = favoriteIds.has(id);
 
-  button.textContent = saved ? '♥' : '♡';
+  b.textContent = saved ? '♥' : '♡';
 
-  button.classList.toggle('saved', saved);
+  b.classList.toggle('saved', saved);
 
-  button.setAttribute(
-    'aria-pressed', String(saved)
-  );
+  b.setAttribute('aria-pressed', String(saved));
 
-  button.setAttribute(
+  b.setAttribute(
     'aria-label',
     saved
       ? 'Aus Favoriten entfernen'
       : 'Zu Favoriten hinzufügen'
   );
 
-  button.title = saved
+  b.title = saved
     ? 'Aus Favoriten entfernen'
     : 'Zu Favoriten hinzufügen';
 
-  button.disabled =
+  b.disabled =
     pendingFavorites.has(id) ||
     (!!user && !favoritesReady);
 }
@@ -734,47 +914,39 @@ function updateFavoriteUI() {
     favoriteIds.size ? '♥' : '♡';
 
   $('profileFavoriteCount').textContent =
-    favoritesReady
-      ? favoriteIds.size + ' gespeicherte Favoriten'
-      : 'Favoriten noch nicht geladen';
+    favoritesReady ? favoriteIds.size : '–';
 }
-
-// FAVORITEN AUS DATENBANK LADEN
 
 async function loadFavoriteIds() {
 
   const v = authVersion;
+  const uid = user?.id;
 
   favoritesReady = false;
   favoriteIds.clear();
 
   updateFavoriteUI();
 
-  if (!user) return;
+  if (!uid) return;
 
   try {
 
     const ids = new Set();
 
-    let offset = 0;
-    const size = 500;
-
-    while (true) {
+    for (let offset = 0; ; offset += 500) {
 
       const rows = check(await db
         .from('favorites')
         .select('combination_id')
-        .eq('user_id', user.id)
+        .eq('user_id', uid)
         .order('combination_id')
-        .range(offset, offset + size - 1));
+        .range(offset, offset + 499));
 
       if (v !== authVersion) return;
 
       rows.forEach(r => ids.add(r.combination_id));
 
-      if (rows.length < size) break;
-
-      offset += size;
+      if (rows.length < 500) break;
     }
 
     if (v !== authVersion) return;
@@ -784,21 +956,15 @@ async function loadFavoriteIds() {
 
     updateFavoriteUI();
 
-    msg('favoriteMessage', '');
-
   } catch(e) {
 
-    if (v !== authVersion) return;
+    if (v === authVersion) {
 
-    msg('favoriteMessage',
-      'Favoriten konnten nicht geladen werden: ' +
-      e.message, true);
-
-    updateFavoriteUI();
+      msg('globalMessage',
+        'Favoritenfehler: ' + e.message, true);
+    }
   }
 }
-
-// FAVORIT SPEICHERN ODER ENTFERNEN
 
 async function toggleFavorite(id) {
 
@@ -812,9 +978,8 @@ async function toggleFavorite(id) {
     return;
   }
 
-  if (!favoritesReady || pendingFavorites.has(id)) {
-    return;
-  }
+  if (!favoritesReady ||
+      pendingFavorites.has(id)) return;
 
   const uid = user.id;
   const v = authVersion;
@@ -853,14 +1018,14 @@ async function toggleFavorite(id) {
 
       favoriteIds.delete(id);
 
-      msg('favoriteMessage',
+      msg('globalMessage',
         'Aus Favoriten entfernt.');
 
     } else {
 
       favoriteIds.add(id);
 
-      msg('favoriteMessage',
+      msg('globalMessage',
         'In deinen Favoriten gespeichert.');
     }
 
@@ -872,10 +1037,7 @@ async function toggleFavorite(id) {
 
     if (v === authVersion) {
 
-      msg('favoriteMessage',
-        'Favoritenfehler: ' + e.message, true);
-
-      msg('favoritesStatus',
+      msg('globalMessage',
         'Favoritenfehler: ' + e.message, true);
     }
 
@@ -890,7 +1052,7 @@ async function toggleFavorite(id) {
   }
 }
 
-// KOMBINATIONSKARTE ERSTELLEN
+// KOMBINATIONSKARTE
 
 function makeCombinationCard(c) {
 
@@ -904,11 +1066,7 @@ function makeCombinationCard(c) {
 
     img.alt = c.title;
     img.loading = 'lazy';
-
-    img.src = db.storage
-      .from(bucket)
-      .getPublicUrl(p.storage_path)
-      .data.publicUrl;
+    img.src = photoUrl(p.storage_path);
 
     photos.append(img);
   }
@@ -932,21 +1090,19 @@ function makeCombinationCard(c) {
 
   const title = node('h3', c.title);
 
-  const heart = node('button', '♡', 'heart-button');
-
-  heart.type = 'button';
+  const heart = button(
+    '♡', 'heart-button',
+    () => toggleFavorite(c.id)
+  );
 
   heart.dataset.combination = c.id;
-
-  heart.onclick = () => toggleFavorite(c.id);
 
   updateHeart(heart);
 
   heading.append(title, heart);
-
   card.append(heading);
 
-  for (const l of (c.combination_layers || [])
+  for (const l of [...(c.combination_layers || [])]
     .sort((a,b) => a.layer_order - b.layer_order)) {
 
     const g = l.glazes;
@@ -970,9 +1126,36 @@ function makeCombinationCard(c) {
   ]) {
 
     if (value) {
-
       card.append(node('p', label + ': ' + value));
     }
+  }
+
+  // Nur bei eigenen Kombinationen
+
+  if (user && c.user_id === user.id) {
+
+    card.append(node('p',
+      'Deine Kombination', 'muted'));
+
+    const actions = node('div', null, 'actions');
+
+    const edit = button(
+      '✎ Bearbeiten',
+      'secondary owner-action',
+      () => editCombination(c.id)
+    );
+
+    const del = button(
+      'Löschen',
+      'danger owner-action',
+      () => deleteCombination(c.id)
+    );
+
+    edit.disabled = saving || deleting;
+    del.disabled = saving || deleting;
+
+    actions.append(edit, del);
+    card.append(actions);
   }
 
   return card;
@@ -982,7 +1165,7 @@ function makeCombinationCard(c) {
 
 async function loadGallery() {
 
-  const seq = ++request;
+  const seq = ++galleryRequest;
 
   msg('galleryStatus', 'Laden …');
 
@@ -1005,7 +1188,7 @@ async function loadGallery() {
           .map(l => l.combination_id)
       )];
 
-      if (seq !== request) return;
+      if (seq !== galleryRequest) return;
 
       if (!ids.length) {
 
@@ -1020,7 +1203,7 @@ async function loadGallery() {
 
     const rows = check(await q);
 
-    if (seq !== request) return;
+    if (seq !== galleryRequest) return;
 
     msg('galleryStatus', rows.length
       ? rows.length + ' Kombinationen (max. 100 angezeigt)'
@@ -1035,7 +1218,7 @@ async function loadGallery() {
 
   } catch(e) {
 
-    if (seq === request) {
+    if (seq === galleryRequest) {
 
       msg('galleryStatus',
         'Fehler: ' + e.message, true);
@@ -1045,7 +1228,7 @@ async function loadGallery() {
 
 $('filter').onchange = loadGallery;
 
-// PERSÖNLICHE FAVORITEN-GALERIE
+// FAVORITEN-GALERIE
 
 async function loadFavoriteGallery() {
 
@@ -1059,14 +1242,13 @@ async function loadFavoriteGallery() {
   if (!user) {
 
     msg('favoritesStatus', '');
-
     return;
   }
 
   if (!favoritesReady) {
 
     msg('favoritesStatus',
-      'Favoriten noch nicht geladen. Bitte erneut versuchen.');
+      'Favoriten noch nicht geladen.');
 
     return;
   }
@@ -1074,7 +1256,7 @@ async function loadFavoriteGallery() {
   if (!favoriteIds.size) {
 
     msg('favoritesStatus',
-      'Du hast noch keine Favoriten. Markiere eine Kombination mit dem Herz.');
+      'Du hast noch keine Favoriten.');
 
     return;
   }
@@ -1090,7 +1272,7 @@ async function loadFavoriteGallery() {
 
       const batch = check(await db
         .from('combinations')
-        .select(combinationSelect + ',created_at')
+        .select(combinationSelect)
         .in('id', ids.slice(i, i + 100)));
 
       if (seq !== favoriteRequest ||
@@ -1128,9 +1310,83 @@ async function loadFavoriteGallery() {
   }
 }
 
-// GLASURSCHICHTEN HINZUFÜGEN
+// EIGENE KOMBINATIONEN
 
-function addLayer() {
+async function loadOwnCombinations() {
+
+  const seq = ++ownRequest;
+  const v = authVersion;
+  const uid = user?.id;
+
+  $('ownGrid').replaceChildren();
+
+  $('ownCount').textContent = '–';
+
+  if (!uid) return;
+
+  msg('ownStatus', 'Deine Kombinationen werden geladen …');
+
+  try {
+
+    const rows = [];
+
+    for (let offset = 0; ; offset += 100) {
+
+      const batch = check(await db
+        .from('combinations')
+        .select(combinationSelect)
+        .eq('user_id', uid)
+        .order('created_at', {ascending: false})
+        .order('id')
+        .range(offset, offset + 99));
+
+      if (seq !== ownRequest ||
+          v !== authVersion) return;
+
+      rows.push(...batch);
+
+      if (batch.length < 100) break;
+    }
+
+    if (seq !== ownRequest ||
+        v !== authVersion) return;
+
+    $('ownCount').textContent = rows.length;
+
+    msg('ownStatus', rows.length
+      ? ''
+      : 'Du hast noch keine eigenen Kombinationen.');
+
+    rows.forEach(c => {
+
+      $('ownGrid').append(
+        makeCombinationCard(c)
+      );
+    });
+
+  } catch(e) {
+
+    if (seq === ownRequest &&
+        v === authVersion) {
+
+      msg('ownStatus',
+        'Fehler: ' + e.message, true);
+    }
+  }
+}
+
+async function refreshViews() {
+
+  await Promise.all([
+    loadGallery(),
+    loadOwnCombinations(),
+    loadFavoriteGallery()
+  ]);
+}
+
+// GLASURSCHICHTEN
+
+function addLayer(glazeId = '', coats = 1) {
 
   const row = node('div', null, 'layer');
 
@@ -1142,6 +1398,12 @@ function addLayer() {
 
   fill(s, glazes, 'Glasur auswählen');
 
+  s.value = glazeId;
+
+  if (s.selectedIndex < 0) {
+    s.selectedIndex = 0;
+  }
+
   const label = node('label', 'Anzahl Schichten');
 
   const n = node('input');
@@ -1149,32 +1411,54 @@ function addLayer() {
   n.type = 'number';
   n.min = 1;
   n.max = 50;
-  n.value = 1;
+  n.value = coats;
   n.required = true;
 
   label.append(n);
 
-  const remove = node(
-    'button', 'Schicht entfernen', 'secondary'
+  const actions = node('div', null, 'actions');
+
+  const up = button(
+    '↑ Nach oben', 'secondary', () => {
+
+      const previous = row.previousElementSibling;
+
+      if (previous) {
+
+        $('layers').insertBefore(row, previous);
+      }
+    }
   );
 
-  remove.type = 'button';
+  const down = button(
+    '↓ Nach unten', 'secondary', () => {
 
-  remove.onclick = () => {
+      const next = row.nextElementSibling;
 
-    if ($('layers').children.length > 1) {
-      row.remove();
+      if (next) {
+
+        $('layers').insertBefore(next, row);
+      }
     }
-  };
+  );
 
-  row.append(s, label, remove);
+  const remove = button(
+    'Entfernen', 'danger', () => {
+
+      if ($('layers').children.length > 1) {
+        row.remove();
+      }
+    }
+  );
+
+  actions.append(up, down, remove);
+
+  row.append(s, label, actions);
 
   $('layers').append(row);
 }
 
-$('addLayer').onclick = addLayer;
-
-addLayer();
+$('addLayer').onclick = () => addLayer();
 
 // NEUE GLASUR SPEICHERN
 
@@ -1232,32 +1516,250 @@ $('glazeForm').onsubmit = async e => {
   }
 };
 
-// KOMBINATION UND FOTOS SPEICHERN
+// FOTOANZEIGE IM EDITOR
+
+function updatePhotoCount() {
+
+  const total =
+    keptPhotos.length + $('files').files.length;
+
+  msg('photoCount',
+    total + ' von maximal 5 Fotos ausgewählt',
+    total > 5);
+}
+
+$('files').onchange = updatePhotoCount;
+
+function renderExistingPhotos() {
+
+  $('existingPhotos').replaceChildren();
+
+  $('existingPhotoSection').hidden =
+    !editingId || !originalPhotos.length;
+
+  originalPhotos.forEach(path => {
+
+    const keep = keptPhotos.includes(path);
+
+    const box = node(
+      'div', null, 'existing-photo'
+    );
+
+    const img = node('img');
+
+    img.src = photoUrl(path);
+    img.alt = 'Bestehendes Foto';
+
+    if (!keep) {
+      img.style.opacity = '.35';
+    }
+
+    const remove = button(
+      keep ? 'Entfernen' : 'Behalten',
+      keep ? 'danger' : 'secondary',
+      () => {
+
+        if (keptPhotos.includes(path)) {
+
+          keptPhotos = keptPhotos.filter(
+            p => p !== path
+          );
+
+        } else {
+
+          keptPhotos.push(path);
+        }
+
+        renderExistingPhotos();
+      }
+    );
+
+    box.append(img, remove);
+
+    $('existingPhotos').append(box);
+  });
+
+  updatePhotoCount();
+}
+
+// EDITOR ZURÜCKSETZEN
+
+function resetEditor() {
+
+  editingId = null;
+
+  originalPhotos = [];
+  keptPhotos = [];
+
+  $('comboForm').reset();
+
+  $('layers').replaceChildren();
+
+  addLayer();
+
+  $('editorTitle').textContent =
+    'Kombination hinzufügen';
+
+  $('saveCombo').textContent =
+    'Veröffentlichen';
+
+  $('cancelEdit').hidden = true;
+
+  renderExistingPhotos();
+
+  msg('comboMessage', '');
+}
+
+$('cancelEdit').onclick = () => {
+
+  if (saving) return;
+
+  if (!confirm('Änderungen verwerfen?')) return;
+
+  resetEditor();
+
+  page('profile');
+};
+
+// BESTEHENDE KOMBINATION BEARBEITEN
+
+async function editCombination(id) {
+
+  if (!user || saving || deleting) return;
+
+  if (editingId && !confirm(
+    'Aktuelle Bearbeitung verwerfen?'
+  )) return;
+
+  const uid = user.id;
+  const v = authVersion;
+
+  try {
+
+    const c = check(await db
+      .from('combinations')
+      .select(combinationSelect)
+      .eq('id', id)
+      .eq('user_id', uid)
+      .single());
+
+    if (v !== authVersion ||
+        saving || deleting) return;
+
+    resetEditor();
+
+    editingId = c.id;
+
+    const f = $('comboForm');
+
+    for (const key of [
+      'title',
+      'description',
+      'clay_body',
+      'firing_temperature',
+      'firing_schedule',
+      'firing_atmosphere'
+    ]) {
+
+      f.elements.namedItem(key).value =
+        c[key] ?? '';
+    }
+
+    $('layers').replaceChildren();
+
+    const layers = [...(c.combination_layers || [])]
+      .sort((a,b) => a.layer_order - b.layer_order);
+
+    layers.forEach(l => {
+
+      addLayer(l.glaze_id, l.coats);
+    });
+
+    if (!layers.length) addLayer();
+
+    originalPhotos = (c.photos || [])
+      .map(p => p.storage_path);
+
+    keptPhotos = [...originalPhotos];
+
+    $('editorTitle').textContent =
+      'Kombination bearbeiten';
+
+    $('saveCombo').textContent =
+      'Änderungen speichern';
+
+    $('cancelEdit').hidden = false;
+
+    renderExistingPhotos();
+
+    page('add');
+
+  } catch(e) {
+
+    msg('globalMessage',
+      'Bearbeiten fehlgeschlagen: ' + e.message,
+      true);
+  }
+}
+
+// BILDDATEIEN ENTFERNEN
+
+async function removeStoragePaths(paths, uid, id) {
+
+  const unique = [...new Set(paths)];
+
+  const safe = unique.filter(path =>
+    path.startsWith(uid + '/' + id + '/')
+  );
+
+  if (safe.length !== unique.length) {
+    throw Error('Unerwarteter Fotopfad.');
+  }
+
+  if (!safe.length) return;
+
+  check(await db.storage
+    .from(bucket)
+    .remove(safe));
+}
+
+// KOMBINATION ERSTELLEN ODER SPEICHERN
 
 $('comboForm').onsubmit = async e => {
 
   e.preventDefault();
 
-  if (!user) return;
+  if (!user || saving || deleting) return;
 
   const f = e.currentTarget;
 
-  const d = Object.fromEntries(new FormData(f));
-
   const uid = user.id;
+  const v = authVersion;
+
+  const isEdit = !!editingId;
+
+  const id = editingId || crypto.randomUUID();
+
+  const d = Object.fromEntries(new FormData(f));
 
   const files = [...$('files').files];
 
+  const keep = [...keptPhotos];
+
+  const removed = originalPhotos.filter(
+    path => !keep.includes(path)
+  );
+
   const layers = [...$('layers').children]
-    .map((r, i) => ({
+    .map(r => ({
       glaze_id: r.querySelector('select').value,
-      coats: Number(r.querySelector('input').value),
-      layer_order: i + 1
+      coats: Number(r.querySelector('input').value)
     }));
 
-  let id = null;
-  let paths = [];
-  let attempted = false;
+  const uploaded = [];
+
+  let committed = false;
+  let saveAttempted = false;
 
   try {
 
@@ -1275,7 +1777,7 @@ $('comboForm').onsubmit = async e => {
       );
     }
 
-    if (files.length > 5 ||
+    if (keep.length + files.length > 5 ||
         files.some(f =>
           f.size > 5 * 1024 * 1024 ||
           !['image/jpeg', 'image/png', 'image/webp']
@@ -1287,16 +1789,20 @@ $('comboForm').onsubmit = async e => {
       );
     }
 
-    $('comboFields').disabled = true;
+    saving = true;
+
+    setMutationBusy();
 
     msg('comboMessage',
-      'Fotos und Kombination werden gespeichert …');
+      'Kombination wird gespeichert …');
 
-    id = crypto.randomUUID();
-
-    // Fotos hochladen
+    // Neue Fotos hochladen
 
     for (const file of files) {
+
+      if (v !== authVersion) {
+        throw Error('Anmeldung hat sich geändert.');
+      }
 
       const ext = {
         'image/jpeg': 'jpg',
@@ -1308,7 +1814,7 @@ $('comboForm').onsubmit = async e => {
         uid + '/' + id + '/' +
         crypto.randomUUID() + '.' + ext;
 
-      paths.push(path);
+      uploaded.push(path);
 
       check(await db.storage
         .from(bucket)
@@ -1318,109 +1824,202 @@ $('comboForm').onsubmit = async e => {
         }));
     }
 
-    // Kombination speichern
+    if (v !== authVersion) {
+      throw Error('Anmeldung hat sich geändert.');
+    }
 
-    attempted = true;
+    // Datenbank gemeinsam aktualisieren
 
-    check(await db.from('combinations').insert({
+    saveAttempted = true;
 
-      id: id,
-      user_id: uid,
-      title: d.title.trim(),
-      description: d.description.trim(),
-      clay_body: d.clay_body.trim(),
+    check(await db.rpc('save_combination_v5', {
 
-      firing_temperature: d.firing_temperature
-        ? Number(d.firing_temperature)
-        : null,
+      p_id: id,
 
-      firing_schedule: d.firing_schedule.trim(),
-      firing_atmosphere: d.firing_atmosphere.trim()
+      p_details: {
+        title: d.title.trim(),
+        description: d.description.trim(),
+        clay_body: d.clay_body.trim(),
+        firing_temperature: d.firing_temperature
+          ? Number(d.firing_temperature)
+          : null,
+        firing_schedule: d.firing_schedule.trim(),
+        firing_atmosphere: d.firing_atmosphere.trim()
+      },
+
+      p_layers: layers,
+
+      p_paths: [...keep, ...uploaded],
+
+      p_edit: isEdit
 
     }));
 
-    // Glasurschichten speichern
+    committed = true;
 
-    check(await db
-      .from('combination_layers')
-      .insert(layers.map(l => ({
-        ...l,
-        combination_id: id
-      }))));
+    // Alte Fotos erst nach erfolgreichem Speichern löschen
 
-    // Fotoeinträge speichern
+    let cleanupWarning = '';
 
-    if (paths.length) {
+    try {
 
-      check(await db.from('photos')
-        .insert(paths.map(storage_path => ({
-          combination_id: id,
-          storage_path
-        }))));
+      await removeStoragePaths(removed, uid, id);
+
+    } catch(e) {
+
+      cleanupWarning =
+        ' Alte Bilddateien konnten nicht vollständig entfernt werden.';
     }
 
-    f.reset();
+    if (v !== authVersion) return;
 
-    $('layers').replaceChildren();
-
-    addLayer();
-
-    msg('comboMessage',
-      'Kombination veröffentlicht!');
+    resetEditor();
 
     $('filter').value = '';
 
-    await loadGallery();
+    await refreshViews();
 
-    page('gallery');
+    page(isEdit ? 'profile' : 'gallery');
+
+    msg('globalMessage',
+      (isEdit
+        ? 'Änderungen gespeichert!'
+        : 'Kombination veröffentlicht!') +
+      cleanupWarning,
+      !!cleanupWarning);
 
   } catch(e) {
 
-    let cleanup = false;
+    let warning = '';
 
-    if (attempted) {
+    // Vor dem Datenbankaufruf können neue Fotos
+    // gefahrlos entfernt werden.
+    // Bei unklarem Datenbankstatus nichts löschen.
 
-      try {
-
-        check(await db
-          .from('combinations')
-          .delete()
-          .eq('id', id)
-          .eq('user_id', uid));
-
-      } catch {
-
-        cleanup = true;
-      }
-    }
-
-    if (paths.length) {
+    if (!committed && !saveAttempted &&
+        uploaded.length && v === authVersion) {
 
       try {
 
-        check(await db.storage
-          .from(bucket)
-          .remove(paths));
+        await removeStoragePaths(uploaded, uid, id);
 
       } catch {
 
-        cleanup = true;
+        warning =
+          ' Neue Bilddateien konnten nicht vollständig entfernt werden.';
       }
+
+    } else if (saveAttempted && !committed) {
+
+      warning =
+        ' Bitte zuerst prüfen, ob die Kombination gespeichert wurde, bevor du es erneut versuchst.';
     }
 
     msg('comboMessage',
-      'Speichern fehlgeschlagen: ' + e.message +
-      (cleanup
-        ? ' Automatische Bereinigung unvollständig. Bitte vor erneutem Versuch Supabase prüfen.'
-        : ''),
-      true
-    );
+      'Fehler: ' + e.message + warning, true);
+
+    msg('globalMessage',
+      'Speichervorgang prüfen: ' + e.message + warning,
+      true);
 
   } finally {
 
-    $('comboFields').disabled = false;
+    saving = false;
+
+    setMutationBusy();
   }
 };
+
+// KOMBINATION LÖSCHEN
+
+async function deleteCombination(id) {
+
+  if (!user || saving || deleting) return;
+
+  const uid = user.id;
+  const v = authVersion;
+
+  deleting = true;
+
+  setMutationBusy();
+
+  try {
+
+    const c = check(await db
+      .from('combinations')
+      .select('id,title,photos(storage_path)')
+      .eq('id', id)
+      .eq('user_id', uid)
+      .single());
+
+    if (v !== authVersion) return;
+
+    const confirmed = confirm(
+      'Möchtest du "' + c.title +
+      '" wirklich endgültig löschen?\n\n' +
+      'Die Kombination, ihre Glasurschichten und Fotos ' +
+      'werden entfernt. Dieser Vorgang kann nicht ' +
+      'rückgängig gemacht werden.'
+    );
+
+    if (!confirmed) return;
+
+    msg('globalMessage',
+      'Kombination wird gelöscht …');
+
+    const paths = (c.photos || [])
+      .map(p => p.storage_path);
+
+    // Zuerst Datenbankeinträge löschen
+
+    check(await db.rpc(
+      'delete_combination_v5',
+      {p_id: id}
+    ));
+
+    // Anschliessend die Bilddateien entfernen
+
+    let warning = '';
+
+    try {
+
+      await removeStoragePaths(paths, uid, id);
+
+    } catch {
+
+      warning =
+        ' Einige Bilddateien müssen noch im Storage entfernt werden.';
+    }
+
+    if (v !== authVersion) return;
+
+    favoriteIds.delete(id);
+
+    updateFavoriteUI();
+
+    if (editingId === id) {
+      resetEditor();
+    }
+
+    await refreshViews();
+
+    msg('globalMessage',
+      'Kombination gelöscht.' + warning,
+      !!warning);
+
+  } catch(e) {
+
+    msg('globalMessage',
+      'Löschen fehlgeschlagen: ' + e.message,
+      true);
+
+  } finally {
+
+    deleting = false;
+
+    setMutationBusy();
+  }
+}
 
 // REGISTRIERUNG UND ANMELDUNG
 
@@ -1431,6 +2030,8 @@ function authBusy(b) {
 }
 
 async function auth(action) {
+
+  if (saving || deleting) return;
 
   authBusy(true);
 
@@ -1485,7 +2086,7 @@ async function auth(action) {
 
       msg('authMessage', data.session
         ? 'Konto erstellt.'
-        : 'Bitte überprüfe dein E-Mail-Postfach und bestätige die Registrierung.');
+        : 'Bitte bestätige die Registrierung per E-Mail.');
 
     } else {
 
@@ -1506,6 +2107,8 @@ async function auth(action) {
   } finally {
 
     authBusy(false);
+
+    setMutationBusy();
   }
 }
 
@@ -1521,32 +2124,34 @@ async function sessionChanged(session) {
 
   const nextUser = session?.user || null;
 
-  const sameUser =
-    !!user && user.id === nextUser?.id;
-
-  if (sameUser) {
+  if (user && user.id === nextUser?.id) {
 
     user = nextUser;
-
     return;
   }
 
   const v = ++authVersion;
 
   ++favoriteRequest;
+  ++ownRequest;
+  ++galleryRequest;
 
   user = nextUser;
 
   favoriteIds.clear();
-
   pendingFavorites.clear();
 
   favoritesReady = false;
 
   $('favoritesGrid').replaceChildren();
+  $('ownGrid').replaceChildren();
+  $('galleryGrid').replaceChildren();
 
-  msg('favoriteMessage', '');
+  msg('globalMessage', '');
   msg('favoritesStatus', '');
+  msg('ownStatus', '');
+
+  resetEditor();
 
   $('authForm').hidden = !!user;
   $('userProfile').hidden = !user;
@@ -1597,13 +2202,10 @@ async function sessionChanged(session) {
 
   if (v !== authVersion) return;
 
-  if (!$('favorites').hidden) {
-
-    await loadFavoriteGallery();
-  }
+  await refreshViews();
 }
 
-// SUPABASE VERBINDEN UND APP STARTEN
+// SUPABASE VERBINDEN
 
 async function start() {
 
@@ -1617,6 +2219,8 @@ async function start() {
 
     );
 
+    resetEditor();
+
     db.auth.onAuthStateChange((event, session) => {
 
       setTimeout(() => sessionChanged(session), 0);
@@ -1627,10 +2231,7 @@ async function start() {
       }
     });
 
-    await Promise.all([
-      loadGlazes(),
-      loadGallery()
-    ]);
+    await loadGlazes();
 
   } catch(e) {
 
