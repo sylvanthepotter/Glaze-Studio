@@ -459,6 +459,155 @@ document.getElementById('glazeFilter')
 
 loadGlazes();
 loadGallery();
+
+const appUrl =
+  'https://sylvanthepotter.github.io/Glaze-Studio/';
+
+function authMessage(message) {
+  document.getElementById('authMessage')
+    .textContent = message;
+}
+
+function authBusy(busy) {
+  document.querySelectorAll('#profile button')
+    .forEach(button => {
+      button.disabled = busy;
+    });
+}
+
+async function register() {
+  const username = document
+    .getElementById('username').value.trim();
+
+  const email = document
+    .getElementById('email').value.trim();
+
+  const password = document
+    .getElementById('password').value;
+
+  if (!username || !email || password.length < 8) {
+    authMessage(
+      'Bitte gib einen Benutzernamen, eine E-Mail-Adresse und ein Passwort mit mindestens 8 Zeichen ein.'
+    );
+    return;
+  }
+
+  authBusy(true);
+
+  try {
+    const { data, error } = await db.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo: appUrl,
+        data: { username }
+      }
+    });
+
+    if (error) throw error;
+
+    document.getElementById('password').value = '';
+
+    authMessage(data.session
+      ? 'Dein Konto wurde erstellt.'
+      : 'Bitte überprüfe dein E-Mail-Postfach und bestätige deine Registrierung.'
+    );
+
+  } catch (error) {
+    authMessage('Registrierung: ' + error.message);
+  } finally {
+    authBusy(false);
+  }
+}
+
+async function login() {
+  const email = document
+    .getElementById('email').value.trim();
+
+  const password = document
+    .getElementById('password').value;
+
+  if (!email || !password) {
+    authMessage('Bitte E-Mail und Passwort eingeben.');
+    return;
+  }
+
+  authBusy(true);
+
+  try {
+    const { error } =
+      await db.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error) throw error;
+
+    document.getElementById('password').value = '';
+    authMessage('Du bist angemeldet.');
+
+  } catch (error) {
+    authMessage('Anmeldung: ' + error.message);
+  } finally {
+    authBusy(false);
+  }
+}
+
+async function logout() {
+  authBusy(true);
+
+  try {
+    const { error } = await db.auth.signOut();
+
+    if (error) throw error;
+
+    authMessage('Du bist abgemeldet.');
+
+  } catch (error) {
+    authMessage(error.message);
+  } finally {
+    authBusy(false);
+  }
+}
+
+async function updateProfile(session) {
+  const user = session?.user;
+
+  document.getElementById('authForm')
+    .classList.toggle('hidden', !!user);
+
+  document.getElementById('userProfile')
+    .classList.toggle('hidden', !user);
+
+  if (!user) return;
+
+  const username =
+    user.user_metadata?.username || 'Töpfer';
+
+  document.getElementById('userName')
+    .textContent = username;
+
+  document.getElementById('userEmail')
+    .textContent = user.email;
+
+  const { error } = await db
+    .from('profiles')
+    .upsert({
+      id: user.id,
+      username: username
+    }, {
+      onConflict: 'id',
+      ignoreDuplicates: true
+    });
+
+  if (error) {
+    authMessage('Profilfehler: ' + error.message);
+  }
+}
+
+db.auth.onAuthStateChange((event, session) => {
+  setTimeout(() => updateProfile(session), 0);
+});
 </script>
 
 </body>
