@@ -12,35 +12,42 @@
 * {
   box-sizing: border-box;
 }
+
 body {
   margin: 0;
   background: #f7f5ef;
   color: #354638;
   font-family: Arial, sans-serif;
 }
+
 header {
   background: #e2e9dc;
   padding: 24px;
   border-bottom: 1px solid #d4ddce;
 }
+
 header h1 {
   margin: 0;
   font-family: Georgia, serif;
   font-size: 32px;
 }
+
 header p {
   margin-bottom: 0;
   color: #687567;
 }
+
 main {
   max-width: 1000px;
   margin: auto;
-  padding: 24px 20px 110px;
+  padding: 24px 20px 120px;
 }
+
 h2 {
   font-family: Georgia, serif;
   font-size: 28px;
 }
+
 input, select {
   width: 100%;
   padding: 14px;
@@ -50,6 +57,13 @@ input, select {
   background: white;
   font-size: 16px;
 }
+
+label {
+  display: block;
+  margin-top: 14px;
+  font-size: 14px;
+}
+
 .grid {
   display: grid;
   grid-template-columns:
@@ -57,6 +71,7 @@ input, select {
   gap: 14px;
   margin-top: 20px;
 }
+
 .card {
   background: white;
   border: 1px solid #e1e5dc;
@@ -64,18 +79,22 @@ input, select {
   padding: 20px;
   overflow-wrap: anywhere;
 }
+
 .card h3 {
   margin: 12px 0 6px;
 }
+
 .brand {
   color: #788574;
   font-size: 12px;
   letter-spacing: 1px;
 }
+
 .code {
   color: #788574;
   font-size: 14px;
 }
+
 nav {
   position: fixed;
   bottom: 0;
@@ -85,27 +104,34 @@ nav {
   background: white;
   border-top: 1px solid #ddd;
   padding: 12px 5px;
-  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  padding-bottom: max(
+    12px, env(safe-area-inset-bottom)
+  );
+  z-index: 100;
 }
+
 nav button {
   flex: 1;
   max-width: 200px;
   border: none;
   background: none;
   color: #63765e;
-  font-size: 13px;
+  font-size: 12px;
   cursor: pointer;
   padding: 8px 2px;
 }
+
 nav button.active {
   background: #e2e9dc;
   border-radius: 12px;
 }
+
 .symbol {
   display: block;
   font-size: 24px;
   margin-bottom: 5px;
 }
+
 .empty {
   background: #eeeee5;
   padding: 28px;
@@ -113,8 +139,9 @@ nav button.active {
   text-align: center;
   line-height: 1.6;
 }
+
 .hidden {
-  display: none;
+  display: none !important;
 }
 
 .auth-button {
@@ -141,15 +168,31 @@ nav button.active {
 }
 
 #authMessage {
+  padding: 12px;
+  border-radius: 10px;
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
 
-#authForm label {
-  display: block;
-  margin-top: 12px;
-  font-size: 14px;
+#authMessage:empty {
+  display: none;
 }
+
+.success {
+  background: #e2e9dc;
+  color: #354638;
+}
+
+.error {
+  background: #fce4e4;
+  color: #9b2929;
+}
+
+#connectionStatus {
+  font-size: 12px;
+  color: #687567;
+}
+
 </style>
 </head>
 
@@ -158,6 +201,7 @@ nav button.active {
 <header>
   <h1>glaze studio.</h1>
   <p>Die Community für kreative Töpfer.</p>
+  <p id="connectionStatus">Verbindung wird aufgebaut ...</p>
 </header>
 
 <main>
@@ -204,11 +248,11 @@ nav button.active {
   </div>
 </section>
 
-
 <section id="profile" class="hidden">
   <h2>Mein Profil</h2>
 
   <div id="authForm" class="card">
+
     <h3>Willkommen bei Glaze Studio</h3>
     <p>Werde Teil unserer Töpfer-Community.</p>
 
@@ -218,24 +262,29 @@ nav button.active {
       autocomplete="nickname">
 
     <label for="email">E-Mail-Adresse</label>
-    <input id="email" type="email"
+    <input id="email"
+      type="email"
       placeholder="Deine E-Mail-Adresse"
       autocomplete="email">
 
     <label for="password">Passwort</label>
-    <input id="password" type="password"
+    <input id="password"
+      type="password"
       placeholder="Mindestens 8 Zeichen"
       autocomplete="current-password">
 
-    <button class="auth-button"
-      onclick="login()">
+    <button id="loginButton"
+      class="auth-button"
+      type="button">
       Anmelden
     </button>
 
-    <button class="auth-button secondary"
-      onclick="register()">
+    <button id="registerButton"
+      class="auth-button secondary"
+      type="button">
       Konto erstellen
     </button>
+
   </div>
 
   <div id="userProfile" class="card hidden">
@@ -243,315 +292,402 @@ nav button.active {
     <p id="userName"></p>
     <p id="userEmail"></p>
 
-    <button class="auth-button"
-      onclick="logout()">
+    <button id="logoutButton"
+      class="auth-button"
+      type="button">
       Abmelden
     </button>
   </div>
 
   <p id="authMessage" role="status"></p>
-</section>
 
+</section>
 
 </main>
 
 <nav>
   <button class="active" data-page="gallery">
-    <span class="symbol">⌂</span>Entdecken
+    <span class="symbol">⌂</span>
+    Entdecken
   </button>
+
   <button data-page="glazes">
-    <span class="symbol">◉</span>Glasuren
+    <span class="symbol">◉</span>
+    Glasuren
   </button>
+
   <button data-page="add">
-    <span class="symbol">＋</span>Hinzufügen
+    <span class="symbol">＋</span>
+    Hinzufügen
   </button>
+
   <button data-page="favorites">
-    <span class="symbol">♡</span>Favoriten
+    <span class="symbol">♡</span>
+    Favoriten
   </button>
+
   <button data-page="profile">
-    <span class="symbol">♙</span>Profil
+    <span class="symbol">♙</span>
+    Profil
   </button>
 </nav>
 
 <script>
-const db = window.supabase.createClient(
-  'https://fgmvaabvreanhessomkc.supabase.co',
-  'sb_publishable_qk7llPaddRku0OMxms1xog_n-Xt69oD'
-);
 
+"use strict";
+
+const SUPABASE_URL =
+  "https://fgmvaabvreanhessomkc.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_qk7llPaddRku0OMxms1xog_n-Xt69oD";
+
+const APP_URL =
+  "https://sylvanthepotter.github.io/Glaze-Studio/";
+
+let db;
 let allGlazes = [];
+let galleryRequest = 0;
+let profileRequest = 0;
+
+function el(id) {
+  return document.getElementById(id);
+}
+
+// NAVIGATION
 
 function showPage(page) {
-  document.querySelectorAll('main section')
+  document.querySelectorAll("main section")
     .forEach(section => {
       section.classList.toggle(
-        'hidden', section.id !== page
+        "hidden", section.id !== page
       );
     });
 
-  document.querySelectorAll('nav button')
+  document.querySelectorAll("nav button")
     .forEach(button => {
       button.classList.toggle(
-        'active', button.dataset.page === page
+        "active",
+        button.dataset.page === page
       );
     });
 }
 
-document.querySelectorAll('nav button')
-  .forEach(button => {
-    button.addEventListener('click', () => {
-      showPage(button.dataset.page);
-    });
-  });
+// KARTEN ERSTELLEN
 
 function makeCard(container, brand, name, code) {
-  const card = document.createElement('article');
-  card.className = 'card';
+  const card = document.createElement("article");
+  card.className = "card";
 
-  const b = document.createElement('div');
-  b.className = 'brand';
-  b.textContent = brand || '';
+  const b = document.createElement("div");
+  b.className = "brand";
+  b.textContent = brand || "";
 
-  const h = document.createElement('h3');
-  h.textContent = name;
+  const h = document.createElement("h3");
+  h.textContent = name || "";
 
-  const c = document.createElement('div');
-  c.className = 'code';
-  c.textContent = code || '';
+  const c = document.createElement("div");
+  c.className = "code";
+  c.textContent = code || "";
 
   card.append(b, h, c);
   container.appendChild(card);
 }
 
+// GLASUREN LADEN
+
 async function loadGlazes() {
-  const { data, error } = await db
-    .from('glazes')
-    .select('id, brand, name, code')
-    .order('brand')
-    .order('name');
+  try {
+    const { data, error } = await db
+      .from("glazes")
+      .select("id, brand, name, code")
+      .order("brand")
+      .order("name");
 
-  if (error) {
-    document.getElementById('count').textContent =
-      'Datenbankfehler: ' + error.message;
-    return;
-  }
+    if (error) throw error;
 
-  allGlazes = data;
+    allGlazes = data || [];
 
-  const brands = [...new Set(data.map(g => g.brand))];
-
-  brands.forEach(brand => {
-    document.getElementById('brandFilter')
-      .add(new Option(brand, brand));
-  });
-
-  data.forEach(glaze => {
-    document.getElementById('glazeFilter').add(
-      new Option(
-        glaze.brand + ' – ' + glaze.name,
-        glaze.id
-      )
+    el("brandFilter").replaceChildren(
+      new Option("Alle Hersteller", "")
     );
-  });
 
-  renderGlazes();
+    el("glazeFilter").replaceChildren(
+      new Option("Alle Glasuren", "")
+    );
+
+    const brands = [
+      ...new Set(allGlazes.map(g => g.brand))
+    ];
+
+    brands.forEach(brand => {
+      el("brandFilter").add(
+        new Option(brand, brand)
+      );
+    });
+
+    allGlazes.forEach(glaze => {
+      el("glazeFilter").add(
+        new Option(
+          glaze.brand + " – " + glaze.name,
+          glaze.id
+        )
+      );
+    });
+
+    el("connectionStatus").textContent =
+      "Mit Datenbank verbunden";
+
+    renderGlazes();
+
+  } catch (error) {
+    el("count").textContent =
+      "Datenbankfehler: " + error.message;
+
+    el("connectionStatus").textContent =
+      "Datenbankfehler: " + error.message;
+  }
 }
 
+// GLASUREN SUCHEN
+
 function renderGlazes() {
-  const search = document.getElementById('search')
+  const search = el("search")
     .value.toLowerCase().trim();
 
-  const brand = document.getElementById('brandFilter')
-    .value;
+  const brand = el("brandFilter").value;
 
   const filtered = allGlazes.filter(g => {
-    const text = `${g.brand} ${g.name} ${g.code}`
-      .toLowerCase();
+    const text =
+      `${g.brand} ${g.name} ${g.code}`
+        .toLowerCase();
 
     return text.includes(search) &&
       (!brand || g.brand === brand);
   });
 
-  const results = document.getElementById('glazeResults');
+  const results = el("glazeResults");
   results.replaceChildren();
 
-  document.getElementById('count').textContent =
-    filtered.length + ' Glasuren gefunden';
+  el("count").textContent =
+    filtered.length + " Glasuren gefunden";
 
   filtered.forEach(g => {
-    makeCard(results, g.brand, g.name, g.code);
-  });
-}
-
-let galleryRequest = 0;
-
-async function loadGallery() {
-  const request = ++galleryRequest;
-  const filter = document.getElementById('glazeFilter').value;
-  const results = document.getElementById('galleryResults');
-  const status = document.getElementById('galleryStatus');
-
-  results.replaceChildren();
-  status.textContent = 'Laden …';
-
-  let query = db.from('combinations')
-    .select('id, title, firing_temperature')
-    .order('created_at', { ascending: false });
-
-  if (filter) {
-    const { data: layers, error } = await db
-      .from('combination_layers')
-      .select('combination_id')
-      .eq('glaze_id', filter);
-
-    if (request !== galleryRequest) return;
-
-    if (error) {
-      status.textContent = error.message;
-      return;
-    }
-
-    const ids = [...new Set(
-      layers.map(l => l.combination_id)
-    )];
-
-    if (!ids.length) {
-      status.textContent = 'Noch keine passenden Kombinationen.';
-      return;
-    }
-
-    query = query.in('id', ids);
-  }
-
-  const { data, error } = await query;
-
-  if (request !== galleryRequest) return;
-
-  if (error) {
-    status.textContent = error.message;
-    return;
-  }
-
-  status.textContent = data.length
-    ? data.length + ' Kombinationen'
-    : 'Noch keine Kombinationen vorhanden.';
-
-  data.forEach(c => {
     makeCard(
       results,
-      'Community',
-      c.title,
-      c.firing_temperature
-        ? c.firing_temperature + ' °C'
-        : ''
+      g.brand,
+      g.name,
+      g.code
     );
   });
 }
 
-document.getElementById('search')
-  .addEventListener('input', renderGlazes);
+// COMMUNITY-GALERIE
 
-document.getElementById('brandFilter')
-  .addEventListener('change', renderGlazes);
+async function loadGallery() {
+  const request = ++galleryRequest;
+  const filter = el("glazeFilter").value;
+  const results = el("galleryResults");
+  const status = el("galleryStatus");
 
-document.getElementById('glazeFilter')
-  .addEventListener('change', loadGallery);
+  results.replaceChildren();
+  status.textContent = "Laden ...";
 
-loadGlazes();
-loadGallery();
+  try {
+    let query = db
+      .from("combinations")
+      .select("id, title, firing_temperature")
+      .order("created_at", {
+        ascending: false
+      });
 
-const appUrl =
-  'https://sylvanthepotter.github.io/Glaze-Studio/';
+    if (filter) {
+      const { data: layers, error } =
+        await db
+          .from("combination_layers")
+          .select("combination_id")
+          .eq("glaze_id", filter);
 
-function authMessage(message) {
-  document.getElementById('authMessage')
-    .textContent = message;
+      if (request !== galleryRequest) return;
+      if (error) throw error;
+
+      const ids = [...new Set(
+        layers.map(l => l.combination_id)
+      )];
+
+      if (!ids.length) {
+        status.textContent =
+          "Noch keine passenden Kombinationen.";
+        return;
+      }
+
+      query = query.in("id", ids);
+    }
+
+    const { data, error } = await query;
+
+    if (request !== galleryRequest) return;
+    if (error) throw error;
+
+    status.textContent = data.length
+      ? data.length + " Kombinationen"
+      : "Noch keine Kombinationen vorhanden.";
+
+    data.forEach(c => {
+      makeCard(
+        results,
+        "Community",
+        c.title,
+        c.firing_temperature
+          ? c.firing_temperature + " °C"
+          : ""
+      );
+    });
+
+  } catch (error) {
+    if (request === galleryRequest) {
+      status.textContent =
+        "Fehler: " + error.message;
+    }
+  }
+}
+
+// MELDUNGEN
+
+function authMessage(message, isError = false) {
+  const box = el("authMessage");
+
+  box.textContent = message;
+  box.className = isError
+    ? "error"
+    : "success";
 }
 
 function authBusy(busy) {
-  document.querySelectorAll('#profile button')
+  document.querySelectorAll("#profile button")
     .forEach(button => {
       button.disabled = busy;
     });
 }
 
+// REGISTRIERUNG
+
 async function register() {
-  const username = document
-    .getElementById('username').value.trim();
+  const username = el("username").value.trim();
+  const email = el("email").value.trim();
+  const password = el("password").value;
 
-  const email = document
-    .getElementById('email').value.trim();
-
-  const password = document
-    .getElementById('password').value;
-
-  if (!username || !email || password.length < 8) {
+  if (!username) {
     authMessage(
-      'Bitte gib einen Benutzernamen, eine E-Mail-Adresse und ein Passwort mit mindestens 8 Zeichen ein.'
+      "Bitte gib einen Benutzernamen ein.",
+      true
+    );
+    return;
+  }
+
+  if (!email || !el("email").validity.valid) {
+    authMessage(
+      "Bitte gib eine gültige E-Mail-Adresse ein.",
+      true
+    );
+    return;
+  }
+
+  if (password.length < 8) {
+    authMessage(
+      "Das Passwort muss mindestens 8 Zeichen haben.",
+      true
     );
     return;
   }
 
   authBusy(true);
+  authMessage("Dein Konto wird erstellt ...");
 
   try {
-    const { data, error } = await db.auth.signUp({
-      email,
-      password,
-      options: {
-        emailRedirectTo: appUrl,
-        data: { username }
-      }
-    });
-
-    if (error) throw error;
-
-    document.getElementById('password').value = '';
-
-    authMessage(data.session
-      ? 'Dein Konto wurde erstellt.'
-      : 'Bitte überprüfe dein E-Mail-Postfach und bestätige deine Registrierung.'
-    );
-
-  } catch (error) {
-    authMessage('Registrierung: ' + error.message);
-  } finally {
-    authBusy(false);
-  }
-}
-
-async function login() {
-  const email = document
-    .getElementById('email').value.trim();
-
-  const password = document
-    .getElementById('password').value;
-
-  if (!email || !password) {
-    authMessage('Bitte E-Mail und Passwort eingeben.');
-    return;
-  }
-
-  authBusy(true);
-
-  try {
-    const { error } =
-      await db.auth.signInWithPassword({
-        email,
-        password
+    const { data, error } =
+      await db.auth.signUp({
+        email: email,
+        password: password,
+        options: {
+          emailRedirectTo: APP_URL,
+          data: {
+            username: username
+          }
+        }
       });
 
     if (error) throw error;
 
-    document.getElementById('password').value = '';
-    authMessage('Du bist angemeldet.');
+    el("password").value = "";
+
+    if (data.session) {
+      authMessage("Dein Konto wurde erstellt.");
+    } else {
+      authMessage(
+        "Bitte überprüfe dein E-Mail-Postfach. " +
+        "Falls eine Bestätigungs-E-Mail eintrifft, " +
+        "öffne den Bestätigungslink."
+      );
+    }
 
   } catch (error) {
-    authMessage('Anmeldung: ' + error.message);
+    authMessage(
+      "Registrierung fehlgeschlagen: " +
+      error.message,
+      true
+    );
+
   } finally {
     authBusy(false);
   }
 }
+
+// ANMELDUNG
+
+async function login() {
+  const email = el("email").value.trim();
+  const password = el("password").value;
+
+  if (!email || !password) {
+    authMessage(
+      "Bitte E-Mail und Passwort eingeben.",
+      true
+    );
+    return;
+  }
+
+  authBusy(true);
+  authMessage("Du wirst angemeldet ...");
+
+  try {
+    const { error } =
+      await db.auth.signInWithPassword({
+        email: email,
+        password: password
+      });
+
+    if (error) throw error;
+
+    el("password").value = "";
+
+    authMessage(
+      "Du bist erfolgreich angemeldet!"
+    );
+
+  } catch (error) {
+    authMessage(
+      "Anmeldung fehlgeschlagen: " +
+      error.message,
+      true
+    );
+
+  } finally {
+    authBusy(false);
+  }
+}
+
+// ABMELDUNG
 
 async function logout() {
   authBusy(true);
@@ -561,53 +697,147 @@ async function logout() {
 
     if (error) throw error;
 
-    authMessage('Du bist abgemeldet.');
+    el("password").value = "";
+    authMessage("Du bist jetzt abgemeldet.");
 
   } catch (error) {
-    authMessage(error.message);
+    authMessage(error.message, true);
+
   } finally {
     authBusy(false);
   }
 }
 
+// BENUTZERPROFIL
+
 async function updateProfile(session) {
+  const request = ++profileRequest;
   const user = session?.user;
 
-  document.getElementById('authForm')
-    .classList.toggle('hidden', !!user);
+  el("authForm").classList.toggle(
+    "hidden", !!user
+  );
 
-  document.getElementById('userProfile')
-    .classList.toggle('hidden', !user);
+  el("userProfile").classList.toggle(
+    "hidden", !user
+  );
 
-  if (!user) return;
+  if (!user) {
+    el("userName").textContent = "";
+    el("userEmail").textContent = "";
+    return;
+  }
 
   const username =
-    user.user_metadata?.username || 'Töpfer';
+    user.user_metadata?.username || "Töpfer";
 
-  document.getElementById('userName')
-    .textContent = username;
+  el("userName").textContent = username;
+  el("userEmail").textContent = user.email;
 
-  document.getElementById('userEmail')
-    .textContent = user.email;
+  try {
+    const { error } = await db
+      .from("profiles")
+      .upsert({
+        id: user.id,
+        username: username
+      }, {
+        onConflict: "id",
+        ignoreDuplicates: true
+      });
 
-  const { error } = await db
-    .from('profiles')
-    .upsert({
-      id: user.id,
-      username: username
-    }, {
-      onConflict: 'id',
-      ignoreDuplicates: true
-    });
+    if (error) throw error;
 
-  if (error) {
-    authMessage('Profilfehler: ' + error.message);
+  } catch (error) {
+    if (request === profileRequest) {
+      authMessage(
+        "Profilfehler: " + error.message,
+        true
+      );
+    }
   }
 }
 
-db.auth.onAuthStateChange((event, session) => {
-  setTimeout(() => updateProfile(session), 0);
-});
+// BUTTONS VERBINDEN
+
+document.querySelectorAll("nav button")
+  .forEach(button => {
+    button.addEventListener("click", () => {
+      showPage(button.dataset.page);
+    });
+  });
+
+el("search").addEventListener(
+  "input", renderGlazes
+);
+
+el("brandFilter").addEventListener(
+  "change", renderGlazes
+);
+
+el("glazeFilter").addEventListener(
+  "change", loadGallery
+);
+
+el("registerButton").addEventListener(
+  "click", register
+);
+
+el("loginButton").addEventListener(
+  "click", login
+);
+
+el("logoutButton").addEventListener(
+  "click", logout
+);
+
+// APP STARTEN
+
+async function startApp() {
+  try {
+    if (!window.supabase) {
+      throw new Error(
+        "Supabase konnte nicht geladen werden."
+      );
+    }
+
+    db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    db.auth.onAuthStateChange(
+      (event, session) => {
+        setTimeout(() => {
+          updateProfile(session);
+
+          if (event === "SIGNED_IN") {
+            showPage("profile");
+          }
+        }, 0);
+      }
+    );
+
+    await Promise.all([
+      loadGlazes(),
+      loadGallery()
+    ]);
+
+  } catch (error) {
+    el("connectionStatus").textContent =
+      "Verbindungsfehler: " + error.message;
+
+    authMessage(
+      "Die App konnte nicht gestartet werden: " +
+      error.message,
+      true
+    );
+
+    authBusy(true);
+  }
+}
+
+startApp();
+
 </script>
 
 </body>
