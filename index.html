@@ -89,7 +89,7 @@ button:disabled {
 .grid {
   display: grid;
   grid-template-columns:
-    repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 14px;
 }
 
@@ -168,8 +168,46 @@ fieldset {
   min-width: 0;
 }
 
-pre {
-  white-space: pre-wrap;
+.card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.card-heading h3 {
+  flex: 1;
+}
+
+.heart-button {
+  background: white;
+  border: 1px solid #e2e9dc;
+  color: #64785d;
+  font-size: 30px;
+  line-height: 1;
+  min-width: 48px;
+  height: 48px;
+  padding: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.heart-button.saved {
+  color: #b85b59;
+  background: #fff0ef;
+  border-color: #efcecc;
+}
+
+.favorite-count {
+  color: #687567;
+  font-size: 14px;
+}
+
+#favoriteNotice {
+  padding: 14px;
+  background: #e2e9dc;
+  border-radius: 12px;
+  margin-bottom: 16px;
 }
 
 a {
@@ -193,7 +231,9 @@ a {
 <!-- COMMUNITY-GALERIE -->
 
 <section id="gallery">
+
   <h2>Entdecken</h2>
+  <p>Finde deine nächste Glasurkombination.</p>
 
   <label for="filter">Nach Glasur filtern</label>
 
@@ -202,12 +242,16 @@ a {
   </select>
 
   <p id="galleryStatus" role="status"></p>
+  <p id="favoriteMessage" role="status"></p>
+
   <div id="galleryGrid" class="grid"></div>
+
 </section>
 
 <!-- GLASURBIBLIOTHEK -->
 
 <section id="glazes" hidden>
+
   <h2>Glasurbibliothek</h2>
 
   <input id="search"
@@ -219,9 +263,11 @@ a {
   </select>
 
   <p id="count"></p>
+
   <div id="glazeGrid" class="grid"></div>
 
   <div id="newGlaze" class="card" hidden>
+
     <h3>Neue Glasur hinzufügen</h3>
 
     <form id="glazeForm">
@@ -246,7 +292,9 @@ a {
     </form>
 
     <p id="glazeMessage" role="status"></p>
+
   </div>
+
 </section>
 
 <!-- KOMBINATION HINZUFÜGEN -->
@@ -346,12 +394,24 @@ a {
 <!-- FAVORITEN -->
 
 <section id="favorites" hidden>
-  <h2>Favoriten</h2>
 
-  <div class="card">
-    Diese Funktion folgt im nächsten
-    Entwicklungsschritt.
+  <h2>Meine Favoriten</h2>
+
+  <p>Deine persönlichen Lieblingskombinationen.</p>
+
+  <div id="favoriteNotice" hidden>
+    Bitte melde dich an, um deine Favoriten
+    zu speichern und anzuschauen.
+
+    <button id="favoriteLogin">
+      Zum Profil
+    </button>
   </div>
+
+  <p id="favoritesStatus" role="status"></p>
+
+  <div id="favoritesGrid" class="grid"></div>
+
 </section>
 
 <!-- BENUTZERPROFIL -->
@@ -395,9 +455,18 @@ a {
   </div>
 
   <div id="userProfile" class="card" hidden>
+
     <h3 id="userName"></h3>
     <p id="userEmail"></p>
+
+    <p id="profileFavoriteCount"></p>
+
+    <button id="openFavorites" class="secondary">
+      Meine Favoriten ansehen
+    </button>
+
     <button id="logout">Abmelden</button>
+
   </div>
 
   <p id="authMessage" role="status"></p>
@@ -426,7 +495,7 @@ a {
   </button>
 
   <button data-page="favorites">
-    <span>♡</span>
+    <span id="navHeart">♡</span>
     Favoriten
   </button>
 
@@ -446,13 +515,37 @@ const $ = id => document.getElementById(id);
 const URL_APP =
   'https://sylvanthepotter.github.io/Glaze-Studio/';
 
+const bucket = 'glaze-photos';
+
 let db;
 let user = null;
 let glazes = [];
 let request = 0;
 let authVersion = 0;
+let favoriteRequest = 0;
 
-const bucket = 'glaze-photos';
+let favoriteIds = new Set();
+let favoritesReady = false;
+
+const pendingFavorites = new Set();
+
+const combinationSelect = `
+  id,
+  title,
+  description,
+  clay_body,
+  firing_temperature,
+  firing_schedule,
+  firing_atmosphere,
+  combination_layers(
+    layer_order,
+    coats,
+    glazes(brand,name,code)
+  ),
+  photos(storage_path)
+`;
+
+// HILFSFUNKTIONEN
 
 function msg(id, s, error = false) {
   $(id).textContent = s;
@@ -465,6 +558,7 @@ function check(r) {
 }
 
 function node(tag, text, cls) {
+
   const e = document.createElement(tag);
 
   if (text != null) e.textContent = text;
@@ -485,6 +579,10 @@ function page(id) {
       'active', b.dataset.page === id
     ));
 
+  if (id === 'favorites') {
+    loadFavoriteGallery();
+  }
+
   window.scrollTo(0, 0);
 }
 
@@ -492,6 +590,10 @@ document.querySelectorAll('nav button')
   .forEach(b => {
     b.onclick = () => page(b.dataset.page);
   });
+
+$('favoriteLogin').onclick = () => page('profile');
+
+$('openFavorites').onclick = () => page('favorites');
 
 // GLASUREN LADEN
 
@@ -502,11 +604,13 @@ function fill(select, items, first) {
   select.replaceChildren(new Option(first, ''));
 
   items.forEach(g => {
+
     select.add(new Option(
       g.brand + ' – ' + g.name +
       (g.code ? ' (' + g.code + ')' : ''),
       g.id
     ));
+
   });
 
   select.value = old;
@@ -589,6 +693,291 @@ function renderGlazes() {
 $('search').oninput = renderGlazes;
 $('brand').onchange = renderGlazes;
 
+// FAVORITEN-HERZEN AKTUALISIEREN
+
+function updateHeart(button) {
+
+  const id = button.dataset.combination;
+
+  const saved = favoriteIds.has(id);
+
+  button.textContent = saved ? '♥' : '♡';
+
+  button.classList.toggle('saved', saved);
+
+  button.setAttribute(
+    'aria-pressed', String(saved)
+  );
+
+  button.setAttribute(
+    'aria-label',
+    saved
+      ? 'Aus Favoriten entfernen'
+      : 'Zu Favoriten hinzufügen'
+  );
+
+  button.title = saved
+    ? 'Aus Favoriten entfernen'
+    : 'Zu Favoriten hinzufügen';
+
+  button.disabled =
+    pendingFavorites.has(id) ||
+    (!!user && !favoritesReady);
+}
+
+function updateFavoriteUI() {
+
+  document.querySelectorAll('.heart-button')
+    .forEach(updateHeart);
+
+  $('navHeart').textContent =
+    favoriteIds.size ? '♥' : '♡';
+
+  $('profileFavoriteCount').textContent =
+    favoritesReady
+      ? favoriteIds.size + ' gespeicherte Favoriten'
+      : 'Favoriten noch nicht geladen';
+}
+
+// FAVORITEN AUS DATENBANK LADEN
+
+async function loadFavoriteIds() {
+
+  const v = authVersion;
+
+  favoritesReady = false;
+  favoriteIds.clear();
+
+  updateFavoriteUI();
+
+  if (!user) return;
+
+  try {
+
+    const ids = new Set();
+
+    let offset = 0;
+    const size = 500;
+
+    while (true) {
+
+      const rows = check(await db
+        .from('favorites')
+        .select('combination_id')
+        .eq('user_id', user.id)
+        .order('combination_id')
+        .range(offset, offset + size - 1));
+
+      if (v !== authVersion) return;
+
+      rows.forEach(r => ids.add(r.combination_id));
+
+      if (rows.length < size) break;
+
+      offset += size;
+    }
+
+    if (v !== authVersion) return;
+
+    favoriteIds = ids;
+    favoritesReady = true;
+
+    updateFavoriteUI();
+
+    msg('favoriteMessage', '');
+
+  } catch(e) {
+
+    if (v !== authVersion) return;
+
+    msg('favoriteMessage',
+      'Favoriten konnten nicht geladen werden: ' +
+      e.message, true);
+
+    updateFavoriteUI();
+  }
+}
+
+// FAVORIT SPEICHERN ODER ENTFERNEN
+
+async function toggleFavorite(id) {
+
+  if (!user) {
+
+    page('profile');
+
+    msg('authMessage',
+      'Bitte melde dich an, um Favoriten zu speichern.');
+
+    return;
+  }
+
+  if (!favoritesReady || pendingFavorites.has(id)) {
+    return;
+  }
+
+  const uid = user.id;
+  const v = authVersion;
+  const saved = favoriteIds.has(id);
+
+  pendingFavorites.add(id);
+
+  updateFavoriteUI();
+
+  try {
+
+    if (saved) {
+
+      check(await db
+        .from('favorites')
+        .delete()
+        .eq('user_id', uid)
+        .eq('combination_id', id));
+
+    } else {
+
+      check(await db
+        .from('favorites')
+        .upsert({
+          user_id: uid,
+          combination_id: id
+        }, {
+          onConflict: 'user_id,combination_id',
+          ignoreDuplicates: true
+        }));
+    }
+
+    if (v !== authVersion) return;
+
+    if (saved) {
+
+      favoriteIds.delete(id);
+
+      msg('favoriteMessage',
+        'Aus Favoriten entfernt.');
+
+    } else {
+
+      favoriteIds.add(id);
+
+      msg('favoriteMessage',
+        'In deinen Favoriten gespeichert.');
+    }
+
+    if (!$('favorites').hidden) {
+      await loadFavoriteGallery();
+    }
+
+  } catch(e) {
+
+    if (v === authVersion) {
+
+      msg('favoriteMessage',
+        'Favoritenfehler: ' + e.message, true);
+
+      msg('favoritesStatus',
+        'Favoritenfehler: ' + e.message, true);
+    }
+
+  } finally {
+
+    if (v === authVersion) {
+
+      pendingFavorites.delete(id);
+
+      updateFavoriteUI();
+    }
+  }
+}
+
+// KOMBINATIONSKARTE ERSTELLEN
+
+function makeCombinationCard(c) {
+
+  const card = node('article', null, 'card');
+
+  const photos = node('div', null, 'photos');
+
+  for (const p of c.photos || []) {
+
+    const img = node('img');
+
+    img.alt = c.title;
+    img.loading = 'lazy';
+
+    img.src = db.storage
+      .from(bucket)
+      .getPublicUrl(p.storage_path)
+      .data.publicUrl;
+
+    photos.append(img);
+  }
+
+  if (photos.childElementCount) {
+
+    card.append(photos);
+
+    if (photos.childElementCount > 1) {
+
+      card.append(node(
+        'p',
+        photos.childElementCount +
+        ' Fotos – seitlich wischen',
+        'muted'
+      ));
+    }
+  }
+
+  const heading = node('div', null, 'card-heading');
+
+  const title = node('h3', c.title);
+
+  const heart = node('button', '♡', 'heart-button');
+
+  heart.type = 'button';
+
+  heart.dataset.combination = c.id;
+
+  heart.onclick = () => toggleFavorite(c.id);
+
+  updateHeart(heart);
+
+  heading.append(title, heart);
+
+  card.append(heading);
+
+  for (const l of (c.combination_layers || [])
+    .sort((a,b) => a.layer_order - b.layer_order)) {
+
+    const g = l.glazes;
+
+    card.append(node('p',
+      l.layer_order + '. ' +
+      l.coats + '× ' +
+      (g
+        ? g.brand + ' ' + g.name + ' ' + (g.code || '')
+        : 'Unbekannte Glasur')
+    ));
+  }
+
+  for (const [label, value] of [
+    ['Ton', c.clay_body],
+    ['Temperatur', c.firing_temperature
+      ? c.firing_temperature + ' °C' : null],
+    ['Brennprogramm', c.firing_schedule],
+    ['Atmosphäre', c.firing_atmosphere],
+    ['Notizen', c.description]
+  ]) {
+
+    if (value) {
+
+      card.append(node('p', label + ': ' + value));
+    }
+  }
+
+  return card;
+}
+
 // COMMUNITY-GALERIE
 
 async function loadGallery() {
@@ -602,21 +991,7 @@ async function loadGallery() {
   try {
 
     let q = db.from('combinations')
-      .select(`
-        id,
-        title,
-        description,
-        clay_body,
-        firing_temperature,
-        firing_schedule,
-        firing_atmosphere,
-        combination_layers(
-          layer_order,
-          coats,
-          glazes(brand,name,code)
-        ),
-        photos(storage_path)
-      `)
+      .select(combinationSelect)
       .order('created_at', {ascending: false})
       .limit(100);
 
@@ -633,8 +1008,10 @@ async function loadGallery() {
       if (seq !== request) return;
 
       if (!ids.length) {
+
         msg('galleryStatus',
           'Keine passenden Kombinationen.');
+
         return;
       }
 
@@ -651,84 +1028,122 @@ async function loadGallery() {
 
     rows.forEach(c => {
 
-      const card = node('article', null, 'card');
-      const photos = node('div', null, 'photos');
-
-      for (const p of c.photos || []) {
-
-        const img = node('img');
-
-        img.alt = c.title;
-        img.loading = 'lazy';
-
-        img.src = db.storage
-          .from(bucket)
-          .getPublicUrl(p.storage_path)
-          .data.publicUrl;
-
-        photos.append(img);
-      }
-
-      if (photos.childElementCount) {
-        card.append(photos);
-      }
-
-      card.append(node('h3', c.title));
-
-      for (const l of (c.combination_layers || [])
-        .sort((a,b) => a.layer_order - b.layer_order)) {
-
-        const g = l.glazes;
-
-        card.append(node('p',
-          l.layer_order + '. ' +
-          l.coats + '× ' +
-          (g
-            ? g.brand + ' ' + g.name + ' ' + (g.code || '')
-            : 'Unbekannte Glasur')
-        ));
-      }
-
-      for (const [label, value] of [
-        ['Ton', c.clay_body],
-        ['Temperatur', c.firing_temperature
-          ? c.firing_temperature + ' °C' : null],
-        ['Brennprogramm', c.firing_schedule],
-        ['Atmosphäre', c.firing_atmosphere],
-        ['Notizen', c.description]
-      ]) {
-
-        if (value) {
-          card.append(node('p', label + ': ' + value));
-        }
-      }
-
-      $('galleryGrid').append(card);
+      $('galleryGrid').append(
+        makeCombinationCard(c)
+      );
     });
 
   } catch(e) {
 
     if (seq === request) {
-      msg('galleryStatus', 'Fehler: ' + e.message, true);
+
+      msg('galleryStatus',
+        'Fehler: ' + e.message, true);
     }
   }
 }
 
 $('filter').onchange = loadGallery;
 
+// PERSÖNLICHE FAVORITEN-GALERIE
+
+async function loadFavoriteGallery() {
+
+  const seq = ++favoriteRequest;
+  const v = authVersion;
+
+  $('favoritesGrid').replaceChildren();
+
+  $('favoriteNotice').hidden = !!user;
+
+  if (!user) {
+
+    msg('favoritesStatus', '');
+
+    return;
+  }
+
+  if (!favoritesReady) {
+
+    msg('favoritesStatus',
+      'Favoriten noch nicht geladen. Bitte erneut versuchen.');
+
+    return;
+  }
+
+  if (!favoriteIds.size) {
+
+    msg('favoritesStatus',
+      'Du hast noch keine Favoriten. Markiere eine Kombination mit dem Herz.');
+
+    return;
+  }
+
+  msg('favoritesStatus', 'Favoriten werden geladen …');
+
+  try {
+
+    const ids = [...favoriteIds];
+    const rows = [];
+
+    for (let i = 0; i < ids.length; i += 100) {
+
+      const batch = check(await db
+        .from('combinations')
+        .select(combinationSelect + ',created_at')
+        .in('id', ids.slice(i, i + 100)));
+
+      if (seq !== favoriteRequest ||
+          v !== authVersion) return;
+
+      rows.push(...batch);
+    }
+
+    rows.sort((a,b) =>
+      new Date(b.created_at) - new Date(a.created_at)
+    );
+
+    if (seq !== favoriteRequest ||
+        v !== authVersion) return;
+
+    msg('favoritesStatus', rows.length
+      ? rows.length + ' Lieblingskombinationen'
+      : 'Keine verfügbaren Favoriten.');
+
+    rows.forEach(c => {
+
+      $('favoritesGrid').append(
+        makeCombinationCard(c)
+      );
+    });
+
+  } catch(e) {
+
+    if (seq === favoriteRequest &&
+        v === authVersion) {
+
+      msg('favoritesStatus',
+        'Fehler: ' + e.message, true);
+    }
+  }
+}
+
 // GLASURSCHICHTEN HINZUFÜGEN
 
 function addLayer() {
 
   const row = node('div', null, 'layer');
+
   const s = node('select');
 
   s.required = true;
+
   s.setAttribute('aria-label', 'Glasur');
 
   fill(s, glazes, 'Glasur auswählen');
 
   const label = node('label', 'Anzahl Schichten');
+
   const n = node('input');
 
   n.type = 'number';
@@ -746,12 +1161,14 @@ function addLayer() {
   remove.type = 'button';
 
   remove.onclick = () => {
+
     if ($('layers').children.length > 1) {
       row.remove();
     }
   };
 
   row.append(s, label, remove);
+
   $('layers').append(row);
 }
 
@@ -781,7 +1198,10 @@ $('glazeForm').onsubmit = async e => {
     }
 
     if (!d.brand || !d.name) {
-      throw Error('Hersteller und Name sind erforderlich.');
+
+      throw Error(
+        'Hersteller und Name sind erforderlich.'
+      );
     }
 
     if (glazes.some(g =>
@@ -790,6 +1210,7 @@ $('glazeForm').onsubmit = async e => {
         d[k].toLowerCase()
       )
     )) {
+
       throw Error('Diese Glasur existiert bereits.');
     }
 
@@ -820,8 +1241,11 @@ $('comboForm').onsubmit = async e => {
   if (!user) return;
 
   const f = e.currentTarget;
+
   const d = Object.fromEntries(new FormData(f));
+
   const uid = user.id;
+
   const files = [...$('files').files];
 
   const layers = [...$('layers').children]
@@ -839,9 +1263,16 @@ $('comboForm').onsubmit = async e => {
 
     if (!d.title.trim() ||
         !layers.length ||
-        layers.some(l => !l.glaze_id)) {
+        layers.some(l =>
+          !l.glaze_id ||
+          !Number.isInteger(l.coats) ||
+          l.coats < 1 ||
+          l.coats > 50
+        )) {
 
-      throw Error('Bitte Titel und Glasuren angeben.');
+      throw Error(
+        'Bitte Titel, Glasuren und gültige Schichtzahlen angeben.'
+      );
     }
 
     if (files.length > 5 ||
@@ -934,7 +1365,8 @@ $('comboForm').onsubmit = async e => {
 
     addLayer();
 
-    msg('comboMessage', 'Kombination veröffentlicht!');
+    msg('comboMessage',
+      'Kombination veröffentlicht!');
 
     $('filter').value = '';
 
@@ -1014,6 +1446,8 @@ async function auth(action) {
 
       check(await db.auth.signOut());
 
+      $('password').value = '';
+
       msg('authMessage', 'Abgemeldet.');
 
       return;
@@ -1077,28 +1511,57 @@ async function auth(action) {
 
 ['login', 'register', 'logout']
   .forEach(id => {
+
     $(id).onclick = () => auth(id);
   });
 
-// BENUTZERPROFIL
+// BENUTZERPROFIL UND SITZUNG
 
 async function sessionChanged(session) {
 
+  const nextUser = session?.user || null;
+
+  const sameUser =
+    !!user && user.id === nextUser?.id;
+
+  if (sameUser) {
+
+    user = nextUser;
+
+    return;
+  }
+
   const v = ++authVersion;
 
-  user = session?.user || null;
+  ++favoriteRequest;
+
+  user = nextUser;
+
+  favoriteIds.clear();
+
+  pendingFavorites.clear();
+
+  favoritesReady = false;
+
+  $('favoritesGrid').replaceChildren();
+
+  msg('favoriteMessage', '');
+  msg('favoritesStatus', '');
 
   $('authForm').hidden = !!user;
   $('userProfile').hidden = !user;
   $('newGlaze').hidden = !user;
   $('comboForm').hidden = !user;
   $('loginNotice').hidden = !!user;
+  $('favoriteNotice').hidden = !!user;
 
   $('userName').textContent =
     user?.user_metadata?.username || 'Töpfer';
 
   $('userEmail').textContent =
     user?.email || '';
+
+  updateFavoriteUI();
 
   if (user) {
 
@@ -1126,6 +1589,17 @@ async function sessionChanged(session) {
           true);
       }
     }
+
+    if (v !== authVersion) return;
+
+    await loadFavoriteIds();
+  }
+
+  if (v !== authVersion) return;
+
+  if (!$('favorites').hidden) {
+
+    await loadFavoriteGallery();
   }
 }
 
@@ -1148,6 +1622,7 @@ async function start() {
       setTimeout(() => sessionChanged(session), 0);
 
       if (event === 'SIGNED_IN' && location.hash) {
+
         page('profile');
       }
     });
