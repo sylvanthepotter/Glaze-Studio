@@ -116,6 +116,40 @@ nav button.active {
 .hidden {
   display: none;
 }
+
+.auth-button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: 1px solid #64785d;
+  border-radius: 12px;
+  background: #64785d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.auth-button.secondary {
+  background: white;
+  color: #64785d;
+}
+
+.auth-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#authMessage {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+#authForm label {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+}
 </style>
 </head>
 
