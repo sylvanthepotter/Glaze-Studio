@@ -2,8 +2,8 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Glaze Studio</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -17,182 +17,164 @@ body {
   margin: 0;
   background: #f7f5ef;
   color: #354638;
-  font-family: Arial, sans-serif;
+  font: 16px Arial, sans-serif;
 }
 
 header {
   background: #e2e9dc;
   padding: 24px;
-  border-bottom: 1px solid #d4ddce;
 }
 
-header h1 {
-  margin: 0;
+h1, h2 {
   font-family: Georgia, serif;
-  font-size: 32px;
 }
 
-header p {
-  margin-bottom: 0;
-  color: #687567;
+h1 {
+  margin: 0;
 }
 
 main {
   max-width: 1000px;
   margin: auto;
-  padding: 24px 20px 120px;
+  padding: 20px 18px 120px;
 }
 
-h2 {
-  font-family: Georgia, serif;
-  font-size: 28px;
+input, select, textarea, button {
+  font: inherit;
 }
 
-input, select {
+input, select, textarea {
   width: 100%;
-  padding: 14px;
-  margin: 8px 0;
+  padding: 12px;
   border: 1px solid #ccd4c8;
-  border-radius: 12px;
+  border-radius: 10px;
   background: white;
-  font-size: 16px;
+  margin: 6px 0 12px;
 }
 
 label {
   display: block;
-  margin-top: 14px;
-  font-size: 14px;
+  margin-top: 8px;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid #64785d;
+  background: #64785d;
+  color: white;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 4px 0;
+}
+
+button.secondary {
+  background: white;
+  color: #354638;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.card {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
 }
 
 .grid {
   display: grid;
   grid-template-columns:
-    repeat(auto-fit, minmax(145px, 1fr));
+    repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 14px;
-  margin-top: 20px;
 }
 
-.card {
-  background: white;
-  border: 1px solid #e1e5dc;
-  border-radius: 16px;
-  padding: 20px;
-  overflow-wrap: anywhere;
-}
-
-.card h3 {
-  margin: 12px 0 6px;
-}
-
-.brand {
-  color: #788574;
-  font-size: 12px;
-  letter-spacing: 1px;
-}
-
-.code {
-  color: #788574;
-  font-size: 14px;
+.hidden, [hidden] {
+  display: none !important;
 }
 
 nav {
   position: fixed;
   bottom: 0;
+  left: 0;
   width: 100%;
+  background: white;
   display: flex;
   justify-content: center;
-  background: white;
   border-top: 1px solid #ddd;
-  padding: 12px 5px;
-  padding-bottom: max(
-    12px, env(safe-area-inset-bottom)
-  );
-  z-index: 100;
+  padding: 8px 3px max(8px, env(safe-area-inset-bottom));
+  z-index: 2;
 }
 
 nav button {
   flex: 1;
-  max-width: 200px;
-  border: none;
-  background: none;
-  color: #63765e;
+  max-width: 180px;
+  background: white;
+  color: #354638;
+  border: 0;
   font-size: 12px;
-  cursor: pointer;
   padding: 8px 2px;
 }
 
 nav button.active {
   background: #e2e9dc;
-  border-radius: 12px;
 }
 
-.symbol {
+nav span {
   display: block;
   font-size: 24px;
-  margin-bottom: 5px;
 }
 
-.empty {
-  background: #eeeee5;
-  padding: 28px;
-  border-radius: 16px;
-  text-align: center;
-  line-height: 1.6;
+.photos {
+  display: flex;
+  overflow: auto;
+  gap: 8px;
+  scroll-snap-type: x mandatory;
 }
 
-.hidden {
-  display: none !important;
-}
-
-.auth-button {
-  display: block;
+.photos img {
   width: 100%;
-  padding: 14px;
-  margin-top: 12px;
-  border: 1px solid #64785d;
-  border-radius: 12px;
-  background: #64785d;
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-.auth-button.secondary {
-  background: white;
-  color: #64785d;
-}
-
-.auth-button:disabled {
-  opacity: 0.6;
-  cursor: wait;
-}
-
-#authMessage {
-  padding: 12px;
+  aspect-ratio: 4/3;
+  object-fit: cover;
   border-radius: 10px;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
+  flex: none;
+  scroll-snap-align: start;
 }
 
-#authMessage:empty {
-  display: none;
-}
-
-.success {
-  background: #e2e9dc;
-  color: #354638;
+.muted {
+  color: #687567;
+  font-size: 14px;
 }
 
 .error {
-  background: #fce4e4;
-  color: #9b2929;
+  color: #a22;
 }
 
-#connectionStatus {
-  font-size: 12px;
-  color: #687567;
+.layer {
+  border: 1px solid #ddd;
+  padding: 12px;
+  border-radius: 10px;
+  margin: 10px 0;
 }
 
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+pre {
+  white-space: pre-wrap;
+}
+
+a {
+  color: #354638;
+}
 </style>
 </head>
 
@@ -201,54 +183,181 @@ nav button.active {
 <header>
   <h1>glaze studio.</h1>
   <p>Die Community für kreative Töpfer.</p>
-  <p id="connectionStatus">Verbindung wird aufgebaut ...</p>
+  <div id="connection" class="muted" role="status">
+    Verbindung wird aufgebaut …
+  </div>
 </header>
 
 <main>
 
+<!-- COMMUNITY-GALERIE -->
+
 <section id="gallery">
   <h2>Entdecken</h2>
-  <p>Finde deine nächste Glasurkombination.</p>
 
-  <select id="glazeFilter">
+  <label for="filter">Nach Glasur filtern</label>
+
+  <select id="filter">
     <option value="">Alle Glasuren</option>
   </select>
 
-  <div id="galleryResults" class="grid"></div>
-  <p id="galleryStatus"></p>
+  <p id="galleryStatus" role="status"></p>
+  <div id="galleryGrid" class="grid"></div>
 </section>
 
-<section id="glazes" class="hidden">
+<!-- GLASURBIBLIOTHEK -->
+
+<section id="glazes" hidden>
   <h2>Glasurbibliothek</h2>
 
   <input id="search"
-    placeholder="Glasur, Hersteller oder Nummer suchen">
+    aria-label="Glasuren suchen"
+    placeholder="Name, Hersteller oder Nummer">
 
-  <select id="brandFilter">
+  <select id="brand" aria-label="Hersteller">
     <option value="">Alle Hersteller</option>
   </select>
 
   <p id="count"></p>
-  <div id="glazeResults" class="grid"></div>
+  <div id="glazeGrid" class="grid"></div>
+
+  <div id="newGlaze" class="card" hidden>
+    <h3>Neue Glasur hinzufügen</h3>
+
+    <form id="glazeForm">
+
+      <label>
+        Hersteller
+        <input name="brand" required maxlength="100">
+      </label>
+
+      <label>
+        Name
+        <input name="name" required maxlength="100">
+      </label>
+
+      <label>
+        Produktnummer
+        <input name="code" maxlength="50">
+      </label>
+
+      <button>Glasur speichern</button>
+
+    </form>
+
+    <p id="glazeMessage" role="status"></p>
+  </div>
 </section>
 
-<section id="add" class="hidden">
+<!-- KOMBINATION HINZUFÜGEN -->
+
+<section id="add" hidden>
+
   <h2>Kombination hinzufügen</h2>
-  <div class="empty">
-    Hier kannst du bald deine eigenen
-    Glasurkombinationen und Fotos hochladen.
+
+  <div id="loginNotice" class="card">
+    Bitte melde dich zuerst unter Profil an.
   </div>
+
+  <form id="comboForm" class="card" hidden>
+
+    <fieldset id="comboFields">
+
+      <label>
+        Name der Kombination
+        <input name="title" required maxlength="150">
+      </label>
+
+      <h3>Glasurschichten (von unten nach oben)</h3>
+
+      <div id="layers"></div>
+
+      <button type="button"
+        class="secondary"
+        id="addLayer">
+        + Weitere Glasur
+      </button>
+
+      <p class="muted">
+        Fehlt eine Glasur?
+        Ergänze sie unter Glasuren.
+      </p>
+
+      <label>
+        Tonsorte
+        <input name="clay_body" maxlength="150">
+      </label>
+
+      <label>
+        Brenntemperatur (°C)
+        <input name="firing_temperature"
+          type="number" min="1" max="1800">
+      </label>
+
+      <label>
+        Brennprogramm
+        <textarea name="firing_schedule"
+          maxlength="2000"></textarea>
+      </label>
+
+      <label>
+        Brennatmosphäre
+        <input name="firing_atmosphere"
+          maxlength="100">
+      </label>
+
+      <label>
+        Notizen
+        <textarea name="description"
+          maxlength="4000"></textarea>
+      </label>
+
+      <label>
+        Fotos (bis zu 5, je max. 5 MB)
+        <input id="files"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          multiple>
+      </label>
+
+      <p class="muted">
+        Fotos und Angaben werden öffentlich.
+        Lade nur eigene Bilder ohne private
+        Informationen hoch.
+      </p>
+
+      <label>
+        <input style="width:auto"
+          type="checkbox" required>
+        Ich darf diese Fotos veröffentlichen
+        und möchte den Beitrag öffentlich teilen.
+      </label>
+
+      <button>Veröffentlichen</button>
+
+    </fieldset>
+
+  </form>
+
+  <p id="comboMessage" role="status"></p>
+
 </section>
 
-<section id="favorites" class="hidden">
+<!-- FAVORITEN -->
+
+<section id="favorites" hidden>
   <h2>Favoriten</h2>
-  <div class="empty">
-    Deine Lieblingskombinationen
-    werden hier gespeichert.
+
+  <div class="card">
+    Diese Funktion folgt im nächsten
+    Entwicklungsschritt.
   </div>
 </section>
 
-<section id="profile" class="hidden">
+<!-- BENUTZERPROFIL -->
+
+<section id="profile" hidden>
+
   <h2>Mein Profil</h2>
 
   <div id="authForm" class="card">
@@ -256,47 +365,39 @@ nav button.active {
     <h3>Willkommen bei Glaze Studio</h3>
     <p>Werde Teil unserer Töpfer-Community.</p>
 
-    <label for="username">Benutzername</label>
-    <input id="username"
-      placeholder="Für die Registrierung"
-      autocomplete="nickname">
+    <label>
+      Benutzername
+      <input id="username"
+        autocomplete="nickname"
+        maxlength="100">
+    </label>
 
-    <label for="email">E-Mail-Adresse</label>
-    <input id="email"
-      type="email"
-      placeholder="Deine E-Mail-Adresse"
-      autocomplete="email">
+    <label>
+      E-Mail-Adresse
+      <input id="email"
+        type="email"
+        autocomplete="email">
+    </label>
 
-    <label for="password">Passwort</label>
-    <input id="password"
-      type="password"
-      placeholder="Mindestens 8 Zeichen"
-      autocomplete="current-password">
+    <label>
+      Passwort
+      <input id="password"
+        type="password"
+        autocomplete="current-password">
+    </label>
 
-    <button id="loginButton"
-      class="auth-button"
-      type="button">
-      Anmelden
-    </button>
+    <button id="login">Anmelden</button>
 
-    <button id="registerButton"
-      class="auth-button secondary"
-      type="button">
+    <button id="register" class="secondary">
       Konto erstellen
     </button>
 
   </div>
 
-  <div id="userProfile" class="card hidden">
-    <h3>Willkommen!</h3>
-    <p id="userName"></p>
+  <div id="userProfile" class="card" hidden>
+    <h3 id="userName"></h3>
     <p id="userEmail"></p>
-
-    <button id="logoutButton"
-      class="auth-button"
-      type="button">
-      Abmelden
-    </button>
+    <button id="logout">Abmelden</button>
   </div>
 
   <p id="authMessage" role="status"></p>
@@ -305,538 +406,764 @@ nav button.active {
 
 </main>
 
+<!-- NAVIGATION -->
+
 <nav>
-  <button class="active" data-page="gallery">
-    <span class="symbol">⌂</span>
+
+  <button data-page="gallery" class="active">
+    <span>⌂</span>
     Entdecken
   </button>
 
   <button data-page="glazes">
-    <span class="symbol">◉</span>
+    <span>◉</span>
     Glasuren
   </button>
 
   <button data-page="add">
-    <span class="symbol">＋</span>
+    <span>＋</span>
     Hinzufügen
   </button>
 
   <button data-page="favorites">
-    <span class="symbol">♡</span>
+    <span>♡</span>
     Favoriten
   </button>
 
   <button data-page="profile">
-    <span class="symbol">♙</span>
+    <span>♙</span>
     Profil
   </button>
+
 </nav>
 
 <script>
 
-"use strict";
+'use strict';
 
-const SUPABASE_URL =
-  "https://fgmvaabvreanhessomkc.supabase.co";
+const $ = id => document.getElementById(id);
 
-const SUPABASE_KEY =
-  "sb_publishable_qk7llPaddRku0OMxms1xog_n-Xt69oD";
-
-const APP_URL =
-  "https://sylvanthepotter.github.io/Glaze-Studio/";
+const URL_APP =
+  'https://sylvanthepotter.github.io/Glaze-Studio/';
 
 let db;
-let allGlazes = [];
-let galleryRequest = 0;
-let profileRequest = 0;
+let user = null;
+let glazes = [];
+let request = 0;
+let authVersion = 0;
 
-function el(id) {
-  return document.getElementById(id);
+const bucket = 'glaze-photos';
+
+function msg(id, s, error = false) {
+  $(id).textContent = s;
+  $(id).classList.toggle('error', error);
+}
+
+function check(r) {
+  if (r.error) throw r.error;
+  return r.data;
+}
+
+function node(tag, text, cls) {
+  const e = document.createElement(tag);
+
+  if (text != null) e.textContent = text;
+  if (cls) e.className = cls;
+
+  return e;
 }
 
 // NAVIGATION
 
-function showPage(page) {
-  document.querySelectorAll("main section")
-    .forEach(section => {
-      section.classList.toggle(
-        "hidden", section.id !== page
-      );
-    });
+function page(id) {
 
-  document.querySelectorAll("nav button")
-    .forEach(button => {
-      button.classList.toggle(
-        "active",
-        button.dataset.page === page
-      );
-    });
+  document.querySelectorAll('main section')
+    .forEach(s => s.hidden = s.id !== id);
+
+  document.querySelectorAll('nav button')
+    .forEach(b => b.classList.toggle(
+      'active', b.dataset.page === id
+    ));
+
+  window.scrollTo(0, 0);
 }
 
-// KARTEN ERSTELLEN
-
-function makeCard(container, brand, name, code) {
-  const card = document.createElement("article");
-  card.className = "card";
-
-  const b = document.createElement("div");
-  b.className = "brand";
-  b.textContent = brand || "";
-
-  const h = document.createElement("h3");
-  h.textContent = name || "";
-
-  const c = document.createElement("div");
-  c.className = "code";
-  c.textContent = code || "";
-
-  card.append(b, h, c);
-  container.appendChild(card);
-}
+document.querySelectorAll('nav button')
+  .forEach(b => {
+    b.onclick = () => page(b.dataset.page);
+  });
 
 // GLASUREN LADEN
 
-async function loadGlazes() {
-  try {
-    const { data, error } = await db
-      .from("glazes")
-      .select("id, brand, name, code")
-      .order("brand")
-      .order("name");
+function fill(select, items, first) {
 
-    if (error) throw error;
+  const old = select.value;
 
-    allGlazes = data || [];
+  select.replaceChildren(new Option(first, ''));
 
-    el("brandFilter").replaceChildren(
-      new Option("Alle Hersteller", "")
-    );
+  items.forEach(g => {
+    select.add(new Option(
+      g.brand + ' – ' + g.name +
+      (g.code ? ' (' + g.code + ')' : ''),
+      g.id
+    ));
+  });
 
-    el("glazeFilter").replaceChildren(
-      new Option("Alle Glasuren", "")
-    );
+  select.value = old;
 
-    const brands = [
-      ...new Set(allGlazes.map(g => g.brand))
-    ];
-
-    brands.forEach(brand => {
-      el("brandFilter").add(
-        new Option(brand, brand)
-      );
-    });
-
-    allGlazes.forEach(glaze => {
-      el("glazeFilter").add(
-        new Option(
-          glaze.brand + " – " + glaze.name,
-          glaze.id
-        )
-      );
-    });
-
-    el("connectionStatus").textContent =
-      "Mit Datenbank verbunden";
-
-    renderGlazes();
-
-  } catch (error) {
-    el("count").textContent =
-      "Datenbankfehler: " + error.message;
-
-    el("connectionStatus").textContent =
-      "Datenbankfehler: " + error.message;
+  if (select.selectedIndex < 0) {
+    select.selectedIndex = 0;
   }
+}
+
+async function loadGlazes() {
+
+  glazes = check(await db
+    .from('glazes')
+    .select('id,brand,name,code')
+    .order('brand')
+    .order('name'));
+
+  const old = $('brand').value;
+
+  $('brand').replaceChildren(
+    new Option('Alle Hersteller', '')
+  );
+
+  [...new Set(glazes.map(g => g.brand))]
+    .forEach(b => {
+      $('brand').add(new Option(b, b));
+    });
+
+  $('brand').value = old;
+
+  if ($('brand').selectedIndex < 0) {
+    $('brand').selectedIndex = 0;
+  }
+
+  fill($('filter'), glazes, 'Alle Glasuren');
+
+  document.querySelectorAll('.layer select')
+    .forEach(s => {
+      fill(s, glazes, 'Glasur auswählen');
+    });
+
+  renderGlazes();
+
+  msg('connection', 'Mit Datenbank verbunden');
 }
 
 // GLASUREN SUCHEN
 
 function renderGlazes() {
-  const search = el("search")
-    .value.toLowerCase().trim();
 
-  const brand = el("brandFilter").value;
+  const q = $('search').value.trim().toLowerCase();
+  const b = $('brand').value;
 
-  const filtered = allGlazes.filter(g => {
-    const text =
-      `${g.brand} ${g.name} ${g.code}`
-        .toLowerCase();
+  const rows = glazes.filter(g =>
+    (!b || b === g.brand) &&
+    [g.brand, g.name, g.code]
+      .join(' ')
+      .toLowerCase()
+      .includes(q)
+  );
 
-    return text.includes(search) &&
-      (!brand || g.brand === brand);
-  });
+  $('glazeGrid').replaceChildren();
 
-  const results = el("glazeResults");
-  results.replaceChildren();
+  rows.forEach(g => {
 
-  el("count").textContent =
-    filtered.length + " Glasuren gefunden";
+    const c = node('article', null, 'card');
 
-  filtered.forEach(g => {
-    makeCard(
-      results,
-      g.brand,
-      g.name,
-      g.code
+    c.append(
+      node('div', g.brand, 'muted'),
+      node('h3', g.name),
+      node('p', g.code)
     );
+
+    $('glazeGrid').append(c);
   });
+
+  msg('count', rows.length + ' Glasuren gefunden');
 }
+
+$('search').oninput = renderGlazes;
+$('brand').onchange = renderGlazes;
 
 // COMMUNITY-GALERIE
 
 async function loadGallery() {
-  const request = ++galleryRequest;
-  const filter = el("glazeFilter").value;
-  const results = el("galleryResults");
-  const status = el("galleryStatus");
 
-  results.replaceChildren();
-  status.textContent = "Laden ...";
+  const seq = ++request;
+
+  msg('galleryStatus', 'Laden …');
+
+  $('galleryGrid').replaceChildren();
 
   try {
-    let query = db
-      .from("combinations")
-      .select("id, title, firing_temperature")
-      .order("created_at", {
-        ascending: false
-      });
 
-    if (filter) {
-      const { data: layers, error } =
-        await db
-          .from("combination_layers")
-          .select("combination_id")
-          .eq("glaze_id", filter);
+    let q = db.from('combinations')
+      .select(`
+        id,
+        title,
+        description,
+        clay_body,
+        firing_temperature,
+        firing_schedule,
+        firing_atmosphere,
+        combination_layers(
+          layer_order,
+          coats,
+          glazes(brand,name,code)
+        ),
+        photos(storage_path)
+      `)
+      .order('created_at', {ascending: false})
+      .limit(100);
 
-      if (request !== galleryRequest) return;
-      if (error) throw error;
+    if ($('filter').value) {
 
       const ids = [...new Set(
-        layers.map(l => l.combination_id)
+        check(await db
+          .from('combination_layers')
+          .select('combination_id')
+          .eq('glaze_id', $('filter').value))
+          .map(l => l.combination_id)
       )];
 
+      if (seq !== request) return;
+
       if (!ids.length) {
-        status.textContent =
-          "Noch keine passenden Kombinationen.";
+        msg('galleryStatus',
+          'Keine passenden Kombinationen.');
         return;
       }
 
-      query = query.in("id", ids);
+      q = q.in('id', ids);
     }
 
-    const { data, error } = await query;
+    const rows = check(await q);
 
-    if (request !== galleryRequest) return;
-    if (error) throw error;
+    if (seq !== request) return;
 
-    status.textContent = data.length
-      ? data.length + " Kombinationen"
-      : "Noch keine Kombinationen vorhanden.";
+    msg('galleryStatus', rows.length
+      ? rows.length + ' Kombinationen (max. 100 angezeigt)'
+      : 'Noch keine Kombinationen vorhanden.');
 
-    data.forEach(c => {
-      makeCard(
-        results,
-        "Community",
-        c.title,
-        c.firing_temperature
-          ? c.firing_temperature + " °C"
-          : ""
-      );
-    });
+    rows.forEach(c => {
 
-  } catch (error) {
-    if (request === galleryRequest) {
-      status.textContent =
-        "Fehler: " + error.message;
-    }
-  }
-}
+      const card = node('article', null, 'card');
+      const photos = node('div', null, 'photos');
 
-// MELDUNGEN
+      for (const p of c.photos || []) {
 
-function authMessage(message, isError = false) {
-  const box = el("authMessage");
+        const img = node('img');
 
-  box.textContent = message;
-  box.className = isError
-    ? "error"
-    : "success";
-}
+        img.alt = c.title;
+        img.loading = 'lazy';
 
-function authBusy(busy) {
-  document.querySelectorAll("#profile button")
-    .forEach(button => {
-      button.disabled = busy;
-    });
-}
+        img.src = db.storage
+          .from(bucket)
+          .getPublicUrl(p.storage_path)
+          .data.publicUrl;
 
-// REGISTRIERUNG
+        photos.append(img);
+      }
 
-async function register() {
-  const username = el("username").value.trim();
-  const email = el("email").value.trim();
-  const password = el("password").value;
+      if (photos.childElementCount) {
+        card.append(photos);
+      }
 
-  if (!username) {
-    authMessage(
-      "Bitte gib einen Benutzernamen ein.",
-      true
-    );
-    return;
-  }
+      card.append(node('h3', c.title));
 
-  if (!email || !el("email").validity.valid) {
-    authMessage(
-      "Bitte gib eine gültige E-Mail-Adresse ein.",
-      true
-    );
-    return;
-  }
+      for (const l of (c.combination_layers || [])
+        .sort((a,b) => a.layer_order - b.layer_order)) {
 
-  if (password.length < 8) {
-    authMessage(
-      "Das Passwort muss mindestens 8 Zeichen haben.",
-      true
-    );
-    return;
-  }
+        const g = l.glazes;
 
-  authBusy(true);
-  authMessage("Dein Konto wird erstellt ...");
+        card.append(node('p',
+          l.layer_order + '. ' +
+          l.coats + '× ' +
+          (g
+            ? g.brand + ' ' + g.name + ' ' + (g.code || '')
+            : 'Unbekannte Glasur')
+        ));
+      }
 
-  try {
-    const { data, error } =
-      await db.auth.signUp({
-        email: email,
-        password: password,
-        options: {
-          emailRedirectTo: APP_URL,
-          data: {
-            username: username
-          }
+      for (const [label, value] of [
+        ['Ton', c.clay_body],
+        ['Temperatur', c.firing_temperature
+          ? c.firing_temperature + ' °C' : null],
+        ['Brennprogramm', c.firing_schedule],
+        ['Atmosphäre', c.firing_atmosphere],
+        ['Notizen', c.description]
+      ]) {
+
+        if (value) {
+          card.append(node('p', label + ': ' + value));
         }
-      });
+      }
 
-    if (error) throw error;
+      $('galleryGrid').append(card);
+    });
 
-    el("password").value = "";
+  } catch(e) {
 
-    if (data.session) {
-      authMessage("Dein Konto wurde erstellt.");
-    } else {
-      authMessage(
-        "Bitte überprüfe dein E-Mail-Postfach. " +
-        "Falls eine Bestätigungs-E-Mail eintrifft, " +
-        "öffne den Bestätigungslink."
+    if (seq === request) {
+      msg('galleryStatus', 'Fehler: ' + e.message, true);
+    }
+  }
+}
+
+$('filter').onchange = loadGallery;
+
+// GLASURSCHICHTEN HINZUFÜGEN
+
+function addLayer() {
+
+  const row = node('div', null, 'layer');
+  const s = node('select');
+
+  s.required = true;
+  s.setAttribute('aria-label', 'Glasur');
+
+  fill(s, glazes, 'Glasur auswählen');
+
+  const label = node('label', 'Anzahl Schichten');
+  const n = node('input');
+
+  n.type = 'number';
+  n.min = 1;
+  n.max = 50;
+  n.value = 1;
+  n.required = true;
+
+  label.append(n);
+
+  const remove = node(
+    'button', 'Schicht entfernen', 'secondary'
+  );
+
+  remove.type = 'button';
+
+  remove.onclick = () => {
+    if ($('layers').children.length > 1) {
+      row.remove();
+    }
+  };
+
+  row.append(s, label, remove);
+  $('layers').append(row);
+}
+
+$('addLayer').onclick = addLayer;
+
+addLayer();
+
+// NEUE GLASUR SPEICHERN
+
+$('glazeForm').onsubmit = async e => {
+
+  e.preventDefault();
+
+  const f = e.currentTarget;
+  const b = f.querySelector('button');
+
+  if (!user) return;
+
+  b.disabled = true;
+
+  try {
+
+    const d = Object.fromEntries(new FormData(f));
+
+    for (const k of Object.keys(d)) {
+      d[k] = d[k].trim();
+    }
+
+    if (!d.brand || !d.name) {
+      throw Error('Hersteller und Name sind erforderlich.');
+    }
+
+    if (glazes.some(g =>
+      ['brand', 'name', 'code'].every(k =>
+        String(g[k] || '').toLowerCase() ===
+        d[k].toLowerCase()
+      )
+    )) {
+      throw Error('Diese Glasur existiert bereits.');
+    }
+
+    check(await db.from('glazes').insert(d));
+
+    f.reset();
+
+    await loadGlazes();
+
+    msg('glazeMessage', 'Glasur gespeichert.');
+
+  } catch(e) {
+
+    msg('glazeMessage', e.message, true);
+
+  } finally {
+
+    b.disabled = false;
+  }
+};
+
+// KOMBINATION UND FOTOS SPEICHERN
+
+$('comboForm').onsubmit = async e => {
+
+  e.preventDefault();
+
+  if (!user) return;
+
+  const f = e.currentTarget;
+  const d = Object.fromEntries(new FormData(f));
+  const uid = user.id;
+  const files = [...$('files').files];
+
+  const layers = [...$('layers').children]
+    .map((r, i) => ({
+      glaze_id: r.querySelector('select').value,
+      coats: Number(r.querySelector('input').value),
+      layer_order: i + 1
+    }));
+
+  let id = null;
+  let paths = [];
+  let attempted = false;
+
+  try {
+
+    if (!d.title.trim() ||
+        !layers.length ||
+        layers.some(l => !l.glaze_id)) {
+
+      throw Error('Bitte Titel und Glasuren angeben.');
+    }
+
+    if (files.length > 5 ||
+        files.some(f =>
+          f.size > 5 * 1024 * 1024 ||
+          !['image/jpeg', 'image/png', 'image/webp']
+            .includes(f.type)
+        )) {
+
+      throw Error(
+        'Maximal fünf JPG-, PNG- oder WebP-Dateien mit je 5 MB.'
       );
     }
 
-  } catch (error) {
-    authMessage(
-      "Registrierung fehlgeschlagen: " +
-      error.message,
+    $('comboFields').disabled = true;
+
+    msg('comboMessage',
+      'Fotos und Kombination werden gespeichert …');
+
+    id = crypto.randomUUID();
+
+    // Fotos hochladen
+
+    for (const file of files) {
+
+      const ext = {
+        'image/jpeg': 'jpg',
+        'image/png': 'png',
+        'image/webp': 'webp'
+      }[file.type];
+
+      const path =
+        uid + '/' + id + '/' +
+        crypto.randomUUID() + '.' + ext;
+
+      paths.push(path);
+
+      check(await db.storage
+        .from(bucket)
+        .upload(path, file, {
+          contentType: file.type,
+          upsert: false
+        }));
+    }
+
+    // Kombination speichern
+
+    attempted = true;
+
+    check(await db.from('combinations').insert({
+
+      id: id,
+      user_id: uid,
+      title: d.title.trim(),
+      description: d.description.trim(),
+      clay_body: d.clay_body.trim(),
+
+      firing_temperature: d.firing_temperature
+        ? Number(d.firing_temperature)
+        : null,
+
+      firing_schedule: d.firing_schedule.trim(),
+      firing_atmosphere: d.firing_atmosphere.trim()
+
+    }));
+
+    // Glasurschichten speichern
+
+    check(await db
+      .from('combination_layers')
+      .insert(layers.map(l => ({
+        ...l,
+        combination_id: id
+      }))));
+
+    // Fotoeinträge speichern
+
+    if (paths.length) {
+
+      check(await db.from('photos')
+        .insert(paths.map(storage_path => ({
+          combination_id: id,
+          storage_path
+        }))));
+    }
+
+    f.reset();
+
+    $('layers').replaceChildren();
+
+    addLayer();
+
+    msg('comboMessage', 'Kombination veröffentlicht!');
+
+    $('filter').value = '';
+
+    await loadGallery();
+
+    page('gallery');
+
+  } catch(e) {
+
+    let cleanup = false;
+
+    if (attempted) {
+
+      try {
+
+        check(await db
+          .from('combinations')
+          .delete()
+          .eq('id', id)
+          .eq('user_id', uid));
+
+      } catch {
+
+        cleanup = true;
+      }
+    }
+
+    if (paths.length) {
+
+      try {
+
+        check(await db.storage
+          .from(bucket)
+          .remove(paths));
+
+      } catch {
+
+        cleanup = true;
+      }
+    }
+
+    msg('comboMessage',
+      'Speichern fehlgeschlagen: ' + e.message +
+      (cleanup
+        ? ' Automatische Bereinigung unvollständig. Bitte vor erneutem Versuch Supabase prüfen.'
+        : ''),
       true
     );
 
   } finally {
-    authBusy(false);
+
+    $('comboFields').disabled = false;
   }
+};
+
+// REGISTRIERUNG UND ANMELDUNG
+
+function authBusy(b) {
+
+  ['login', 'register', 'logout']
+    .forEach(id => $(id).disabled = b);
 }
 
-// ANMELDUNG
-
-async function login() {
-  const email = el("email").value.trim();
-  const password = el("password").value;
-
-  if (!email || !password) {
-    authMessage(
-      "Bitte E-Mail und Passwort eingeben.",
-      true
-    );
-    return;
-  }
+async function auth(action) {
 
   authBusy(true);
-  authMessage("Du wirst angemeldet ...");
+
+  msg('authMessage', 'Bitte warten …');
 
   try {
-    const { error } =
-      await db.auth.signInWithPassword({
-        email: email,
-        password: password
-      });
 
-    if (error) throw error;
+    const email = $('email').value.trim();
+    const password = $('password').value;
+    const username = $('username').value.trim();
 
-    el("password").value = "";
+    if (action === 'logout') {
 
-    authMessage(
-      "Du bist erfolgreich angemeldet!"
-    );
+      check(await db.auth.signOut());
 
-  } catch (error) {
-    authMessage(
-      "Anmeldung fehlgeschlagen: " +
-      error.message,
-      true
-    );
+      msg('authMessage', 'Abgemeldet.');
+
+      return;
+    }
+
+    if (!email ||
+        !$('email').validity.valid ||
+        !password) {
+
+      throw Error(
+        'Bitte gültige E-Mail und Passwort eingeben.'
+      );
+    }
+
+    if (action === 'register') {
+
+      if (!username || password.length < 8) {
+
+        throw Error(
+          'Benutzername und mindestens 8 Zeichen Passwort erforderlich.'
+        );
+      }
+
+      const data = check(await db.auth.signUp({
+
+        email,
+        password,
+
+        options: {
+          emailRedirectTo: URL_APP,
+          data: {username}
+        }
+
+      }));
+
+      msg('authMessage', data.session
+        ? 'Konto erstellt.'
+        : 'Bitte überprüfe dein E-Mail-Postfach und bestätige die Registrierung.');
+
+    } else {
+
+      check(await db.auth.signInWithPassword({
+        email,
+        password
+      }));
+
+      msg('authMessage', 'Angemeldet.');
+    }
+
+    $('password').value = '';
+
+  } catch(e) {
+
+    msg('authMessage', e.message, true);
 
   } finally {
+
     authBusy(false);
   }
 }
 
-// ABMELDUNG
-
-async function logout() {
-  authBusy(true);
-
-  try {
-    const { error } = await db.auth.signOut();
-
-    if (error) throw error;
-
-    el("password").value = "";
-    authMessage("Du bist jetzt abgemeldet.");
-
-  } catch (error) {
-    authMessage(error.message, true);
-
-  } finally {
-    authBusy(false);
-  }
-}
+['login', 'register', 'logout']
+  .forEach(id => {
+    $(id).onclick = () => auth(id);
+  });
 
 // BENUTZERPROFIL
 
-async function updateProfile(session) {
-  const request = ++profileRequest;
-  const user = session?.user;
+async function sessionChanged(session) {
 
-  el("authForm").classList.toggle(
-    "hidden", !!user
-  );
+  const v = ++authVersion;
 
-  el("userProfile").classList.toggle(
-    "hidden", !user
-  );
+  user = session?.user || null;
 
-  if (!user) {
-    el("userName").textContent = "";
-    el("userEmail").textContent = "";
-    return;
-  }
+  $('authForm').hidden = !!user;
+  $('userProfile').hidden = !user;
+  $('newGlaze').hidden = !user;
+  $('comboForm').hidden = !user;
+  $('loginNotice').hidden = !!user;
 
-  const username =
-    user.user_metadata?.username || "Töpfer";
+  $('userName').textContent =
+    user?.user_metadata?.username || 'Töpfer';
 
-  el("userName").textContent = username;
-  el("userEmail").textContent = user.email;
+  $('userEmail').textContent =
+    user?.email || '';
 
-  try {
-    const { error } = await db
-      .from("profiles")
-      .upsert({
+  if (user) {
+
+    try {
+
+      check(await db.from('profiles').upsert({
+
         id: user.id,
-        username: username
+        username:
+          user.user_metadata?.username || 'Töpfer'
+
       }, {
-        onConflict: "id",
+
+        onConflict: 'id',
         ignoreDuplicates: true
-      });
 
-    if (error) throw error;
+      }));
 
-  } catch (error) {
-    if (request === profileRequest) {
-      authMessage(
-        "Profilfehler: " + error.message,
-        true
-      );
+    } catch(e) {
+
+      if (v === authVersion) {
+
+        msg('authMessage',
+          'Profilfehler: ' + e.message,
+          true);
+      }
     }
   }
 }
 
-// BUTTONS VERBINDEN
+// SUPABASE VERBINDEN UND APP STARTEN
 
-document.querySelectorAll("nav button")
-  .forEach(button => {
-    button.addEventListener("click", () => {
-      showPage(button.dataset.page);
-    });
-  });
+async function start() {
 
-el("search").addEventListener(
-  "input", renderGlazes
-);
-
-el("brandFilter").addEventListener(
-  "change", renderGlazes
-);
-
-el("glazeFilter").addEventListener(
-  "change", loadGallery
-);
-
-el("registerButton").addEventListener(
-  "click", register
-);
-
-el("loginButton").addEventListener(
-  "click", login
-);
-
-el("logoutButton").addEventListener(
-  "click", logout
-);
-
-// APP STARTEN
-
-async function startApp() {
   try {
-    if (!window.supabase) {
-      throw new Error(
-        "Supabase konnte nicht geladen werden."
-      );
-    }
 
     db = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
+
+      'https://fgmvaabvreanhessomkc.supabase.co',
+
+      'sb_publishable_qk7llPaddRku0OMxms1xog_n-Xt69oD'
+
     );
 
-    db.auth.onAuthStateChange(
-      (event, session) => {
-        setTimeout(() => {
-          updateProfile(session);
+    db.auth.onAuthStateChange((event, session) => {
 
-          if (event === "SIGNED_IN") {
-            showPage("profile");
-          }
-        }, 0);
+      setTimeout(() => sessionChanged(session), 0);
+
+      if (event === 'SIGNED_IN' && location.hash) {
+        page('profile');
       }
-    );
+    });
 
     await Promise.all([
       loadGlazes(),
       loadGallery()
     ]);
 
-  } catch (error) {
-    el("connectionStatus").textContent =
-      "Verbindungsfehler: " + error.message;
+  } catch(e) {
 
-    authMessage(
-      "Die App konnte nicht gestartet werden: " +
-      error.message,
-      true
-    );
-
-    authBusy(true);
+    msg('connection', 'Fehler: ' + e.message, true);
   }
 }
 
-startApp();
+start();
 
 </script>
 
