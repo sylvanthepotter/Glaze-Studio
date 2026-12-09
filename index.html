@@ -3,188 +3,176 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width, initial-scale=1">
-<title>Glaze Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ef">
+<meta name="description" content="Glaze Studio – die Community für kreative Töpfer und einzigartige Glasurkombinationen.">
+
+<title>Glaze Studio – Pottery Community</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 
+/* =========================================
+   GLAZE STUDIO 8.0
+   DESIGN SYSTEM
+========================================= */
+
+:root {
+  --bg: #f7f5ef;
+  --paper: #fffefa;
+  --white: #ffffff;
+  --ink: #354638;
+  --muted: #778174;
+  --sage: #64785d;
+  --sage-dark: #4c6247;
+  --sage-light: #e2e9dc;
+  --sand: #eee8dd;
+  --line: #e2e3da;
+  --rose: #b86b63;
+  --danger: #a44747;
+  --radius: 22px;
+  --shadow: 0 5px 24px rgba(53,70,56,.055);
+}
+
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
-  background: #f7f5ef;
-  color: #354638;
-  font: 16px Arial, sans-serif;
-}
-
-header {
-  background: #e2e9dc;
-  padding: 24px;
-  border-bottom: 1px solid #d4ddce;
-}
-
-h1, h2 {
-  font-family: Georgia, serif;
-}
-
-h1 {
-  margin: 0;
-}
-
-main {
-  max-width: 1000px;
-  margin: auto;
-  padding: 20px 18px 120px;
-}
-
-input, select, textarea, button {
-  font: inherit;
-}
-
-input, select, textarea {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ccd4c8;
-  border-radius: 10px;
-  background: white;
-  margin: 6px 0 12px;
-}
-
-textarea {
-  min-height: 90px;
-  resize: vertical;
-}
-
-label {
-  display: block;
-  margin-top: 8px;
-}
-
-button {
-  cursor: pointer;
-  border: 1px solid #64785d;
-  background: #64785d;
-  color: white;
-  border-radius: 10px;
-  padding: 12px;
-  margin: 4px 0;
-}
-
-button.secondary {
-  background: white;
-  color: #354638;
-}
-
-button.danger {
-  background: white;
-  color: #a44747;
-  border-color: #d7a4a4;
-}
-
-button.link {
-  background: transparent;
-  color: #64785d;
-  border: 0;
-  padding: 4px 0;
-  text-decoration: underline;
-}
-
-button:disabled {
-  opacity: .5;
-  cursor: wait;
-}
-
-.card {
-  background: white;
-  border: 1px solid #ddd;
-  border-radius: 16px;
-  padding: 16px;
-  margin-bottom: 12px;
-  overflow-wrap: anywhere;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns:
-    repeat(auto-fit,
-    minmax(min(100%, 280px), 1fr));
-  gap: 14px;
-  align-items: start;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.6 Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 [hidden] {
   display: none !important;
 }
 
-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background: white;
-  display: flex;
-  justify-content: center;
-  border-top: 1px solid #ddd;
-  padding: 8px 3px
-    max(8px, env(safe-area-inset-bottom));
-  z-index: 10;
+h1, h2, h3 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  line-height: 1.2;
 }
 
-nav button {
-  flex: 1;
-  max-width: 160px;
-  background: white;
-  color: #354638;
+h1, h2, h3, p {
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-size: 30px;
+  margin: 0 0 14px;
+}
+
+h3 {
+  font-size: 22px;
+  margin: 8px 0;
+}
+
+p {
+  margin: 8px 0;
+}
+
+a {
+  color: var(--sage-dark);
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 11px 16px;
+  background: var(--sage);
+  color: white;
+  cursor: pointer;
+  transition: background .18s, transform .18s;
+}
+
+button:hover {
+  background: var(--sage-dark);
+}
+
+button:active {
+  transform: scale(.98);
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+button.secondary:hover {
+  background: var(--sage-light);
+}
+
+button.danger {
+  background: #fff5f3;
+  color: var(--danger);
+  border-color: #ecd8d4;
+}
+
+button.link {
+  background: transparent;
+  color: var(--sage-dark);
+  padding: 0;
   border: 0;
-  font-size: 11px;
-  padding: 8px 2px;
+  text-align: left;
 }
 
-nav button.active {
-  background: #e2e9dc;
+button.link:hover {
+  text-decoration: underline;
 }
 
-nav span {
-  display: block;
-  font-size: 24px;
-  margin-bottom: 3px;
-}
-
-.photos {
-  display: flex;
-  overflow: auto;
-  gap: 8px;
-  scroll-snap-type: x mandatory;
-}
-
-.photos img {
+button.full {
   width: 100%;
-  aspect-ratio: 4/3;
-  object-fit: cover;
-  border-radius: 10px;
-  flex: none;
-  scroll-snap-align: start;
+  margin-top: 8px;
 }
 
-.muted {
-  color: #687567;
+input, select, textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: var(--ink);
+  background: var(--white);
+  margin: 6px 0 14px;
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px var(--sage-light);
+}
+
+input[type="checkbox"] {
+  width: auto;
+  accent-color: var(--sage);
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+label {
+  display: block;
   font-size: 14px;
-}
-
-.error {
-  color: #a22;
-}
-
-.layer {
-  border: 1px solid #ddd;
-  padding: 12px;
-  border-radius: 10px;
-  margin: 10px 0;
+  font-weight: 600;
 }
 
 fieldset {
@@ -194,209 +182,821 @@ fieldset {
   min-width: 0;
 }
 
-.card-heading,
-.person-row,
-.author {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--sage);
+  outline-offset: 3px;
 }
 
-.card-heading h3,
-.person-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.favorite-button {
-  background: white;
-  color: #64785d;
-  border: 1px solid #ddd;
-  font-size: 23px;
+.icon {
+  width: 21px;
+  height: 21px;
+  display: inline-block;
+  vertical-align: middle;
   flex-shrink: 0;
 }
 
-.favorite-button.saved {
-  background: #e2e9dc;
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.error {
+  color: var(--danger) !important;
+}
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--sage);
 }
 
 .actions {
   display: flex;
-  flex-wrap: wrap;
   gap: 8px;
-  margin-top: 15px;
+  flex-wrap: wrap;
+  margin-top: 14px;
 }
 
-.existing-photo {
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  padding: 8px;
+/* HEADER */
+
+header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 20;
 }
 
-.existing-photo img {
-  width: 100%;
-  aspect-ratio: 4/3;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-#existingPhotos {
-  display: grid;
-  grid-template-columns:
-    repeat(auto-fit,
-    minmax(min(100%, 130px), 1fr));
-  gap: 10px;
-}
-
-.stats {
-  display: flex;
-  gap: 15px;
-  margin: 20px 0;
-}
-
-.stat {
-  flex: 1;
-  text-align: center;
-  background: #f7f5ef;
-  padding: 15px 5px;
-  border-radius: 12px;
-}
-
-.stat strong {
-  display: block;
-  font-size: 25px;
-}
-
-#globalMessage {
-  max-width: 1000px;
+.header-inner {
+  max-width: 1240px;
   margin: auto;
-  padding: 12px 18px 0;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  cursor: pointer;
+}
+
+.logo h1 {
+  margin: 0;
+  font-size: 33px;
+  letter-spacing: -1.8px;
+}
+
+.logo p {
+  font-size: 9px;
+  letter-spacing: 2.1px;
+  margin: 4px 0 0;
+  color: var(--sage);
+}
+
+.header-profile {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  padding: 0;
+  background: var(--sage-light);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.header-profile:hover {
+  background: var(--sand);
+}
+
+.header-profile .avatar {
+  width: 44px;
+  height: 44px;
+}
+
+/* LAYOUT */
+
+main {
+  max-width: 1240px;
+  margin: auto;
+  padding: 28px 24px 125px;
+}
+
+.narrow {
+  max-width: 680px;
+  margin: auto;
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill, minmax(min(100%, 300px), 1fr)
+  );
+  gap: 20px;
+  align-items: start;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 28px 0 14px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 27px;
+}
+
+.page-heading {
+  margin-bottom: 24px;
+}
+
+.page-heading p {
+  color: var(--muted);
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--sage-light);
+  border-radius: 28px;
+  padding: 42px;
+  min-height: 245px;
+  display: flex;
+  align-items: center;
+}
+
+.hero-content {
+  max-width: 620px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero h2 {
+  font-size: clamp(32px, 5vw, 52px);
+  letter-spacing: -1.5px;
+  margin: 14px 0;
+}
+
+.hero p {
+  max-width: 470px;
+  color: var(--sage-dark);
+}
+
+.hero button {
+  margin-top: 18px;
+}
+
+.hero-decoration {
+  position: absolute;
+  right: -25px;
+  bottom: -60px;
+  width: 310px;
+  height: 310px;
+  border: 35px solid rgba(100,120,93,.09);
+  border-radius: 50%;
+}
+
+.hero-decoration:after {
+  content: "";
+  position: absolute;
+  inset: 25px;
+  border: 2px solid rgba(100,120,93,.18);
+  border-radius: 50%;
+}
+
+/* SUCHE UND FILTER */
+
+.filters {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+}
+
+.filters input,
+.filters select {
+  margin: 0;
+  height: 46px;
+}
+
+.search-box {
+  position: relative;
+}
+
+.search-box .icon {
+  position: absolute;
+  left: 14px;
+  top: 13px;
+  color: var(--muted);
+}
+
+.search-box input {
+  padding-left: 44px;
+}
+
+/* KOMBINATIONSKARTEN */
+
+.combo-card {
+  padding: 0;
+  overflow: hidden;
+  margin: 0;
+  transition: box-shadow .2s;
+}
+
+.combo-card:hover {
+  box-shadow: 0 8px 30px rgba(53,70,56,.1);
+}
+
+.photo-wrap {
+  position: relative;
+  background: var(--sand);
+}
+
+.photos {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.photos img {
+  width: 100%;
+  aspect-ratio: 4/4.3;
+  object-fit: cover;
+  flex: none;
+  scroll-snap-align: start;
+  display: block;
+}
+
+.no-photo {
+  aspect-ratio: 4/3;
+  display: grid;
+  place-items: center;
+  color: var(--sage);
+  background: var(--sage-light);
+}
+
+.no-photo .icon {
+  width: 48px;
+  height: 48px;
+  opacity: .55;
+}
+
+.photo-count {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  border-radius: 20px;
+  background: rgba(30,40,30,.65);
+  color: white;
+  font-size: 11px;
+  padding: 4px 10px;
+  pointer-events: none;
+}
+
+.favorite-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.94);
+  color: var(--ink);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 10px #0001;
+}
+
+.favorite-button:hover {
+  background: white;
+}
+
+.favorite-button.saved {
+  background: var(--sage);
+  color: white;
+}
+
+.favorite-button.saved svg {
+  fill: currentColor;
+}
+
+.combo-body {
+  padding: 19px;
+}
+
+.combo-title {
+  font-size: 25px;
+  margin: 0 0 10px;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 10px 0 16px;
+  font-size: 13px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.tag {
+  background: var(--sage-light);
+  color: var(--sage-dark);
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 11px;
+}
+
+.recipe {
+  background: var(--bg);
+  border-radius: 13px;
+  padding: 12px;
+  margin: 12px 0;
+}
+
+.recipe-title {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.recipe-layer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 7px 0;
+  font-size: 13px;
+}
+
+.layer-number {
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: var(--sage-light);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.coats {
+  color: var(--sage-dark);
+  font-weight: bold;
+}
+
+details {
+  margin: 12px 0;
+  font-size: 13px;
+}
+
+summary {
+  color: var(--sage-dark);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.detail-text {
+  white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-a {
-  color: #354638;
+/* SOCIAL */
+
+.social-bar {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+  margin-top: 15px;
 }
 
+.social-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 0;
+  font-size: 13px;
+}
+
+.social-button:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+.social-button.liked {
+  color: var(--rose);
+}
+
+.social-button.liked svg {
+  fill: var(--rose);
+}
+
+.comments-panel {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.comment {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.comment-header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.comment-text {
+  white-space: pre-wrap;
+  font-size: 14px;
+}
+
+.comment-date {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.comment-actions {
+  display: flex;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.comment-actions button {
+  font-size: 11px;
+  padding: 5px 9px;
+}
+
+.comment-form {
+  margin-top: 15px;
+}
+
+.comment-form textarea {
+  min-height: 75px;
+}
+
+.comment-form button {
+  font-size: 13px;
+}
+
+/* GLASUREN */
+
+.glaze-card {
+  padding: 18px;
+  margin: 0;
+}
+
+.glaze-card h3 {
+  margin: 8px 0;
+}
+
+.glaze-mark {
+  width: 42px;
+  height: 42px;
+  background: var(--sage-light);
+  color: var(--sage);
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+}
+
+.glaze-code {
+  display: inline-block;
+  background: var(--sand);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+/* PROFILE */
+
 .avatar {
-  width: 64px;
-  height: 64px;
+  width: 66px;
+  height: 66px;
   border-radius: 50%;
   object-fit: cover;
-  background: #e2e9dc;
+  background: var(--sage-light);
   flex-shrink: 0;
+}
+
+.avatar.small {
+  width: 33px;
+  height: 33px;
 }
 
 .avatar.large {
   width: 110px;
   height: 110px;
-}
-
-.avatar.small {
-  width: 36px;
-  height: 36px;
+  border: 4px solid white;
+  box-shadow: 0 0 0 1px var(--line);
 }
 
 .avatar-placeholder {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #64785d;
-  font-family: Georgia, serif;
-  font-size: 25px;
+  font: 26px Georgia, serif;
+  color: var(--sage);
+}
+
+.avatar-placeholder.small {
+  font-size: 15px;
 }
 
 .avatar-placeholder.large {
   font-size: 42px;
 }
 
-.avatar-placeholder.small {
-  font-size: 16px;
-}
-
 .profile-center {
   text-align: center;
 }
 
+.profile-cover {
+  height: 100px;
+  background: var(--sage-light);
+  border-radius: 16px;
+  margin-bottom: -52px;
+}
+
+.profile-center h2 {
+  margin-top: 14px;
+}
+
 .bio {
   white-space: pre-wrap;
-  line-height: 1.5;
+  line-height: 1.7;
 }
 
-.author {
-  margin: 10px 0;
+.person-card {
+  text-align: center;
+  margin: 0;
+  padding: 26px 20px;
 }
 
-.full {
-  width: 100%;
-}
-
-/* NEU: LIKES UND KOMMENTARE */
-
-.social-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  border-top: 1px solid #e2e9dc;
-  padding-top: 10px;
-  margin-top: 16px;
-}
-
-.social-button {
-  background: white;
-  border: 1px solid #d4ddce;
-  color: #354638;
-  padding: 9px 12px;
-  font-size: 14px;
-}
-
-.social-button.liked {
-  color: #b85b59;
-  background: #fff0ef;
-  border-color: #efcecc;
-}
-
-.comments-panel {
-  border-top: 1px solid #e2e9dc;
+.person-card h3 {
   margin-top: 14px;
-  padding-top: 12px;
 }
 
-.comment {
-  border-bottom: 1px solid #eee;
-  padding: 12px 0;
-}
-
-.comment-header {
+.stats {
   display: flex;
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.stat {
+  flex: 1;
+  padding: 18px 8px;
+  background: var(--bg);
+  border-radius: 14px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stat strong {
+  display: block;
+  color: var(--ink);
+  font: 29px Georgia, serif;
+}
+
+/* FORMULARE */
+
+.layer {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  margin: 12px 0;
+  background: var(--bg);
+}
+
+.layer .actions button {
+  font-size: 12px;
+}
+
+#existingPhotos {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(min(100%,130px),1fr)
+  );
+  gap: 10px;
+}
+
+.existing-photo {
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.existing-photo img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.existing-photo button {
+  width: 100%;
+  font-size: 12px;
+}
+
+.notice {
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--sage-light);
+  color: var(--sage-dark);
+  margin: 14px 0;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 45px 20px;
+  text-align: center;
+  border: 1px dashed #cbd4c6;
+  border-radius: 18px;
+  color: var(--muted);
+}
+
+.empty-state .icon {
+  width: 35px;
+  height: 35px;
+  margin-bottom: 8px;
+}
+
+#globalMessage {
+  max-width: 1240px;
+  margin: 12px auto 0;
+  padding: 12px 20px;
+  background: var(--sage-light);
+  border-radius: 12px;
+}
+
+#globalMessage:empty {
+  display: none;
+}
+
+/* NAVIGATION */
+
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: rgba(255,254,250,.97);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -5px 25px #35463808;
+  padding: 9px 5px max(9px,env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  backdrop-filter: blur(14px);
+}
+
+nav button {
+  flex: 1;
+  max-width: 135px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 2px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  border-radius: 13px;
 }
 
-.comment-text {
-  white-space: pre-wrap;
-  line-height: 1.5;
-  margin: 8px 0;
-  overflow-wrap: anywhere;
+nav button:hover,
+nav button.active {
+  background: var(--sage-light);
+  color: var(--sage-dark);
 }
 
-.comment-actions {
-  display: flex;
-  gap: 8px;
+nav .icon {
+  width: 23px;
+  height: 23px;
 }
 
-.comment-actions button {
-  font-size: 12px;
-  padding: 5px 8px;
+nav button[data-page="add"] .icon {
+  width: 26px;
+  height: 26px;
 }
 
-.comment-date {
-  font-size: 12px;
-  color: #687567;
+/* MOBILE */
+
+@media(max-width: 700px) {
+
+  main {
+    padding: 18px 14px 115px;
+  }
+
+  .header-inner {
+    padding: 12px 16px;
+  }
+
+  .logo h1 {
+    font-size: 29px;
+  }
+
+  .hero {
+    padding: 26px 22px;
+    min-height: 230px;
+    border-radius: 22px;
+  }
+
+  .hero h2 {
+    font-size: 34px;
+  }
+
+  .hero-decoration {
+    width: 220px;
+    height: 220px;
+    right: -70px;
+  }
+
+  .filters {
+    grid-template-columns: 1fr 1fr;
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .filters .search-box {
+    grid-column: 1 / -1;
+  }
+
+  .grid {
+    gap: 14px;
+  }
+
+  .combo-title {
+    font-size: 23px;
+  }
+
+  .card:not(.combo-card) {
+    padding: 18px;
+  }
+
+  nav button {
+    font-size: 9px;
+  }
+
+  nav .icon {
+    width: 21px;
+    height: 21px;
+  }
+
+  .section-heading h2 {
+    font-size: 24px;
+  }
 }
 
-.comment-form {
-  margin-top: 15px;
+@media(prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
 }
 
 </style>
@@ -405,14 +1005,22 @@ a {
 <body>
 
 <header>
-  <h1>glaze studio.</h1>
-  <p>Die Community für kreative Töpfer.</p>
-  <div id="connection" class="muted">
-    Verbindung wird aufgebaut …
+  <div class="header-inner">
+
+    <div class="logo" id="homeLogo">
+      <h1>glaze studio.</h1>
+      <p>THE POTTERY COMMUNITY</p>
+    </div>
+
+    <button id="headerProfile"
+      class="header-profile"
+      aria-label="Mein Profil">
+    </button>
+
   </div>
 </header>
 
-<p id="globalMessage" role="status"></p>
+<div id="globalMessage" role="status"></div>
 
 <main>
 
@@ -420,143 +1028,214 @@ a {
 
 <section id="gallery">
 
-  <h2>Entdecken</h2>
-  <p>Finde deine nächste Glasurkombination.</p>
+  <div class="hero">
 
-  <label for="filter">Nach Glasur filtern</label>
+    <div class="hero-decoration"></div>
 
-  <select id="filter">
-    <option value="">Alle Glasuren</option>
-  </select>
+    <div class="hero-content">
 
-  <p id="galleryStatus"></p>
-  <div id="galleryGrid" class="grid"></div>
+      <div class="eyebrow">
+        Entdecken · Kreieren · Teilen
+      </div>
 
-</section>
+      <h2>Deine nächste Glasuridee beginnt hier.</h2>
 
-<!-- GLASURBIBLIOTHEK -->
+      <p>
+        Entdecke einzigartige Glasurkombinationen,
+        teile deine Ergebnisse und lass dich
+        von anderen Töpfern inspirieren.
+      </p>
 
-<section id="glazes" hidden>
+      <button id="heroAdd">
+        + Kombination teilen
+      </button>
 
-  <h2>Glasurbibliothek</h2>
-
-  <input id="search"
-    placeholder="Name, Hersteller oder Nummer">
-
-  <select id="brand">
-    <option value="">Alle Hersteller</option>
-  </select>
-
-  <p id="count"></p>
-  <div id="glazeGrid" class="grid"></div>
-
-  <div id="newGlaze" class="card" hidden>
-
-    <h3>Neue Glasur hinzufügen</h3>
-
-    <form id="glazeForm">
-
-      <label>
-        Hersteller
-        <input name="brand" required maxlength="100">
-      </label>
-
-      <label>
-        Name
-        <input name="name" required maxlength="100">
-      </label>
-
-      <label>
-        Produktnummer
-        <input name="code" maxlength="50">
-      </label>
-
-      <button>Glasur speichern</button>
-
-    </form>
-
-    <p id="glazeMessage"></p>
+    </div>
 
   </div>
 
+  <div class="filters">
+
+    <div class="search-box">
+      <span data-icon="search"></span>
+      <input id="gallerySearch"
+        placeholder="Kombinationen suchen …"
+        aria-label="Kombinationen suchen">
+    </div>
+
+    <select id="filter" aria-label="Glasur filtern">
+      <option value="">Alle Glasuren</option>
+    </select>
+
+    <select id="gallerySort" aria-label="Sortierung">
+      <option value="new">Neueste zuerst</option>
+      <option value="likes">Beliebteste</option>
+      <option value="comments">Meistkommentiert</option>
+      <option value="name">Name A–Z</option>
+    </select>
+
+  </div>
+
+  <div class="section-heading">
+    <h2>Aus der Community</h2>
+    <span id="galleryStatus" class="muted"></span>
+  </div>
+
+  <div id="galleryGrid" class="grid"></div>
+
+  <button id="moreGallery"
+    class="secondary full" hidden>
+    Weitere Kombinationen laden
+  </button>
+
 </section>
 
-<!-- KOMBINATION ERSTELLEN -->
+<!-- GLASUREN -->
 
-<section id="add" hidden>
+<section id="glazes" hidden>
 
-  <h2 id="editorTitle">Kombination hinzufügen</h2>
+  <div class="page-heading">
+    <div class="eyebrow">Dein Glasurarchiv</div>
+    <h2>Glasurbibliothek</h2>
+    <p>Entdecke Glasuren verschiedener Hersteller.</p>
+  </div>
 
-  <div id="loginNotice" class="card">
-    Bitte melde dich zuerst unter Profil an.
+  <div class="filters"
+    style="grid-template-columns:1fr 1fr">
+
+    <div class="search-box">
+      <span data-icon="search"></span>
+      <input id="search"
+        placeholder="Name oder Produktnummer">
+    </div>
+
+    <select id="brand">
+      <option value="">Alle Hersteller</option>
+    </select>
+
+  </div>
+
+  <div id="newGlaze" hidden>
+
+    <details class="card">
+
+      <summary>+ Neue Glasur hinzufügen</summary>
+
+      <form id="glazeForm">
+
+        <label>Hersteller
+          <input name="brand" required maxlength="100">
+        </label>
+
+        <label>Name
+          <input name="name" required maxlength="100">
+        </label>
+
+        <label>Produktnummer
+          <input name="code" maxlength="50">
+        </label>
+
+        <button>Glasur speichern</button>
+
+      </form>
+
+      <p id="glazeMessage"></p>
+
+    </details>
+
+  </div>
+
+  <p id="count" class="muted"></p>
+
+  <div id="glazeGrid" class="grid"></div>
+
+</section>
+
+<!-- NEUE KOMBINATION -->
+
+<section id="add" class="narrow" hidden>
+
+  <div class="page-heading">
+    <div class="eyebrow">Deine Kreativität</div>
+    <h2 id="editorTitle">Kombination teilen</h2>
+    <p>Dokumentiere dein Glasurergebnis.</p>
+  </div>
+
+  <div id="loginNotice" class="notice">
+    Melde dich an, um deine Glasurkombination
+    mit der Community zu teilen.
+
+    <button id="addLogin" class="full">
+      Anmelden
+    </button>
   </div>
 
   <form id="comboForm" class="card" hidden>
 
     <fieldset id="comboFields">
 
-      <label>
-        Name der Kombination
-        <input name="title" required maxlength="150">
+      <label>Name der Kombination
+        <input name="title"
+          placeholder="z.B. Forest Green"
+          required maxlength="150">
       </label>
 
-      <h3>Glasurschichten (von unten nach oben)</h3>
+      <h3>Glasurschichten</h3>
+
+      <p class="muted">
+        Reihenfolge von unten nach oben.
+      </p>
 
       <div id="layers"></div>
 
-      <button type="button"
-        class="secondary" id="addLayer">
+      <button type="button" id="addLayer"
+        class="secondary full">
         + Weitere Glasur
       </button>
 
       <p class="muted">
-        Fehlende Glasuren kannst du
-        unter Glasuren ergänzen.
+        Fehlende Glasuren kannst du in der
+        Glasurbibliothek ergänzen.
       </p>
 
-      <label>
-        Tonsorte
-        <input name="clay_body" maxlength="150">
+      <h3>Brenndetails</h3>
+
+      <label>Tonsorte
+        <input name="clay_body"
+          placeholder="z.B. Steinzeug"
+          maxlength="150">
       </label>
 
-      <label>
-        Brenntemperatur (°C)
+      <label>Brenntemperatur (°C)
         <input name="firing_temperature"
           type="number" min="1" max="1800">
       </label>
 
-      <label>
-        Brennprogramm
+      <label>Brennprogramm
         <textarea name="firing_schedule"
           maxlength="2000"></textarea>
       </label>
 
-      <label>
-        Brennatmosphäre
+      <label>Brennatmosphäre
         <input name="firing_atmosphere"
+          placeholder="z.B. Oxidation"
           maxlength="100">
       </label>
 
-      <label>
-        Notizen
+      <label>Notizen und Erfahrungen
         <textarea name="description"
+          placeholder="Was macht diese Kombination besonders?"
           maxlength="4000"></textarea>
       </label>
 
+      <h3>Deine Fotos</h3>
+
       <div id="existingPhotoSection" hidden>
-
-        <h3>Bestehende Fotos</h3>
-
-        <p class="muted">
-          Fotos werden erst beim Speichern entfernt.
-        </p>
-
+        <p class="muted">Bestehende Fotos</p>
         <div id="existingPhotos"></div>
-
       </div>
 
-      <label>
-        Neue Fotos (insgesamt maximal 5)
+      <label>Fotos auswählen
         <input id="files" type="file"
           accept="image/jpeg,image/png,image/webp"
           multiple>
@@ -565,13 +1244,12 @@ a {
       <p id="photoCount" class="muted"></p>
 
       <p class="muted">
-        Maximal 5 MB pro Foto.
-        Fotos und Angaben werden öffentlich.
+        Maximal 5 Fotos mit je 5 MB.
+        JPG, PNG oder WebP.
       </p>
 
       <label>
-        <input type="checkbox"
-          style="width:auto" required>
+        <input type="checkbox" required>
         Ich darf diese Fotos veröffentlichen
         und möchte den Beitrag öffentlich teilen.
       </label>
@@ -579,11 +1257,10 @@ a {
       <div class="actions">
 
         <button id="saveCombo">
-          Veröffentlichen
+          Kombination veröffentlichen
         </button>
 
-        <button type="button"
-          id="cancelEdit"
+        <button type="button" id="cancelEdit"
           class="secondary" hidden>
           Abbrechen
         </button>
@@ -594,7 +1271,7 @@ a {
 
   </form>
 
-  <p id="comboMessage"></p>
+  <p id="comboMessage" role="status"></p>
 
 </section>
 
@@ -602,14 +1279,35 @@ a {
 
 <section id="community" hidden>
 
-  <h2>Community</h2>
+  <div class="hero">
 
-  <p>Entdecke andere kreative Töpfer.</p>
+    <div class="hero-content">
 
-  <input id="peopleSearch"
-    placeholder="Benutzername oder Wohnort suchen">
+      <div class="eyebrow">
+        Gemeinsam kreativ
+      </div>
 
-  <p id="communityStatus"></p>
+      <h2>Menschen hinter der Keramik.</h2>
+
+      <p>
+        Entdecke andere Töpfer, ihre Ateliers
+        und ihre persönlichen Glasurideen.
+      </p>
+
+    </div>
+
+    <div class="hero-decoration"></div>
+
+  </div>
+
+  <div class="search-box" style="margin-top:20px">
+    <span data-icon="search"></span>
+    <input id="peopleSearch"
+      placeholder="Benutzername oder Wohnort suchen">
+  </div>
+
+  <p id="communityStatus" class="muted"></p>
+
   <div id="peopleGrid" class="grid"></div>
 
 </section>
@@ -622,11 +1320,14 @@ a {
     ← Zur Community
   </button>
 
-  <div id="publicProfileCard"></div>
+  <div id="publicProfileCard"
+    class="narrow" style="margin-top:18px"></div>
 
-  <h2>Glasurkombinationen</h2>
+  <div class="section-heading">
+    <h2>Glasurkombinationen</h2>
+    <span id="publicStatus" class="muted"></span>
+  </div>
 
-  <p id="publicStatus"></p>
   <div id="publicGrid" class="grid"></div>
 
 </section>
@@ -635,53 +1336,54 @@ a {
 
 <section id="favorites" hidden>
 
-  <h2>Meine Favoriten</h2>
-
-  <p>Deine persönlichen Lieblingskombinationen.</p>
-
-  <div id="favoriteNotice" class="card" hidden>
-
-    Bitte melde dich an.
-
-    <button id="favoriteLogin">
-      Zum Profil
-    </button>
-
+  <div class="page-heading">
+    <div class="eyebrow">Deine Sammlung</div>
+    <h2>Meine Favoriten</h2>
+    <p>Speichere Inspirationen für dein nächstes Projekt.</p>
   </div>
 
-  <p id="favoritesStatus"></p>
+  <div id="favoriteNotice" class="notice" hidden>
+    Melde dich an, um Favoriten zu speichern.
+    <button id="favoriteLogin" class="full">
+      Anmelden
+    </button>
+  </div>
+
+  <p id="favoritesStatus" class="muted"></p>
+
   <div id="favoritesGrid" class="grid"></div>
 
 </section>
 
-<!-- EIGENES PROFIL -->
+<!-- MEIN PROFIL -->
 
 <section id="profile" hidden>
 
-  <h2>Mein Profil</h2>
+  <div id="authForm" class="card narrow">
 
-  <div id="authForm" class="card">
+    <div class="eyebrow">Willkommen</div>
 
-    <h3>Willkommen bei Glaze Studio</h3>
+    <h2>Werde Teil der Community.</h2>
 
-    <p>Werde Teil unserer Töpfer-Community.</p>
+    <p class="muted">
+      Teile deine Glasurideen und entdecke
+      die kreative Welt der Keramik.
+    </p>
 
-    <label>
-      Benutzername
+    <label>Benutzername
       <input id="username"
-        autocomplete="nickname" maxlength="100">
+        autocomplete="nickname"
+        maxlength="100"
+        placeholder="Für neue Konten">
     </label>
 
-    <label>
-      E-Mail-Adresse
-      <input id="email"
-        type="email" autocomplete="email">
+    <label>E-Mail-Adresse
+      <input id="email" type="email"
+        autocomplete="email">
     </label>
 
-    <label>
-      Passwort
-      <input id="password"
-        type="password"
+    <label>Passwort
+      <input id="password" type="password"
         autocomplete="current-password">
     </label>
 
@@ -690,18 +1392,19 @@ a {
     </button>
 
     <button id="register" class="secondary full">
-      Konto erstellen
+      Neues Konto erstellen
     </button>
 
   </div>
 
   <div id="userProfile" hidden>
 
-    <div class="card">
+    <div class="card narrow">
 
       <div id="myProfileCard"></div>
 
-      <p id="userEmail" class="muted"></p>
+      <p id="userEmail"
+        class="muted profile-center"></p>
 
       <div class="stats">
 
@@ -726,36 +1429,40 @@ a {
         Öffentliches Profil ansehen
       </button>
 
-      <button id="openFavorites" class="secondary">
+      <button id="openFavorites"
+        class="secondary full">
         Meine Favoriten
       </button>
 
-      <button id="logout">
+      <button id="logout" class="secondary full">
         Abmelden
       </button>
 
     </div>
 
-    <h2>Meine Kombinationen</h2>
+    <div class="section-heading">
+      <h2>Meine Kombinationen</h2>
+      <button id="newCombination">+ Neu</button>
+    </div>
 
-    <button id="newCombination">
-      + Neue Kombination
-    </button>
+    <p id="ownStatus" class="muted"></p>
 
-    <p id="ownStatus"></p>
     <div id="ownGrid" class="grid"></div>
 
   </div>
 
-  <p id="authMessage"></p>
+  <p id="authMessage" class="narrow" role="status"></p>
 
 </section>
 
 <!-- PROFIL BEARBEITEN -->
 
-<section id="editProfile" hidden>
+<section id="editProfile" class="narrow" hidden>
 
-  <h2>Profil bearbeiten</h2>
+  <div class="page-heading">
+    <div class="eyebrow">Dein Töpferprofil</div>
+    <h2>Profil bearbeiten</h2>
+  </div>
 
   <form id="profileForm" class="card">
 
@@ -764,14 +1471,13 @@ a {
       <div id="avatarPreview"
         class="profile-center"></div>
 
-      <label>
-        Neues Profilbild
+      <label>Neues Profilbild
         <input id="avatarFile" type="file"
           accept="image/jpeg,image/png,image/webp">
       </label>
 
       <p class="muted">
-        JPG, PNG oder WebP. Maximal 2 MB.
+        Maximal 2 MB. JPG, PNG oder WebP.
       </p>
 
       <button type="button" id="removeAvatar"
@@ -779,33 +1485,30 @@ a {
         Profilbild entfernen
       </button>
 
-      <label>
-        Benutzername
+      <label>Benutzername
         <input name="username"
           required maxlength="100">
       </label>
 
-      <label>
-        Über mich
+      <label>Über mich
         <textarea name="bio"
           maxlength="1000"></textarea>
       </label>
 
-      <label>
-        Wohnort (freiwillig)
+      <label>Wohnort (freiwillig)
         <input name="location" maxlength="100">
       </label>
 
-      <label>
-        Instagram (freiwillig)
-        <input name="instagram" maxlength="31"
+      <label>Instagram (freiwillig)
+        <input name="instagram"
+          maxlength="31"
           placeholder="@benutzername">
       </label>
 
       <p class="muted">
         Diese Profilangaben sind öffentlich.
-        Verwende keine private Adresse,
-        Telefonnummer oder E-Mail-Adresse.
+        Bitte keine privaten Adressen,
+        Telefonnummern oder E-Mail-Adressen eintragen.
       </p>
 
       <div class="actions">
@@ -831,30 +1534,36 @@ a {
 
 <!-- NAVIGATION -->
 
-<nav>
+<nav aria-label="Hauptnavigation">
 
   <button data-page="gallery" class="active">
-    <span>⌂</span>Entdecken
+    <span data-icon="home"></span>
+    Entdecken
   </button>
 
   <button data-page="glazes">
-    <span>◉</span>Glasuren
+    <span data-icon="layers"></span>
+    Glasuren
   </button>
 
   <button data-page="add">
-    <span>＋</span>Neu
+    <span data-icon="plus"></span>
+    Neu
   </button>
 
   <button data-page="community">
-    <span>♧</span>Community
+    <span data-icon="users"></span>
+    Community
   </button>
 
   <button data-page="favorites">
-    <span>☆</span>Favoriten
+    <span data-icon="bookmark"></span>
+    Favoriten
   </button>
 
   <button data-page="profile">
-    <span>♙</span>Profil
+    <span data-icon="user"></span>
+    Profil
   </button>
 
 </nav>
@@ -863,7 +1572,9 @@ a {
 
 'use strict';
 
-// SUPABASE
+/* =========================================
+   SUPABASE
+========================================= */
 
 const db = window.supabase.createClient(
   'https://fgmvaabvreanhessomkc.supabase.co',
@@ -901,9 +1612,12 @@ let authVersion = 0;
 let profileRequest = 0;
 let sessionInitialized = false;
 
+let galleryRows = [];
+let galleryLimit = 24;
+let galleryLoading = false;
+
 const requests = {};
 const social = new Map();
-
 const pendingLikes = new Set();
 const pendingFavorites = new Set();
 
@@ -926,33 +1640,122 @@ const combinationSelect = `
   photos(storage_path)
 `;
 
-// HILFSFUNKTIONEN
+/* =========================================
+   SVG SYMBOLE
+========================================= */
+
+const icons = {
+
+  home:
+    '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-8h6v8"/>',
+
+  layers:
+    '<path d="m12 3 10 5-10 5L2 8z"/><path d="m2 12 10 5 10-5M2 16l10 5 10-5"/>',
+
+  plus:
+    '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+
+  users:
+    '<circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v2"/>',
+
+  bookmark:
+    '<path d="M6 3h12v18l-6-4-6 4z"/>',
+
+  user:
+    '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
+
+  search:
+    '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
+
+  heart:
+    '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>',
+
+  comment:
+    '<path d="M21 11.5a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1.4-4.7A9 9 0 1 1 21 11.5z"/>',
+
+  image:
+    '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+
+  pin:
+    '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/>',
+
+  edit:
+    '<path d="m15 4 5 5M4 20l5-1L21 7l-5-5L4 14z"/>'
+
+};
+
+function icon(name) {
+
+  const svg = document.createElementNS(
+    'http://www.w3.org/2000/svg','svg'
+  );
+
+  svg.setAttribute('viewBox','0 0 24 24');
+  svg.setAttribute('class','icon');
+  svg.setAttribute('fill','none');
+  svg.setAttribute('stroke','currentColor');
+  svg.setAttribute('stroke-width','1.7');
+  svg.setAttribute('stroke-linecap','round');
+  svg.setAttribute('stroke-linejoin','round');
+  svg.setAttribute('aria-hidden','true');
+
+  // Nur fest definierte SVG-Symbole.
+  svg.innerHTML = icons[name] || icons.image;
+
+  return svg;
+}
+
+document.querySelectorAll('[data-icon]')
+  .forEach(e => {
+    e.replaceWith(icon(e.dataset.icon));
+  });
+
+/* =========================================
+   HILFSFUNKTIONEN
+========================================= */
 
 function check(result) {
   if (result.error) throw result.error;
   return result.data;
 }
 
-function msg(id, text, error = false) {
-  $(id).textContent = text;
-  $(id).classList.toggle('error', error);
-}
-
-function node(tag, text, cls) {
+function node(tag,text,cls) {
   const e = document.createElement(tag);
   if (text != null) e.textContent = text;
   if (cls) e.className = cls;
   return e;
 }
 
-function button(text, cls, action) {
-  const b = node('button', text, cls);
+function button(text,cls,action) {
+  const b = node('button',text,cls);
   b.type = 'button';
   b.onclick = action;
   return b;
 }
 
-function publicUrl(bucketName, path) {
+function iconButton(name,text,cls,action) {
+
+  const b = button('',cls,action);
+
+  b.append(icon(name));
+
+  if (text) b.append(node('span',text));
+
+  return b;
+}
+
+function msg(id,text,error=false) {
+  $(id).textContent = text;
+  $(id).classList.toggle('error',error);
+}
+
+function emptyState(text) {
+  const e = node('div',null,'empty-state');
+  e.append(icon('layers'),node('p',text));
+  return e;
+}
+
+function publicUrl(bucketName,path) {
   return db.storage.from(bucketName)
     .getPublicUrl(path).data.publicUrl;
 }
@@ -971,14 +1774,14 @@ function setBusy(value) {
     .forEach(b => b.disabled = value);
 }
 
-async function allRows(makeQuery, size = 100) {
+async function allRows(makeQuery,size=100) {
 
   const result = [];
 
-  for (let offset = 0; ; offset += size) {
+  for (let offset=0;;offset+=size) {
 
     const rows = check(await makeQuery()
-      .range(offset, offset + size - 1));
+      .range(offset,offset+size-1));
 
     result.push(...rows);
 
@@ -988,32 +1791,32 @@ async function allRows(makeQuery, size = 100) {
   return result;
 }
 
-function validImage(file, maxMB) {
+function validImage(file,maxMB) {
 
   return [
     'image/jpeg',
     'image/png',
     'image/webp'
   ].includes(file.type)
-    && file.size <= maxMB * 1024 * 1024
+    && file.size <= maxMB*1024*1024
     && file.size > 0;
 }
 
 function imageExtension(file) {
 
   return {
-    'image/jpeg': 'jpg',
-    'image/png': 'png',
-    'image/webp': 'webp'
+    'image/jpeg':'jpg',
+    'image/png':'png',
+    'image/webp':'webp'
   }[file.type];
 }
 
 async function removeFiles(
-  bucketName, paths, uid, combinationId = null
+  bucketName,paths,uid,combinationId=null
 ) {
 
-  const prefix = uid + '/' +
-    (combinationId ? combinationId + '/' : '');
+  const prefix = uid+'/' +
+    (combinationId ? combinationId+'/' : '');
 
   const unique = [...new Set(paths)];
 
@@ -1039,7 +1842,9 @@ function requireLogin() {
   return false;
 }
 
-// NAVIGATION
+/* =========================================
+   NAVIGATION
+========================================= */
 
 function page(id) {
 
@@ -1055,9 +1860,18 @@ function page(id) {
     id === 'editProfile' ? 'profile' : id;
 
   document.querySelectorAll('nav button')
-    .forEach(b => b.classList.toggle(
-      'active', b.dataset.page === active
-    ));
+    .forEach(b => {
+
+      const selected = b.dataset.page === active;
+
+      b.classList.toggle('active',selected);
+
+      if (selected) {
+        b.setAttribute('aria-current','page');
+      } else {
+        b.removeAttribute('aria-current');
+      }
+    });
 
   if (id === 'favorites') loadFavoriteGallery();
 
@@ -1068,13 +1882,27 @@ function page(id) {
 
   if (id === 'community') refreshCommunity();
 
-  window.scrollTo(0, 0);
+  window.scrollTo(0,0);
 }
 
 document.querySelectorAll('nav button')
   .forEach(b => {
     b.onclick = () => page(b.dataset.page);
   });
+
+$('homeLogo').onclick = () => page('gallery');
+
+$('headerProfile').onclick =
+  () => page('profile');
+
+$('headerProfile').append(icon('user'));
+
+$('heroAdd').onclick = () => {
+  if (requireLogin()) page('add');
+};
+
+$('addLogin').onclick =
+  () => page('profile');
 
 $('favoriteLogin').onclick =
   () => page('profile');
@@ -1096,19 +1924,21 @@ $('newCombination').onclick = () => {
   page('add');
 };
 
-// GLASURBIBLIOTHEK
+/* =========================================
+   GLASURBIBLIOTHEK
+========================================= */
 
-function fill(select, items, first) {
+function fill(select,items,first) {
 
   const old = select.value;
 
-  select.replaceChildren(new Option(first, ''));
+  select.replaceChildren(new Option(first,''));
 
   items.forEach(g => {
 
     select.add(new Option(
-      g.brand + ' – ' + g.name +
-      (g.code ? ' (' + g.code + ')' : ''),
+      g.brand+' – '+g.name+
+      (g.code ? ' ('+g.code+')' : ''),
       g.id
     ));
   });
@@ -1131,13 +1961,11 @@ async function loadGlazes() {
   const old = $('brand').value;
 
   $('brand').replaceChildren(
-    new Option('Alle Hersteller', '')
+    new Option('Alle Hersteller','')
   );
 
   [...new Set(glazes.map(g => g.brand))]
-    .forEach(b =>
-      $('brand').add(new Option(b, b))
-    );
+    .forEach(b => $('brand').add(new Option(b,b)));
 
   $('brand').value = old;
 
@@ -1145,16 +1973,14 @@ async function loadGlazes() {
     $('brand').selectedIndex = 0;
   }
 
-  fill($('filter'), glazes, 'Alle Glasuren');
+  fill($('filter'),glazes,'Alle Glasuren');
 
   document.querySelectorAll('.layer select')
     .forEach(s =>
-      fill(s, glazes, 'Glasur auswählen')
+      fill(s,glazes,'Glasur auswählen')
     );
 
   renderGlazes();
-
-  msg('connection', 'Mit Datenbank verbunden');
 }
 
 function renderGlazes() {
@@ -1164,7 +1990,7 @@ function renderGlazes() {
 
   const rows = glazes.filter(g =>
     (!b || b === g.brand) &&
-    [g.brand, g.name, g.code]
+    [g.brand,g.name,g.code]
       .join(' ').toLowerCase().includes(q)
   );
 
@@ -1172,18 +1998,47 @@ function renderGlazes() {
 
   rows.forEach(g => {
 
-    const c = node('article', null, 'card');
+    const c = node('article',null,'card glaze-card');
+    const mark = node('div',null,'glaze-mark');
+
+    mark.append(icon('layers'));
 
     c.append(
-      node('div', g.brand, 'muted'),
-      node('h3', g.name),
-      node('p', g.code)
+      mark,
+      node('div',g.brand,'eyebrow'),
+      node('h3',g.name)
     );
+
+    if (g.code) {
+      c.append(node('div',g.code,'glaze-code'));
+    }
+
+    c.append(button(
+      'Kombinationen entdecken',
+      'secondary full',
+      () => {
+
+        $('filter').value = g.id;
+        $('gallerySearch').value = '';
+
+        galleryLimit = 24;
+
+        renderGallery();
+
+        page('gallery');
+      }
+    ));
 
     $('glazeGrid').append(c);
   });
 
-  msg('count', rows.length + ' Glasuren gefunden');
+  if (!rows.length) {
+    $('glazeGrid').append(
+      emptyState('Keine passenden Glasuren gefunden.')
+    );
+  }
+
+  msg('count',rows.length+' Glasuren');
 }
 
 $('search').oninput = renderGlazes;
@@ -1227,11 +2082,11 @@ $('glazeForm').onsubmit = async e => {
 
     await loadGlazes();
 
-    msg('glazeMessage', 'Glasur gespeichert.');
+    msg('glazeMessage','Glasur gespeichert.');
 
   } catch(e) {
 
-    msg('glazeMessage', e.message, true);
+    msg('glazeMessage',e.message,true);
 
   } finally {
 
@@ -1239,7 +2094,9 @@ $('glazeForm').onsubmit = async e => {
   }
 };
 
-// PROFILE
+/* =========================================
+   COMMUNITY UND PROFILE
+========================================= */
 
 async function loadProfiles() {
 
@@ -1252,7 +2109,7 @@ async function loadProfiles() {
 
   if (seq !== profileRequest) return;
 
-  profiles = new Map(rows.map(p => [p.id, p]));
+  profiles = new Map(rows.map(p => [p.id,p]));
 
   renderCommunity();
 }
@@ -1261,37 +2118,37 @@ function profileFor(id) {
 
   return profiles.get(id) || {
     id,
-    username: 'Community-Mitglied',
-    bio: '',
-    location: '',
-    instagram: '',
-    avatar_path: null
+    username:'Community-Mitglied',
+    bio:'',
+    location:'',
+    instagram:'',
+    avatar_path:null
   };
 }
 
-function avatar(p, size = '') {
+function avatar(p,size='') {
 
-  const cls = 'avatar ' + size;
+  const cls = 'avatar '+size;
 
   const initial =
     (p.username || '?').trim()
       .charAt(0).toUpperCase() || '?';
 
   const placeholder = () =>
-    node('div', initial,
-      cls + ' avatar-placeholder');
+    node('div',initial,cls+' avatar-placeholder');
 
   if (!p.avatar_path ||
-      !p.avatar_path.startsWith(p.id + '/')) {
+      !p.avatar_path.startsWith(p.id+'/')) {
+
     return placeholder();
   }
 
-  const img = node('img', null, cls);
+  const img = node('img',null,cls);
 
-  img.alt = 'Profilbild von ' + p.username;
+  img.alt = 'Profilbild von '+p.username;
   img.loading = 'lazy';
 
-  img.src = publicUrl(avatarBucket, p.avatar_path);
+  img.src = publicUrl(avatarBucket,p.avatar_path);
 
   img.onerror = () =>
     img.replaceWith(placeholder());
@@ -1302,7 +2159,7 @@ function avatar(p, size = '') {
 function instagramName(value) {
 
   const name = String(value || '')
-    .trim().replace(/^@/, '');
+    .trim().replace(/^@/,'');
 
   return /^[a-zA-Z0-9._]{1,30}$/.test(name)
     ? name : '';
@@ -1310,31 +2167,36 @@ function instagramName(value) {
 
 function profileContent(p) {
 
-  const box = node('div', null, 'profile-center');
+  const box = node('div',null,'profile-center');
 
   box.append(
-    avatar(p, 'large'),
-    node('h2', p.username)
+    node('div',null,'profile-cover'),
+    avatar(p,'large'),
+    node('h2',p.username)
   );
 
   if (p.location) {
-    box.append(node('p',
-      '⌖ ' + p.location, 'muted'));
+
+    const loc = node('p',null,'muted');
+
+    loc.append(icon('pin'),' '+p.location);
+
+    box.append(loc);
   }
 
   if (p.bio) {
-    box.append(node('p', p.bio, 'bio'));
+    box.append(node('p',p.bio,'bio'));
   }
 
   const insta = instagramName(p.instagram);
 
   if (insta) {
 
-    const link = node('a', '@' + insta);
+    const link = node('a','Instagram: @'+insta);
 
     link.href =
       'https://www.instagram.com/' +
-      encodeURIComponent(insta) + '/';
+      encodeURIComponent(insta)+'/';
 
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
@@ -1352,47 +2214,52 @@ function renderCommunity() {
 
   const rows = [...profiles.values()]
     .filter(p =>
-      [p.username, p.location, p.bio]
+      [p.username,p.location,p.bio]
         .join(' ').toLowerCase().includes(q)
     );
 
   $('peopleGrid').replaceChildren();
 
   msg('communityStatus',
-    rows.length + ' Töpferprofile gefunden');
+    rows.length+' Töpferprofile');
 
   rows.forEach(p => {
 
-    const card = node('article', null, 'card');
-    const row = node('div', null, 'person-row');
-    const info = node('div', null, 'person-info');
+    const c = node('article',null,'card person-card');
 
-    info.append(node('h3', p.username));
+    c.append(
+      avatar(p,'large'),
+      node('h3',p.username)
+    );
 
     if (p.location) {
-      info.append(node('p', p.location, 'muted'));
+      c.append(node('p',p.location,'muted'));
     }
-
-    row.append(avatar(p), info);
-    card.append(row);
 
     if (p.bio) {
 
-      card.append(node('p',
+      c.append(node('p',
         p.bio.length > 130
-          ? p.bio.slice(0,130) + ' …'
+          ? p.bio.slice(0,130)+' …'
           : p.bio
       ));
     }
 
-    card.append(button(
-      'Profil ansehen',
+    c.append(button(
+      'Profil entdecken',
       'secondary full',
       () => openPublicProfile(p.id)
     ));
 
-    $('peopleGrid').append(card);
+    $('peopleGrid').append(c);
   });
+
+  if (!rows.length) {
+
+    $('peopleGrid').append(
+      emptyState('Keine passenden Profile gefunden.')
+    );
+  }
 }
 
 $('peopleSearch').oninput = renderCommunity;
@@ -1402,7 +2269,7 @@ async function refreshCommunity() {
   try {
     await loadProfiles();
   } catch(e) {
-    msg('communityStatus', e.message, true);
+    msg('communityStatus',e.message,true);
   }
 }
 
@@ -1424,12 +2291,12 @@ async function renderPublicProfile() {
   if (!id) return;
 
   const p = profileFor(id);
-  const card = node('div', null, 'card');
+  const card = node('div',null,'card');
 
   card.append(profileContent(p));
 
   const total = node(
-    'p', 'Kombinationen werden geladen …',
+    'p','Kombinationen werden geladen …',
     'muted profile-center'
   );
 
@@ -1454,8 +2321,8 @@ async function renderPublicProfile() {
     () => allRows(() =>
       db.from('combinations')
         .select(combinationSelect)
-        .eq('user_id', id)
-        .order('created_at', {ascending:false})
+        .eq('user_id',id)
+        .order('created_at',{ascending:false})
         .order('id')
     ),
 
@@ -1463,8 +2330,9 @@ async function renderPublicProfile() {
   );
 
   if (rows && publicUserId === id) {
+
     total.textContent =
-      rows.length + ' Glasurkombinationen';
+      rows.length+' Glasurkombinationen';
   }
 }
 
@@ -1475,12 +2343,11 @@ async function loadMyProfile() {
   const uid = user.id;
   const v = authVersion;
 
-  const p = check(await db
-    .from('profiles')
+  const p = check(await db.from('profiles')
     .select(
       'id,username,bio,location,instagram,avatar_path'
     )
-    .eq('id', uid).maybeSingle());
+    .eq('id',uid).maybeSingle());
 
   if (v !== authVersion) return;
 
@@ -1494,7 +2361,7 @@ function renderMyProfile() {
   if (!user) return;
 
   const p = myProfile || {
-    id: user.id,
+    id:user.id,
     username:
       user.user_metadata?.username || 'Töpfer'
   };
@@ -1503,21 +2370,27 @@ function renderMyProfile() {
     profileContent(p)
   );
 
+  $('headerProfile').replaceChildren(
+    avatar(p,'small')
+  );
+
   $('userEmail').textContent = user.email || '';
 }
 
 $('viewMyProfile').onclick = () => {
-
   if (user) openPublicProfile(user.id);
 };
 
-// PROFIL BEARBEITEN
+/* =========================================
+   PROFIL BEARBEITEN
+========================================= */
 
 function clearAvatarPreview() {
 
   if (avatarPreviewUrl) {
 
     URL.revokeObjectURL(avatarPreviewUrl);
+
     avatarPreviewUrl = null;
   }
 }
@@ -1529,17 +2402,17 @@ function renderAvatarPreview() {
   const file = $('avatarFile').files[0];
 
   const p = myProfile || {
-    id: user?.id,
-    username: 'Töpfer'
+    id:user?.id,
+    username:'Töpfer'
   };
 
   $('avatarPreview').replaceChildren();
 
-  if (file && validImage(file, 2)) {
+  if (file && validImage(file,2)) {
 
     avatarPreviewUrl = URL.createObjectURL(file);
 
-    const img = node('img', null, 'avatar large');
+    const img = node('img',null,'avatar large');
 
     img.alt = 'Profilbild-Vorschau';
     img.src = avatarPreviewUrl;
@@ -1551,9 +2424,9 @@ function renderAvatarPreview() {
     $('avatarPreview').append(
       avatar({
         ...p,
-        avatar_path: removeCurrentAvatar
+        avatar_path:removeCurrentAvatar
           ? null : p.avatar_path
-      }, 'large')
+      },'large')
     );
   }
 }
@@ -1565,7 +2438,7 @@ function openProfileEditor() {
   if (!myProfile) {
 
     msg('globalMessage',
-      'Profil noch nicht geladen.', true);
+      'Profil noch nicht geladen.',true);
 
     return;
   }
@@ -1584,7 +2457,7 @@ function openProfileEditor() {
       myProfile[key] || '';
   }
 
-  msg('profileMessage', '');
+  msg('profileMessage','');
 
   renderAvatarPreview();
 
@@ -1608,7 +2481,7 @@ $('avatarFile').onchange = () => {
 
   } else {
 
-    msg('profileMessage', '');
+    msg('profileMessage','');
 
     if (file) removeCurrentAvatar = false;
   }
@@ -1670,6 +2543,7 @@ $('profileForm').onsubmit = async e => {
 
     if (d.instagram &&
         !instagramName(d.instagram)) {
+
       throw Error('Ungültiger Instagram-Name.');
     }
 
@@ -1681,12 +2555,12 @@ $('profileForm').onsubmit = async e => {
 
     setBusy(true);
 
-    msg('profileMessage', 'Speichern …');
+    msg('profileMessage','Speichern …');
 
     if (file) {
 
-      uploaded = uid + '/' +
-        crypto.randomUUID() + '.' +
+      uploaded = uid+'/' +
+        crypto.randomUUID()+'.'+
         imageExtension(file);
 
       check(await db.storage
@@ -1725,10 +2599,13 @@ $('profileForm').onsubmit = async e => {
     if (oldPath && oldPath !== newPath) {
 
       try {
+
         await removeFiles(
           avatarBucket,[oldPath],uid
         );
+
       } catch {
+
         warning =
           ' Altes Profilbild konnte nicht entfernt werden.';
       }
@@ -1751,8 +2628,7 @@ $('profileForm').onsubmit = async e => {
     page('profile');
 
     msg('globalMessage',
-      'Profil gespeichert!' + warning,
-      !!warning);
+      'Profil gespeichert!'+warning,!!warning);
 
   } catch(e) {
 
@@ -1767,7 +2643,7 @@ $('profileForm').onsubmit = async e => {
     }
 
     msg('profileMessage',
-      e.message +
+      e.message+
       (updateAttempted
         ? ' Bitte gespeichertes Profil überprüfen.'
         : ''),
@@ -1779,16 +2655,16 @@ $('profileForm').onsubmit = async e => {
   }
 };
 
-// FAVORITEN
+/* =========================================
+   FAVORITEN
+========================================= */
 
 function updateFavoriteButton(b) {
 
   const id = b.dataset.combination;
   const saved = favoriteIds.has(id);
 
-  b.textContent = saved ? '★' : '☆';
-
-  b.classList.toggle('saved', saved);
+  b.classList.toggle('saved',saved);
 
   b.title = saved
     ? 'Aus Favoriten entfernen'
@@ -1816,6 +2692,7 @@ async function loadFavoriteIds() {
   const uid = user?.id;
 
   favoritesReady = false;
+
   favoriteIds.clear();
 
   updateFavoriteUI();
@@ -1844,8 +2721,9 @@ async function loadFavoriteIds() {
   } catch(e) {
 
     if (v === authVersion) {
+
       msg('globalMessage',
-        'Favoritenfehler: ' + e.message,true);
+        'Favoritenfehler: '+e.message,true);
     }
   }
 }
@@ -1861,6 +2739,7 @@ async function toggleFavorite(id) {
   const saved = favoriteIds.has(id);
 
   pendingFavorites.add(id);
+
   updateFavoriteUI();
 
   try {
@@ -1890,8 +2769,8 @@ async function toggleFavorite(id) {
     else favoriteIds.add(id);
 
     msg('globalMessage',saved
-      ? 'Aus Favoriten entfernt.'
-      : 'In Favoriten gespeichert.');
+      ? 'Aus deiner Sammlung entfernt.'
+      : 'In deiner Sammlung gespeichert.');
 
     if (currentPage === 'favorites') {
       await loadFavoriteGallery();
@@ -1908,19 +2787,22 @@ async function toggleFavorite(id) {
     if (v === authVersion) {
 
       pendingFavorites.delete(id);
+
       updateFavoriteUI();
     }
   }
 }
 
-// NEU: LIKES UND KOMMENTARANZAHL
+/* =========================================
+   LIKES
+========================================= */
 
 async function loadSocial(ids) {
 
   const v = authVersion;
   const unique = [...new Set(ids)];
 
-  for (let i = 0; i < unique.length; i += 100) {
+  for (let i=0;i<unique.length;i+=100) {
 
     const rows = check(await db.rpc(
       'social_counts_v7',
@@ -1951,10 +2833,10 @@ function updateSocialUI(id) {
 
       if (b.dataset.combination !== id) return;
 
-      b.textContent = s
-        ? (s.liked ? '♥ ' : '♡ ') +
-          s.likes + ' Likes'
-        : '♡ Likes';
+      b.replaceChildren(
+        icon('heart'),
+        node('span',s ? s.likes+' Likes' : 'Likes')
+      );
 
       b.classList.toggle('liked',!!s?.liked);
 
@@ -1962,8 +2844,7 @@ function updateSocialUI(id) {
         'aria-pressed',String(!!s?.liked)
       );
 
-      b.disabled = pendingLikes.has(id) ||
-        !s;
+      b.disabled = pendingLikes.has(id) || !s;
     });
 
   document.querySelectorAll('.comments-button')
@@ -1971,9 +2852,11 @@ function updateSocialUI(id) {
 
       if (b.dataset.combination !== id) return;
 
-      b.textContent = s
-        ? '💬 ' + s.comments + ' Kommentare'
-        : '💬 Kommentare';
+      b.replaceChildren(
+        icon('comment'),
+        node('span',
+          s ? s.comments+' Kommentare' : 'Kommentare')
+      );
     });
 }
 
@@ -1988,6 +2871,7 @@ async function toggleLike(id) {
   const liked = social.get(id).liked;
 
   pendingLikes.add(id);
+
   updateSocialUI(id);
 
   try {
@@ -2009,6 +2893,7 @@ async function toggleLike(id) {
 
       if (result.error &&
           result.error.code !== '23505') {
+
         throw result.error;
       }
     }
@@ -2022,7 +2907,7 @@ async function toggleLike(id) {
     if (v === authVersion) {
 
       msg('globalMessage',
-        'Like-Fehler: ' + e.message,true);
+        'Like-Fehler: '+e.message,true);
 
       try {
         await loadSocial([id]);
@@ -2034,18 +2919,20 @@ async function toggleLike(id) {
     if (v === authVersion) {
 
       pendingLikes.delete(id);
+
       updateSocialUI(id);
     }
   }
 }
 
-// NEU: KOMMENTARE LADEN
+/* =========================================
+   KOMMENTARE
+========================================= */
 
 function formatDate(value) {
 
   return new Date(value).toLocaleString(
-    'de-CH',
-    {
+    'de-CH',{
       day:'2-digit',
       month:'2-digit',
       year:'numeric',
@@ -2061,7 +2948,7 @@ async function loadComments(id,panel) {
 
   const seq = Number(
     panel.dataset.request || 0
-  ) + 1;
+  )+1;
 
   panel.dataset.request = String(seq);
 
@@ -2083,9 +2970,7 @@ async function loadComments(id,panel) {
 
     if (v !== authVersion ||
         !panel.isConnected ||
-        panel.dataset.request !== String(seq)) {
-      return;
-    }
+        panel.dataset.request !== String(seq)) return;
 
     if (rows.some(c => !profiles.has(c.user_id))) {
 
@@ -2096,19 +2981,16 @@ async function loadComments(id,panel) {
 
     if (v !== authVersion ||
         !panel.isConnected ||
-        panel.dataset.request !== String(seq)) {
-      return;
-    }
+        panel.dataset.request !== String(seq)) return;
 
-    panel.replaceChildren();
-
-    panel.append(node('h3','Kommentare'));
+    panel.replaceChildren(
+      node('h3','Kommentare')
+    );
 
     if (!rows.length) {
 
       panel.append(node('p',
-        'Noch keine Kommentare. ' +
-        'Schreibe den ersten!',
+        'Noch keine Kommentare. Schreibe den ersten!',
         'muted'
       ));
     }
@@ -2134,14 +3016,10 @@ async function loadComments(id,panel) {
 
     if (v !== authVersion ||
         !panel.isConnected ||
-        panel.dataset.request !== String(seq)) {
-      return;
-    }
+        panel.dataset.request !== String(seq)) return;
 
     panel.replaceChildren(
-      node('p',
-        'Kommentare konnten nicht geladen werden: ' +
-        e.message,'error'),
+      node('p',e.message,'error'),
       button('Erneut laden','secondary',
         () => loadComments(id,panel))
     );
@@ -2156,20 +3034,17 @@ async function refreshComments(id,panel) {
 
     await loadSocial([id]);
 
-  } catch(e) {
+  } catch {
 
     msg('globalMessage',
-      'Anzahl konnte nicht aktualisiert werden.',
+      'Kommentaranzahl konnte nicht aktualisiert werden.',
       true);
   }
 }
 
-// NEU: KOMMENTAR SCHREIBEN
-
 function makeCommentForm(id,panel) {
 
   const form = node('form',null,'comment-form');
-
   const input = node('textarea');
 
   input.placeholder =
@@ -2177,6 +3052,7 @@ function makeCommentForm(id,panel) {
 
   input.maxLength = 1000;
   input.required = true;
+
   input.setAttribute('aria-label','Kommentar');
 
   const submit = node(
@@ -2240,8 +3116,6 @@ function makeCommentForm(id,panel) {
   return form;
 }
 
-// NEU: KOMMENTARKARTE
-
 function makeComment(c,id,panel) {
 
   const box = node('div',null,'comment');
@@ -2255,18 +3129,15 @@ function makeComment(c,id,panel) {
       () => openPublicProfile(c.user_id))
   );
 
-  const date = node(
-    'div',
-    formatDate(c.created_at) +
+  box.append(
+    head,
+    node('div',
+      formatDate(c.created_at)+
       (c.updated_at ? ' · Bearbeitet' : ''),
-    'comment-date'
+      'comment-date'
+    ),
+    node('p',c.content,'comment-text')
   );
-
-  const content = node(
-    'p',c.content,'comment-text'
-  );
-
-  box.append(head,date,content);
 
   if (user && user.id === c.user_id) {
 
@@ -2287,11 +3158,11 @@ function makeComment(c,id,panel) {
         if (!user || user.id !== c.user_id) return;
 
         if (!confirm(
-          'Möchtest du diesen Kommentar löschen?'
+          'Diesen Kommentar endgültig löschen?'
         )) return;
 
-        const v = authVersion;
         const uid = user.id;
+        const v = authVersion;
 
         del.disabled = true;
         edit.disabled = true;
@@ -2320,13 +3191,12 @@ function makeComment(c,id,panel) {
     );
 
     actions.append(edit,del);
+
     box.append(actions);
   }
 
   return box;
 }
-
-// NEU: KOMMENTAR BEARBEITEN
 
 function editComment(c,id,panel,box) {
 
@@ -2343,7 +3213,6 @@ function editComment(c,id,panel,box) {
 
   const cancel = button(
     'Abbrechen','secondary',
-
     () => box.replaceWith(
       makeComment(c,id,panel)
     )
@@ -2405,8 +3274,6 @@ function editComment(c,id,panel,box) {
   };
 }
 
-// NEU: SOCIAL-LEISTE
-
 function makeSocialBar(id) {
 
   const wrap = node('div');
@@ -2414,11 +3281,9 @@ function makeSocialBar(id) {
 
   const s = social.get(id);
 
-  const like = button(
-    s
-      ? (s.liked ? '♥ ' : '♡ ') +
-        s.likes + ' Likes'
-      : '♡ Likes',
+  const like = iconButton(
+    'heart',
+    s ? s.likes+' Likes' : 'Likes',
     'social-button like-button',
     () => toggleLike(id)
   );
@@ -2439,11 +3304,9 @@ function makeSocialBar(id) {
 
   panel.hidden = true;
 
-  const commentsButton = button(
-    s
-      ? '💬 ' + s.comments + ' Kommentare'
-      : '💬 Kommentare',
-
+  const commentsButton = iconButton(
+    'comment',
+    s ? s.comments+' Kommentare' : 'Kommentare',
     'social-button comments-button',
 
     async () => {
@@ -2454,9 +3317,7 @@ function makeSocialBar(id) {
         'aria-expanded',String(!panel.hidden)
       );
 
-      if (!panel.hidden &&
-          !panel.childElementCount) {
-
+      if (!panel.hidden) {
         await loadComments(id,panel);
       }
     }
@@ -2475,12 +3336,17 @@ function makeSocialBar(id) {
   return wrap;
 }
 
-// KOMBINATIONSKARTEN
+/* =========================================
+   NEUE GALERIEKARTEN
+========================================= */
 
 function makeCombinationCard(c) {
 
-  const card = node('article',null,'card');
+  const card = node(
+    'article',null,'card combo-card'
+  );
 
+  const photoWrap = node('div',null,'photo-wrap');
   const photos = node('div',null,'photos');
 
   for (const p of c.photos || []) {
@@ -2489,6 +3355,8 @@ function makeCombinationCard(c) {
 
     img.alt = c.title;
     img.loading = 'lazy';
+    img.decoding = 'async';
+
     img.src = publicUrl(bucket,p.storage_path);
 
     photos.append(img);
@@ -2496,24 +3364,31 @@ function makeCombinationCard(c) {
 
   if (photos.childElementCount) {
 
-    card.append(photos);
+    photoWrap.append(photos);
 
     if (photos.childElementCount > 1) {
 
-      card.append(node('p',
-        photos.childElementCount +
-        ' Fotos – seitlich wischen',
-        'muted'
+      photoWrap.append(node('div',
+        photos.childElementCount+
+        ' Fotos · Wischen',
+        'photo-count'
       ));
     }
+
+  } else {
+
+    const placeholder = node(
+      'div',null,'no-photo'
+    );
+
+    placeholder.append(icon('image'));
+
+    photoWrap.append(placeholder);
   }
 
-  const heading = node(
-    'div',null,'card-heading'
-  );
-
-  const favorite = button(
-    '☆','favorite-button',
+  const favorite = iconButton(
+    'bookmark','',
+    'favorite-button',
     () => toggleFavorite(c.id)
   );
 
@@ -2521,12 +3396,13 @@ function makeCombinationCard(c) {
 
   updateFavoriteButton(favorite);
 
-  heading.append(
-    node('h3',c.title),
-    favorite
-  );
+  photoWrap.append(favorite);
 
-  card.append(heading);
+  card.append(photoWrap);
+
+  const body = node('div',null,'combo-body');
+
+  body.append(node('h3',c.title,'combo-title'));
 
   const p = profileFor(c.user_id);
 
@@ -2538,57 +3414,104 @@ function makeCombinationCard(c) {
       () => openPublicProfile(c.user_id))
   );
 
-  card.append(author);
+  body.append(author);
+
+  const tags = node('div',null,'tags');
+
+  if (c.clay_body) {
+
+    tags.append(node(
+      'span',c.clay_body,'tag'
+    ));
+  }
+
+  if (c.firing_temperature) {
+
+    tags.append(node(
+      'span',
+      c.firing_temperature+' °C',
+      'tag'
+    ));
+  }
+
+  if (c.firing_atmosphere) {
+
+    tags.append(node(
+      'span',c.firing_atmosphere,'tag'
+    ));
+  }
+
+  if (tags.childElementCount) {
+    body.append(tags);
+  }
+
+  const recipe = node('div',null,'recipe');
+
+  recipe.append(node(
+    'div','Glasurrezept','recipe-title'
+  ));
 
   for (const l of [...(c.combination_layers || [])]
     .sort((a,b) => a.layer_order-b.layer_order)) {
 
     const g = l.glazes;
 
-    card.append(node('p',
-      l.layer_order + '. ' +
-      l.coats + '× ' +
-      (g
-        ? g.brand + ' ' + g.name +
-          ' ' + (g.code || '')
-        : 'Unbekannte Glasur')
+    const row = node('div',null,'recipe-layer');
+
+    row.append(
+      node('span',l.layer_order,'layer-number'),
+      node('span',l.coats+'×','coats'),
+      node('span',
+        g
+          ? g.brand+' – '+g.name+
+            (g.code ? ' ('+g.code+')' : '')
+          : 'Unbekannte Glasur'
+      )
+    );
+
+    recipe.append(row);
+  }
+
+  body.append(recipe);
+
+  if (c.description || c.firing_schedule) {
+
+    const details = node('details');
+
+    details.append(node(
+      'summary','Brenndetails und Notizen'
     ));
-  }
 
-  for (const [label,value] of [
+    if (c.firing_schedule) {
 
-    ['Ton',c.clay_body],
-
-    ['Temperatur',c.firing_temperature
-      ? c.firing_temperature + ' °C' : null],
-
-    ['Brennprogramm',c.firing_schedule],
-    ['Atmosphäre',c.firing_atmosphere],
-    ['Notizen',c.description]
-
-  ]) {
-
-    if (value) {
-      card.append(node('p',label + ': ' + value));
+      details.append(node('p',
+        'Brennprogramm: '+c.firing_schedule,
+        'detail-text'
+      ));
     }
+
+    if (c.description) {
+
+      details.append(node(
+        'p',c.description,'detail-text'
+      ));
+    }
+
+    body.append(details);
   }
 
-  // Likes und Kommentare hinzufügen
-
-  card.append(makeSocialBar(c.id));
+  body.append(makeSocialBar(c.id));
 
   if (user && c.user_id === user.id) {
 
-    card.append(node(
+    body.append(node(
       'p','Deine Kombination','muted'
     ));
 
-    const actions = node(
-      'div',null,'actions'
-    );
+    const actions = node('div',null,'actions');
 
-    const edit = button(
-      '✎ Bearbeiten',
+    const edit = iconButton(
+      'edit','Bearbeiten',
       'secondary owner-action',
       () => editCombination(c.id)
     );
@@ -2603,19 +3526,201 @@ function makeCombinationCard(c) {
     del.disabled = busy;
 
     actions.append(edit,del);
-    card.append(actions);
+
+    body.append(actions);
   }
+
+  card.append(body);
 
   return card;
 }
 
-// GALERIEN
+/* =========================================
+   GALERIE, SUCHE UND SORTIERUNG
+========================================= */
+
+async function loadGallery() {
+
+  const seq = (requests.gallery || 0)+1;
+  const v = authVersion;
+
+  requests.gallery = seq;
+
+  galleryLoading = true;
+
+  $('galleryGrid').replaceChildren();
+
+  $('moreGallery').hidden = true;
+
+  msg('galleryStatus','Laden …');
+
+  try {
+
+    const rows = await allRows(() =>
+      db.from('combinations')
+        .select(combinationSelect)
+        .order('created_at',{ascending:false})
+        .order('id')
+    );
+
+    if (requests.gallery !== seq ||
+        v !== authVersion) return;
+
+    galleryRows = rows;
+
+    try {
+
+      await loadSocial(rows.map(c => c.id));
+
+    } catch(e) {
+
+      msg('globalMessage',
+        'Likes konnten nicht vollständig geladen werden: '+
+        e.message,true);
+    }
+
+    if (requests.gallery !== seq ||
+        v !== authVersion) return;
+
+    galleryLoading = false;
+
+    renderGallery();
+
+  } catch(e) {
+
+    if (requests.gallery === seq &&
+        v === authVersion) {
+
+      galleryLoading = false;
+
+      msg('galleryStatus',e.message,true);
+
+      $('galleryGrid').replaceChildren(
+        button('Galerie erneut laden',
+          'secondary',loadGallery)
+      );
+    }
+  }
+}
+
+function renderGallery() {
+
+  if (galleryLoading) return;
+
+  const q = $('gallerySearch').value
+    .trim().toLowerCase();
+
+  const filter = $('filter').value;
+
+  const sort = $('gallerySort').value;
+
+  let rows = galleryRows.filter(c => {
+
+    const layers = c.combination_layers || [];
+
+    const matchesGlaze =
+      !filter ||
+      layers.some(l => String(l.glaze_id) === filter);
+
+    const searchable = [
+      c.title,
+      c.description,
+      c.clay_body,
+      c.firing_temperature,
+      c.firing_schedule,
+      c.firing_atmosphere,
+      profileFor(c.user_id).username,
+      ...layers.map(l => [
+        l.glazes?.brand,
+        l.glazes?.name,
+        l.glazes?.code
+      ].join(' '))
+    ].join(' ').toLowerCase();
+
+    return matchesGlaze && searchable.includes(q);
+  });
+
+  if (sort === 'likes') {
+
+    rows.sort((a,b) =>
+      (social.get(b.id)?.likes || 0) -
+      (social.get(a.id)?.likes || 0)
+    );
+
+  } else if (sort === 'comments') {
+
+    rows.sort((a,b) =>
+      (social.get(b.id)?.comments || 0) -
+      (social.get(a.id)?.comments || 0)
+    );
+
+  } else if (sort === 'name') {
+
+    rows.sort((a,b) =>
+      a.title.localeCompare(b.title,'de')
+    );
+
+  } else {
+
+    rows.sort((a,b) =>
+      new Date(b.created_at) -
+      new Date(a.created_at)
+    );
+  }
+
+  $('galleryGrid').replaceChildren();
+
+  const visible = rows.slice(0,galleryLimit);
+
+  visible.forEach(c =>
+    $('galleryGrid').append(makeCombinationCard(c))
+  );
+
+  msg('galleryStatus',rows.length+' Beiträge');
+
+  if (!rows.length) {
+
+    $('galleryGrid').append(
+      emptyState('Keine passenden Kombinationen gefunden.')
+    );
+  }
+
+  $('moreGallery').hidden =
+    rows.length <= galleryLimit;
+}
+
+for (const id of [
+  'gallerySearch','filter','gallerySort'
+]) {
+
+  $(id).addEventListener(
+    id === 'gallerySearch' ? 'input' : 'change',
+
+    () => {
+
+      galleryLimit = 24;
+
+      renderGallery();
+    }
+  );
+}
+
+$('moreGallery').onclick = () => {
+
+  galleryLimit += 24;
+
+  renderGallery();
+};
+
+/* =========================================
+   WEITERE GALERIEN
+========================================= */
 
 async function renderCards(
   key,gridId,statusId,loader,emptyText
 ) {
 
-  const seq = (requests[key] || 0) + 1;
+  const seq = (requests[key] || 0)+1;
   const v = authVersion;
 
   requests[key] = seq;
@@ -2645,24 +3750,30 @@ async function renderCards(
     if (requests[key] !== seq ||
         v !== authVersion) return null;
 
-    msg(statusId,rows.length
-      ? rows.length + ' Kombinationen'
-      : emptyText);
+    msg(statusId,rows.length+' Kombinationen');
 
     rows.forEach(c =>
       $(gridId).append(makeCombinationCard(c))
     );
 
+    if (!rows.length) {
+
+      $(gridId).append(emptyState(emptyText));
+    }
+
     if (socialError) {
 
       $(gridId).prepend(button(
-        'Likes und Kommentaranzahl erneut laden',
+        'Likes erneut laden',
         'secondary',
         async () => {
 
           try {
+
             await loadSocial(rows.map(c => c.id));
+
           } catch(e) {
+
             msg('globalMessage',e.message,true);
           }
         }
@@ -2676,66 +3787,12 @@ async function renderCards(
     if (requests[key] === seq &&
         v === authVersion) {
 
-      msg(statusId,'Fehler: ' + e.message,true);
+      msg(statusId,e.message,true);
     }
 
     return null;
   }
 }
-
-async function loadGallery() {
-
-  const filter = $('filter').value;
-
-  await renderCards(
-    'gallery',
-    'galleryGrid',
-    'galleryStatus',
-
-    async () => {
-
-      if (!filter) {
-
-        return check(await db
-          .from('combinations')
-          .select(combinationSelect)
-          .order('created_at',{ascending:false})
-          .limit(100));
-      }
-
-      const matches = await allRows(() =>
-        db.from('combination_layers')
-          .select('combination_id')
-          .eq('glaze_id',filter)
-          .order('combination_id')
-          .order('layer_order')
-      );
-
-      const ids = [...new Set(
-        matches.map(r => r.combination_id)
-      )];
-
-      const rows = [];
-
-      for (let i=0;i<ids.length;i+=100) {
-
-        rows.push(...check(await db
-          .from('combinations')
-          .select(combinationSelect)
-          .in('id',ids.slice(i,i+100))));
-      }
-
-      return rows.sort((a,b) =>
-        new Date(b.created_at) -
-        new Date(a.created_at)
-      ).slice(0,100);
-    },
-
-    'Keine passenden Kombinationen.'
-  );
-}
-
-$('filter').onchange = loadGallery;
 
 async function loadFavoriteGallery() {
 
@@ -2744,12 +3801,12 @@ async function loadFavoriteGallery() {
   if (!user || !favoritesReady) {
 
     requests.favorites =
-      (requests.favorites || 0) + 1;
+      (requests.favorites || 0)+1;
 
     $('favoritesGrid').replaceChildren();
 
     msg('favoritesStatus',user
-      ? 'Favoriten noch nicht geladen.'
+      ? 'Favoriten werden geladen …'
       : '');
 
     return;
@@ -2780,7 +3837,7 @@ async function loadFavoriteGallery() {
       );
     },
 
-    'Du hast noch keine Favoriten.'
+    'Deine Sammlung ist noch leer.'
   );
 }
 
@@ -2810,10 +3867,11 @@ async function loadOwnCombinations() {
         .order('id')
     ),
 
-    'Du hast noch keine eigenen Kombinationen.'
+    'Teile deine erste Glasurkombination!'
   );
 
   if (rows && v === authVersion) {
+
     $('ownCount').textContent = rows.length;
   }
 }
@@ -2827,13 +3885,18 @@ async function refreshViews() {
   ]);
 
   if (currentPage === 'publicProfile') {
+
     await renderPublicProfile();
+
   } else {
+
     $('publicGrid').replaceChildren();
   }
 }
 
-// GLASURSCHICHTEN
+/* =========================================
+   GLASURSCHICHTEN
+========================================= */
 
 function addLayer(glazeId='',coats=1) {
 
@@ -2841,6 +3904,7 @@ function addLayer(glazeId='',coats=1) {
   const s = node('select');
 
   s.required = true;
+
   s.setAttribute('aria-label','Glasur');
 
   fill(s,glazes,'Glasur auswählen');
@@ -2870,14 +3934,18 @@ function addLayer(glazeId='',coats=1) {
 
       const prev = row.previousElementSibling;
 
-      if (prev) $('layers').insertBefore(row,prev);
+      if (prev) {
+        $('layers').insertBefore(row,prev);
+      }
     }),
 
     button('↓ Nach unten','secondary',() => {
 
       const next = row.nextElementSibling;
 
-      if (next) $('layers').insertBefore(next,row);
+      if (next) {
+        $('layers').insertBefore(next,row);
+      }
     }),
 
     button('Entfernen','danger',() => {
@@ -2895,15 +3963,17 @@ function addLayer(glazeId='',coats=1) {
 
 $('addLayer').onclick = () => addLayer();
 
-// FOTOS
+/* =========================================
+   FOTOS
+========================================= */
 
 function updatePhotoCount() {
 
-  const total = keptPhotos.length +
-    $('files').files.length;
+  const total =
+    keptPhotos.length+$('files').files.length;
 
   msg('photoCount',
-    total + ' von maximal 5 Fotos',
+    total+' von maximal 5 Fotos',
     total > 5);
 }
 
@@ -2967,15 +4037,16 @@ function resetEditor() {
   keptPhotos = [];
 
   $('comboForm').reset();
+
   $('layers').replaceChildren();
 
   addLayer();
 
   $('editorTitle').textContent =
-    'Kombination hinzufügen';
+    'Kombination teilen';
 
   $('saveCombo').textContent =
-    'Veröffentlichen';
+    'Kombination veröffentlichen';
 
   $('cancelEdit').hidden = true;
 
@@ -2991,10 +4062,13 @@ $('cancelEdit').onclick = () => {
   if (!confirm('Änderungen verwerfen?')) return;
 
   resetEditor();
+
   page('profile');
 };
 
-// KOMBINATION BEARBEITEN
+/* =========================================
+   KOMBINATION BEARBEITEN
+========================================= */
 
 async function editCombination(id) {
 
@@ -3067,7 +4141,9 @@ async function editCombination(id) {
   }
 }
 
-// KOMBINATION SPEICHERN
+/* =========================================
+   KOMBINATION SPEICHERN
+========================================= */
 
 $('comboForm').onsubmit = async e => {
 
@@ -3118,11 +4194,11 @@ $('comboForm').onsubmit = async e => {
       );
     }
 
-    if (keep.length + files.length > 5 ||
+    if (keep.length+files.length > 5 ||
         files.some(f => !validImage(f,5))) {
 
       throw Error(
-        'Maximal fünf JPG-, PNG- oder WebP-Fotos ' +
+        'Maximal fünf JPG-, PNG- oder WebP-Fotos '+
         'mit je 5 MB.'
       );
     }
@@ -3134,11 +4210,12 @@ $('comboForm').onsubmit = async e => {
     for (const file of files) {
 
       if (v !== authVersion) {
+
         throw Error('Anmeldung hat sich geändert.');
       }
 
-      const path = uid + '/' + id + '/' +
-        crypto.randomUUID() + '.' +
+      const path = uid+'/'+id+'/' +
+        crypto.randomUUID()+'.'+
         imageExtension(file);
 
       uploaded.push(path);
@@ -3152,6 +4229,7 @@ $('comboForm').onsubmit = async e => {
     }
 
     if (v !== authVersion) {
+
       throw Error('Anmeldung hat sich geändert.');
     }
 
@@ -3196,6 +4274,10 @@ $('comboForm').onsubmit = async e => {
     resetEditor();
 
     $('filter').value = '';
+    $('gallerySearch').value = '';
+    $('gallerySort').value = 'new';
+
+    galleryLimit = 24;
 
     await refreshViews();
 
@@ -3206,7 +4288,7 @@ $('comboForm').onsubmit = async e => {
     msg('globalMessage',
       (isEdit
         ? 'Änderungen gespeichert!'
-        : 'Kombination veröffentlicht!') +
+        : 'Deine Kombination wurde veröffentlicht!')+
       warning,
       !!warning);
 
@@ -3234,7 +4316,7 @@ $('comboForm').onsubmit = async e => {
     }
 
     msg('comboMessage',
-      e.message + warning,true);
+      e.message+warning,true);
 
   } finally {
 
@@ -3242,7 +4324,9 @@ $('comboForm').onsubmit = async e => {
   }
 };
 
-// KOMBINATION LÖSCHEN
+/* =========================================
+   KOMBINATION LÖSCHEN
+========================================= */
 
 async function deleteCombination(id) {
 
@@ -3265,9 +4349,9 @@ async function deleteCombination(id) {
     if (v !== authVersion) return;
 
     if (!confirm(
-      'Möchtest du "' + c.title +
-      '" endgültig löschen?\n\n' +
-      'Auch alle zugehörigen Likes und Kommentare ' +
+      'Möchtest du "'+c.title+
+      '" endgültig löschen?\n\n'+
+      'Auch alle zugehörigen Likes und Kommentare '+
       'werden gelöscht.'
     )) return;
 
@@ -3304,7 +4388,7 @@ async function deleteCombination(id) {
     await refreshViews();
 
     msg('globalMessage',
-      'Kombination gelöscht.' + warning,
+      'Kombination gelöscht.'+warning,
       !!warning);
 
   } catch(e) {
@@ -3317,7 +4401,9 @@ async function deleteCombination(id) {
   }
 }
 
-// REGISTRIERUNG UND ANMELDUNG
+/* =========================================
+   REGISTRIERUNG UND ANMELDUNG
+========================================= */
 
 async function auth(action) {
 
@@ -3362,7 +4448,7 @@ async function auth(action) {
       if (!username || password.length < 8) {
 
         throw Error(
-          'Benutzername und mindestens ' +
+          'Benutzername und mindestens '+
           '8 Zeichen Passwort erforderlich.'
         );
       }
@@ -3410,7 +4496,9 @@ async function auth(action) {
   $(id).onclick = () => auth(id);
 });
 
-// BENUTZERSITZUNG
+/* =========================================
+   BENUTZERSITZUNG
+========================================= */
 
 async function sessionChanged(session) {
 
@@ -3420,6 +4508,7 @@ async function sessionChanged(session) {
       user?.id === next?.id) {
 
     user = next;
+
     return;
   }
 
@@ -3435,6 +4524,10 @@ async function sessionChanged(session) {
   pendingLikes.clear();
   social.clear();
 
+  galleryRows = [];
+  galleryLimit = 24;
+  galleryLoading = true;
+
   favoritesReady = false;
 
   clearAvatarPreview();
@@ -3449,6 +4542,10 @@ async function sessionChanged(session) {
 
     $(id).replaceChildren();
   }
+
+  $('headerProfile').replaceChildren(
+    icon('user')
+  );
 
   $('userEmail').textContent = '';
 
@@ -3498,7 +4595,7 @@ async function sessionChanged(session) {
       if (v === authVersion) {
 
         msg('authMessage',
-          'Profilfehler: ' + e.message,true);
+          'Profilfehler: '+e.message,true);
       }
     }
 
@@ -3516,7 +4613,7 @@ async function sessionChanged(session) {
   } catch(e) {
 
     msg('globalMessage',
-      'Community-Fehler: ' + e.message,true);
+      'Community-Fehler: '+e.message,true);
   }
 
   if (v !== authVersion) return;
@@ -3524,40 +4621,42 @@ async function sessionChanged(session) {
   await refreshViews();
 }
 
-// APP STARTEN
+/* =========================================
+   APP STARTEN
+========================================= */
 
 async function start() {
 
-  try {
+  resetEditor();
 
-    resetEditor();
+  try {
 
     await loadGlazes();
 
-    db.auth.onAuthStateChange((event,session) => {
-
-      setTimeout(() => {
-
-        sessionChanged(session).catch(e => {
-
-          msg('globalMessage',
-            'Sitzungsfehler: ' + e.message,true);
-        });
-
-      },0);
-
-      if (event === 'SIGNED_IN' &&
-          location.hash) {
-
-        page('profile');
-      }
-    });
-
   } catch(e) {
 
-    msg('connection',
-      'Verbindungsfehler: ' + e.message,true);
+    msg('globalMessage',
+      'Glasuren konnten nicht geladen werden: '+
+      e.message,true);
   }
+
+  db.auth.onAuthStateChange((event,session) => {
+
+    setTimeout(() => {
+
+      sessionChanged(session).catch(e => {
+
+        msg('globalMessage',
+          'Sitzungsfehler: '+e.message,true);
+      });
+
+    },0);
+
+    if (event === 'SIGNED_IN' && location.hash) {
+
+      page('profile');
+    }
+  });
 }
 
 start();
