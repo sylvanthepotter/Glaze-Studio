@@ -5191,7 +5191,7 @@ start();
   window.addEventListener('offline',connection);
   window.addEventListener('online',() => msg('globalMessage','Du bist wieder online. Bei Bedarf die App neu laden.'));
   connection();
-  document.getElementById('profile').append(node('div','Glaze Studio · Version 10.0 · PWA','pwa-version'));
+  document.getElementById('profile').append(node('div','Glaze Studio · Version 10.1 · PWA','pwa-version'));
 })();
 </script>
 <!-- ENDE GLAZE STUDIO 9.0 -->
@@ -5204,6 +5204,32 @@ document.querySelectorAll('[data-legal]').forEach(link => {
     target.scrollIntoView({block:'start', behavior:'smooth'});
   });
 });
+</script>
+<script>
+(function(){
+ const panel=node('div',null,'card narrow'); panel.hidden=true;
+ const launch=button('Administratorbereich','secondary full',()=>{panel.hidden=false; load();}); launch.hidden=true;
+ const list=node('div'); const status=node('p');
+ panel.append(node('h2','Community-Moderation'),button('Aktualisieren','secondary',load),button('Schliessen','secondary',()=>{panel.hidden=true;list.replaceChildren();}),status,list);
+ $('profile').append(launch,panel);
+ const reasons={spam:'Spam / Werbung',abuse:'Unangemessene Inhalte',copyright:'Urheberrecht',privacy:'Privatsphäre',other:'Sonstiges'};
+ function report(kind,id){
+ if(!requireLogin())return;
+ const uid=user.id; const d=node('dialog'); d.style.cssText='width:min(92vw,480px);border:1px solid #e2e3da;border-radius:18px;padding:22px;color:#354638';
+ const s=node('select'); s.setAttribute('aria-label','Meldungsgrund'); Object.entries(reasons).forEach(([k,v])=>s.add(new Option(v,k)));
+ const t=node('textarea');t.maxLength=1000;t.placeholder='Weitere Informationen (freiwillig)';t.setAttribute('aria-label','Weitere Informationen');
+ const m=node('p'); const send=button('Meldung absenden','',async()=>{if(user?.id!==uid){d.close();return;}send.disabled=true;try{check(await db.rpc('gs_report',{p_kind:kind,p_target:id,p_reason:s.value,p_note:t.value}));d.close();msg('globalMessage','Meldung übermittelt. Vielen Dank.');}catch(e){m.textContent=e.message;send.disabled=false;}});
+ d.append(node('h3','Inhalt melden'),s,t,m,send,button('Abbrechen','secondary',()=>d.close()));document.body.append(d);d.addEventListener('close',()=>d.remove());d.showModal();
+ }
+ const oldCard=makeCombinationCard;makeCombinationCard=function(c){const card=oldCard(c);card.querySelector('.combo-body').append(button('Beitrag melden','link',()=>report('combination',c.id)));return card;};
+ const oldComment=makeComment;makeComment=function(c,id,p){const box=oldComment(c,id,p);box.append(button('Kommentar melden','link',()=>report('comment',c.id)));return box;};
+ let generation=0;
+ async function admin(){const g=++generation;launch.hidden=true;panel.hidden=true;list.replaceChildren();status.textContent='';if(!user)return;const uid=user.id;try{const yes=check(await db.rpc('gs_is_admin'));if(g===generation&&user?.id===uid)launch.hidden=!yes;}catch(e){console.error(e);}}
+ async function load(){const g=generation;list.replaceChildren();status.textContent='Lade Meldungen …';try{const rows=check(await db.rpc('gs_list_reports'));if(g!==generation||panel.hidden)return;status.textContent=rows.length+' Meldungen (max. 200)';for(const r of rows){const c=node('div',null,'card');c.append(node('h3',r.kind==='comment'?'Kommentar':'Glasurkombination'),node('p',reasons[r.reason]||r.reason),node('p',r.note),node('p',r.content||'Inhalt nicht mehr vorhanden','detail-text'),node('p',formatDate(r.created_at)+' · '+({open:'Offen',dismissed:'Abgewiesen',removed:'Ausgeblendet'}[r.status]),'muted'));if(r.status==='open'){for(const remove of [false,true])c.append(button(remove?'Inhalt ausblenden':'Meldung abweisen',remove?'danger':'secondary',async()=>{if(!confirm(remove?'Inhalt wirklich aus der Community ausblenden?':'Meldung abweisen?'))return;try{check(await db.rpc('gs_resolve',{p_id:r.id,p_remove:remove}));await load();await refreshViews();}catch(e){status.textContent=e.message;}}));}list.append(c);}}catch(e){if(g===generation)status.textContent=e.message;}}
+ db.auth.onAuthStateChange(()=>{launch.hidden=true;panel.hidden=true;list.replaceChildren();generation++;setTimeout(admin,0);});
+ setTimeout(admin,0);
+})();
+
 </script>
 </body>
 </html>
