@@ -1794,6 +1794,21 @@ function emptyState(text) {
   return e;
 }
 
+// Short-lived URLs for the private glaze photo bucket.
+function setProtectedPhoto(img,path) {
+  img.loading='eager';
+  let retried=false;
+  async function load(){
+    try {
+      const {data,error}=await db.storage.from(bucket).createSignedUrl(path,120);
+      if(error || !data?.signedUrl) throw error || Error('Foto nicht verfügbar');
+      img.src=data.signedUrl;
+    } catch(e) { img.alt='Foto nicht verfügbar'; }
+  }
+  img.addEventListener('error',()=>{if(!retried){retried=true;load();}});
+  load();
+}
+
 function publicUrl(bucketName,path) {
   return db.storage.from(bucketName)
     .getPublicUrl(path).data.publicUrl;
@@ -3396,7 +3411,7 @@ function makeCombinationCard(c) {
     img.loading = 'lazy';
     img.decoding = 'async';
 
-    img.src = publicUrl(bucket,p.storage_path);
+    setProtectedPhoto(img,p.storage_path);
 
     photos.append(img);
   }
@@ -4036,7 +4051,7 @@ function renderExistingPhotos() {
     const img = node('img');
 
     img.alt = 'Bestehendes Foto';
-    img.src = publicUrl(bucket,path);
+    setProtectedPhoto(img,path);
 
     if (!keep) img.style.opacity = '.35';
 
@@ -5191,7 +5206,7 @@ start();
   window.addEventListener('offline',connection);
   window.addEventListener('online',() => msg('globalMessage','Du bist wieder online. Bei Bedarf die App neu laden.'));
   connection();
-  document.getElementById('profile').append(node('div','Glaze Studio · Version 10.3 · PWA','pwa-version'));
+  document.getElementById('profile').append(node('div','Glaze Studio · Version 10.4 · PWA','pwa-version'));
 })();
 </script>
 <!-- ENDE GLAZE STUDIO 9.0 -->
