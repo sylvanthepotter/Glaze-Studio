@@ -4488,11 +4488,11 @@ async function auth(action) {
       }
 
 
-      if (!username || password.length < 8) {
+      if (!username || password.length < 12) {
 
         throw Error(
           'Benutzername und mindestens '+
-          '8 Zeichen Passwort erforderlich.'
+          '12 Zeichen Passwort erforderlich.'
         );
       }
 
@@ -5191,7 +5191,7 @@ start();
   window.addEventListener('offline',connection);
   window.addEventListener('online',() => msg('globalMessage','Du bist wieder online. Bei Bedarf die App neu laden.'));
   connection();
-  document.getElementById('profile').append(node('div','Glaze Studio · Version 10.2 · PWA','pwa-version'));
+  document.getElementById('profile').append(node('div','Glaze Studio · Version 10.3 · PWA','pwa-version'));
 })();
 </script>
 <!-- ENDE GLAZE STUDIO 9.0 -->
