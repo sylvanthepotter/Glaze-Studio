@@ -1476,7 +1476,7 @@ nav button[data-page="add"] .icon {
       <h3>Zwecke und Rechtsgrundlagen</h3><p>Wir verarbeiten Daten zur Bereitstellung des Kontos und der Community, zur Sicherheit und zur Bearbeitung von Anfragen. Soweit die DSGVO anwendbar ist, kommen Vertragserfüllung, berechtigte Interessen und gesetzliche Pflichten als Rechtsgrundlagen in Betracht; freiwillige Einwilligungen werden nur dort verwendet, wo sie erforderlich sind.</p>
       <h3>Technische Dienstleister</h3><p>GitHub Pages stellt die Website bereit. Supabase stellt Anmeldung, Datenbank und Bildspeicher bereit. Die Supabase-Bibliothek wird über jsDelivr geladen. Dabei können technische Verbindungsdaten an diese Dienste übermittelt werden. Serverstandorte, internationale Übermittlungen und Schutzmassnahmen werden vor der öffentlichen Freigabe abschliessend dokumentiert.</p>
       <h3>Lokale Speicherung</h3><p>Die App verwendet lokale Browserspeicherung für die Anmeldung und einen Service Worker für technische App-Dateien und die Offline-Hinweisseite. Glaze Studio enthält keine von uns eingebauten Werbetracker und ist kostenlos und werbefrei.</p>
-      <h3>Speicherung und Löschung</h3><p>Daten werden grundsätzlich so lange verarbeitet, wie sie für die genannten Zwecke erforderlich sind. Konkrete Fristen für Protokolle und Sicherungskopien sind noch zu überprüfen. Du kannst eine Kontolöschung per E-Mail beantragen. Öffentlich geteilte Inhalte können von Dritten kopiert worden sein.</p>
+      <h3>Speicherung und Löschung</h3><p>Daten werden grundsätzlich so lange verarbeitet, wie sie für die genannten Zwecke erforderlich sind. Konkrete Fristen für Protokolle und Sicherungskopien sind noch zu überprüfen. Du kannst dein Konto im Profil löschen oder eine Löschung per E-Mail beantragen. Öffentlich geteilte Inhalte können von Dritten kopiert worden sein.</p>
       <h3>Deine Rechte</h3><p>Je nach anwendbarem Recht kannst du Auskunft, Berichtigung, Löschung, Einschränkung, Datenherausgabe oder Widerspruch verlangen und eine erteilte Einwilligung widerrufen. Du kannst dich auch an die zuständige Datenschutzaufsicht wenden, in der Schweiz an den EDÖB. Kontaktiere uns für Datenschutzanfragen per E-Mail.</p>
     </details>
     <details id="legalTerms"><summary>Nutzungsbedingungen</summary>
@@ -1488,7 +1488,7 @@ nav button[data-page="add"] .icon {
     <details id="legalCommunity"><summary>Community-Regeln</summary>
       <p class="muted">Version 1.0</p><ul><li>Behandle andere respektvoll. Keine Belästigung, Drohungen oder Diskriminierung.</li><li>Teile eigene oder rechtmässig verwendete Fotos und Inhalte.</li><li>Veröffentliche keine privaten Daten anderer Personen.</li><li>Keine rechtswidrigen Inhalte, Spam, Betrug oder irreführende Werbung.</li><li>Beschreibe Glasuren und Brennergebnisse möglichst korrekt; kennzeichne Unsicherheiten.</li><li>Melde problematische Inhalte vorerst per E-Mail an den Betreiber.</li></ul>
     </details>
-    <details><summary>Kontakt und Benutzerkonto löschen</summary><p>Für Fragen, Meldungen oder die Löschung deines Kontos schreibe an <a href="mailto:sylvan.buerki@gmail.com">sylvan.buerki@gmail.com</a>. Sende niemals dein Passwort. Eine automatische Kontolöschung ist noch nicht eingebaut.</p></details>
+    <details><summary>Kontakt und Benutzerkonto löschen</summary><p>Für Fragen, Meldungen oder die Löschung deines Kontos schreibe an <a href="mailto:sylvan.buerki@gmail.com">sylvan.buerki@gmail.com</a>. Sende niemals dein Passwort. Angemeldete Mitglieder können die Kontolöschung auch im Profil starten. Sicherungskopien und technische Protokolle können vorübergehend bestehen bleiben.</p></details>
     <p class="muted">Mit Liebe zur Keramik entwickelt in der Schweiz.</p>
   </div>
 
@@ -5191,7 +5191,7 @@ start();
   window.addEventListener('offline',connection);
   window.addEventListener('online',() => msg('globalMessage','Du bist wieder online. Bei Bedarf die App neu laden.'));
   connection();
-  document.getElementById('profile').append(node('div','Glaze Studio · Version 10.1 · PWA','pwa-version'));
+  document.getElementById('profile').append(node('div','Glaze Studio · Version 10.2 · PWA','pwa-version'));
 })();
 </script>
 <!-- ENDE GLAZE STUDIO 9.0 -->
@@ -5230,6 +5230,49 @@ document.querySelectorAll('[data-legal]').forEach(link => {
  setTimeout(admin,0);
 })();
 
+</script>
+<script>
+(function(){
+ const launch=button('Benutzerkonto endgültig löschen','danger full',openDelete);
+ $('userProfile').append(launch);
+ function openDelete(){
+  if(!user||busy)return;
+  const uid=user.id,email=user.email;
+  const d=node('dialog');d.style.cssText='width:min(92vw,480px);border:1px solid #e2e3da;border-radius:18px;padding:22px;color:#354638';
+  const pw=node('input');pw.type='password';pw.autocomplete='current-password';pw.placeholder='Aktuelles Passwort';pw.setAttribute('aria-label','Aktuelles Passwort');
+  const word=node('input');word.placeholder='LÖSCHEN';word.setAttribute('aria-label','Zur Bestätigung LÖSCHEN eingeben');
+  const status=node('p');status.setAttribute('role','status');
+  const cancel=button('Abbrechen','secondary',()=>d.close());
+  const go=button('Konto unwiderruflich löschen','danger',async()=>{
+   if(word.value.trim()!=='LÖSCHEN'||!pw.value||user?.id!==uid||busy)return;
+   if(!confirm('Konto und eigene Inhalte wirklich endgültig löschen?'))return;
+   go.disabled=true;cancel.disabled=true;pw.disabled=true;word.disabled=true;setBusy(true);
+   try{
+    status.textContent='Passwort wird überprüft …';
+    const data=check(await db.auth.signInWithPassword({email,password:pw.value}));pw.value='';
+    if(data.user?.id!==uid)throw Error('Falsches Konto.');
+    for(let i=0;i<1000;i++){
+     const files=check(await db.rpc('gs_account_files'));
+     if(!files.length)break;
+     status.textContent='Hochgeladene Dateien werden gelöscht …';
+     for(const b of [bucket,avatarBucket]){
+      const paths=files.filter(f=>f.bucket===b).map(f=>f.path);
+      if(paths.length)await removeFiles(b,paths,uid);
+     }
+     if(i===999)throw Error('Bitte Löschung erneut starten.');
+    }
+    status.textContent='Benutzerkonto wird gelöscht …';
+    check(await db.rpc('gs_delete_account'));
+    try{await db.auth.signOut({scope:'local'});}catch(e){console.error(e);}
+    d.close();setBusy(false);await sessionChanged(null);page('profile');msg('authMessage','Dein Konto wurde gelöscht.');
+   }catch(e){status.textContent='Löschung nicht abgeschlossen: '+e.message+' Bereits entfernte Dateien bleiben gelöscht. Du kannst es erneut versuchen oder den Betreiber kontaktieren.';}
+   finally{pw.value='';setBusy(false);go.disabled=true;cancel.disabled=false;pw.disabled=false;word.disabled=false;}
+  });
+  go.disabled=true;const update=()=>{go.disabled=word.value.trim()!=='LÖSCHEN'||!pw.value;};pw.oninput=word.oninput=update;
+  d.append(node('h2','Konto endgültig löschen'),node('p','Dein Profil, deine Kombinationen, Fotos, Kommentare, Likes und Favoriten werden entfernt. Kommentare anderer Mitglieder unter deinen gelöschten Beiträgen entfallen ebenfalls. Die Glasurbibliothek bleibt erhalten.'),node('p','Dieser Vorgang kann nicht rückgängig gemacht werden. Bei einem Fehler können bereits gelöschte Dateien nicht wiederhergestellt werden.'),pw,word,status,go,cancel);
+  d.addEventListener('cancel',e=>{if(busy)e.preventDefault();});d.addEventListener('close',()=>{pw.value='';d.remove();});document.body.append(d);d.showModal();
+ }
+})();
 </script>
 </body>
 </html>
