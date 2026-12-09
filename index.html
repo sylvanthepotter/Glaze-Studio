@@ -1398,6 +1398,12 @@ nav button[data-page="add"] .icon {
       Anmelden
     </button>
 
+    <div class="notice" id="registrationRules">
+      <p><strong>Nur für neue Konten</strong></p>
+      <label><input type="checkbox" id="ageConfirmed"> Ich bin mindestens 18 Jahre alt.</label>
+      <label><input type="checkbox" id="termsAccepted"> Ich akzeptiere die <a href="#legalTerms" data-legal="legalTerms">Nutzungsbedingungen</a> und <a href="#legalCommunity" data-legal="legalCommunity">Community-Regeln</a>.</label>
+      <label><input type="checkbox" id="privacyRead"> Ich habe die <a href="#legalPrivacy" data-legal="legalPrivacy">Datenschutzerklärung</a> zur Kenntnis genommen.</label>
+    </div>
     <button id="register" class="secondary full">
       Neues Konto erstellen
     </button>
@@ -1459,6 +1465,32 @@ nav button[data-page="add"] .icon {
   </div>
 
   <p id="authMessage" class="narrow" role="status"></p>
+  <div class="card narrow" id="legalInfo">
+    <div class="eyebrow">Glaze Studio</div>
+    <h2>Information &amp; Rechtliches</h2>
+    <details id="legalPrivacy"><summary>Datenschutzerklärung</summary>
+      <p class="muted">Entwurf 1.0 – vor öffentlicher Freigabe zu überprüfen</p>
+      <h3>Verantwortlicher</h3><p>Sylvan Bürki, Schweiz. Kontakt: <a href="mailto:sylvan.buerki@gmail.com">sylvan.buerki@gmail.com</a>.</p>
+      <h3>Welche Daten wir verarbeiten</h3><p>Bei der Registrierung verarbeiten wir E-Mail-Adresse, Benutzername, Authentifizierungsdaten sowie deine Bestätigungen zu Alter und Regeln. Bei der Nutzung verarbeiten wir Profilangaben, Bilder, Glasurkombinationen, Kommentare, Likes und Favoriten. Technische Verbindungsdaten wie IP-Adressen können bei den beteiligten Diensten anfallen.</p>
+      <h3>Öffentliche Inhalte</h3><p>Benutzername, freiwillige Profilangaben, Profilbilder, veröffentlichte Kombinationen, Fotos und Kommentare sind öffentlich zugänglich. Likes können mit Benutzerkennungen verknüpft sein. E-Mail-Adressen und persönliche Favoriten sind nicht zur öffentlichen Anzeige bestimmt. Veröffentliche keine vertraulichen Angaben.</p>
+      <h3>Zwecke und Rechtsgrundlagen</h3><p>Wir verarbeiten Daten zur Bereitstellung des Kontos und der Community, zur Sicherheit und zur Bearbeitung von Anfragen. Soweit die DSGVO anwendbar ist, kommen Vertragserfüllung, berechtigte Interessen und gesetzliche Pflichten als Rechtsgrundlagen in Betracht; freiwillige Einwilligungen werden nur dort verwendet, wo sie erforderlich sind.</p>
+      <h3>Technische Dienstleister</h3><p>GitHub Pages stellt die Website bereit. Supabase stellt Anmeldung, Datenbank und Bildspeicher bereit. Die Supabase-Bibliothek wird über jsDelivr geladen. Dabei können technische Verbindungsdaten an diese Dienste übermittelt werden. Serverstandorte, internationale Übermittlungen und Schutzmassnahmen werden vor der öffentlichen Freigabe abschliessend dokumentiert.</p>
+      <h3>Lokale Speicherung</h3><p>Die App verwendet lokale Browserspeicherung für die Anmeldung und einen Service Worker für technische App-Dateien und die Offline-Hinweisseite. Glaze Studio enthält keine von uns eingebauten Werbetracker und ist kostenlos und werbefrei.</p>
+      <h3>Speicherung und Löschung</h3><p>Daten werden grundsätzlich so lange verarbeitet, wie sie für die genannten Zwecke erforderlich sind. Konkrete Fristen für Protokolle und Sicherungskopien sind noch zu überprüfen. Du kannst eine Kontolöschung per E-Mail beantragen. Öffentlich geteilte Inhalte können von Dritten kopiert worden sein.</p>
+      <h3>Deine Rechte</h3><p>Je nach anwendbarem Recht kannst du Auskunft, Berichtigung, Löschung, Einschränkung, Datenherausgabe oder Widerspruch verlangen und eine erteilte Einwilligung widerrufen. Du kannst dich auch an die zuständige Datenschutzaufsicht wenden, in der Schweiz an den EDÖB. Kontaktiere uns für Datenschutzanfragen per E-Mail.</p>
+    </details>
+    <details id="legalTerms"><summary>Nutzungsbedingungen</summary>
+      <p class="muted">Version 1.0</p><p>Glaze Studio ist eine kostenlose, werbefreie Community von Sylvan Bürki für Personen ab 18 Jahren.</p>
+      <p>Du bist für dein Konto und deine veröffentlichten Inhalte verantwortlich. Teile nur Inhalte, an denen du die erforderlichen Rechte besitzt. Deine Rechte bleiben bei dir. Du gestattest Glaze Studio, deine Inhalte für die Darstellung und den technischen Betrieb der Community zu speichern und öffentlich anzuzeigen, solange sie veröffentlicht sind.</p>
+      <p>Glasurrezepte sind Erfahrungsberichte und keine Garantie für Brennergebnisse oder Lebensmittelechtheit. Beachte Herstellerangaben und prüfe die Eignung selbst. Eine ununterbrochene Verfügbarkeit wird nicht zugesichert. Zwingende gesetzliche Ansprüche bleiben unberührt.</p>
+      <p>Verstösse gegen die Community-Regeln können zur Entfernung von Inhalten oder Einschränkung des Kontos führen. Kontakt und Einwände sind per E-Mail möglich. Wesentliche Änderungen der Bedingungen werden mitgeteilt.</p>
+    </details>
+    <details id="legalCommunity"><summary>Community-Regeln</summary>
+      <p class="muted">Version 1.0</p><ul><li>Behandle andere respektvoll. Keine Belästigung, Drohungen oder Diskriminierung.</li><li>Teile eigene oder rechtmässig verwendete Fotos und Inhalte.</li><li>Veröffentliche keine privaten Daten anderer Personen.</li><li>Keine rechtswidrigen Inhalte, Spam, Betrug oder irreführende Werbung.</li><li>Beschreibe Glasuren und Brennergebnisse möglichst korrekt; kennzeichne Unsicherheiten.</li><li>Melde problematische Inhalte vorerst per E-Mail an den Betreiber.</li></ul>
+    </details>
+    <details><summary>Kontakt und Benutzerkonto löschen</summary><p>Für Fragen, Meldungen oder die Löschung deines Kontos schreibe an <a href="mailto:sylvan.buerki@gmail.com">sylvan.buerki@gmail.com</a>. Sende niemals dein Passwort. Eine automatische Kontolöschung ist noch nicht eingebaut.</p></details>
+    <p class="muted">Mit Liebe zur Keramik entwickelt in der Schweiz.</p>
+  </div>
 
 </section>
 
@@ -4451,6 +4483,10 @@ async function auth(action) {
     }
 
     if (action === 'register') {
+      if (!$('ageConfirmed').checked || !$('termsAccepted').checked || !$('privacyRead').checked) {
+        throw Error('Bitte bestätige dein Mindestalter, die Regeln und die Kenntnisnahme der Datenschutzerklärung.');
+      }
+
 
       if (!username || password.length < 8) {
 
@@ -4467,7 +4503,7 @@ async function auth(action) {
 
         options:{
           emailRedirectTo:URL_APP,
-          data:{username}
+          data:{username, age_confirmed_18:true, terms_version:'1.0', privacy_version:'1.0', legal_confirmed_at:new Date().toISOString()}
         }
       }));
 
@@ -5155,9 +5191,19 @@ start();
   window.addEventListener('offline',connection);
   window.addEventListener('online',() => msg('globalMessage','Du bist wieder online. Bei Bedarf die App neu laden.'));
   connection();
-  document.getElementById('profile').append(node('div','Glaze Studio · Version 9.0 · PWA','pwa-version'));
+  document.getElementById('profile').append(node('div','Glaze Studio · Version 10.0 · PWA','pwa-version'));
 })();
 </script>
 <!-- ENDE GLAZE STUDIO 9.0 -->
+<script>
+document.querySelectorAll('[data-legal]').forEach(link => {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    const target = document.getElementById(link.dataset.legal);
+    target.open = true;
+    target.scrollIntoView({block:'start', behavior:'smooth'});
+  });
+});
+</script>
 </body>
 </html>
