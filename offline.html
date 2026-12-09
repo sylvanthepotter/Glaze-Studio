@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+  content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#64785d">
+
+<title>Glaze Studio – Offline</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #f7f5ef;
+  color: #354638;
+  font-family: Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+main {
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+}
+
+.logo {
+  width: 90px;
+  height: 90px;
+  border-radius: 24px;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: 38px;
+  font-weight: normal;
+  letter-spacing: -1px;
+  margin: 15px 0 5px;
+}
+
+.subtitle {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #64785d;
+}
+
+.offline-icon {
+  width: 48px;
+  height: 48px;
+  margin: 35px auto 10px;
+  color: #64785d;
+}
+
+h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: 28px;
+}
+
+p {
+  color: #778174;
+  line-height: 1.7;
+}
+
+button {
+  width: 100%;
+  padding: 15px 20px;
+  border: 0;
+  border-radius: 14px;
+  background: #64785d;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+button:hover {
+  background: #4c6247;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+  <img class="logo"
+    src="./icon-192.png"
+    alt="Glaze Studio">
+
+  <h1>glaze studio.</h1>
+
+  <div class="subtitle">
+    THE POTTERY COMMUNITY
+  </div>
+
+  <svg class="offline-icon"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.5"
+    stroke-linecap="round">
+
+    <path d="M3 3l18 18"/>
+    <path d="M8.5 16.5a5 5 0 0 1 7 0"/>
+    <path d="M2 8.5a16 16 0 0 1 4-2.5"/>
+    <path d="M10 4.5a16 16 0 0 1 12 4"/>
+    <path d="M5 12.5a11 11 0 0 1 5-2.5"/>
+    <path d="M15 10.5a11 11 0 0 1 4 2"/>
+    <circle cx="12" cy="20" r=".7"/>
+
+  </svg>
+
+  <h2>Du bist gerade offline.</h2>
+
+  <p>
+    Auch Kreativität braucht manchmal
+    eine kleine Pause.
+  </p>
+
+  <p>
+    Sobald du wieder Internet hast,
+    kannst du neue Glasurideen entdecken.
+  </p>
+
+  <button id="retry">
+    Erneut verbinden
+  </button>
+
+</main>
+
+<script>
+
+function reconnect() {
+
+  window.location.replace('./');
+
+}
+
+document.getElementById('retry')
+  .addEventListener('click', reconnect);
+
+window.addEventListener('online', reconnect);
+
+</script>
+
+</body>
+
+</html>
