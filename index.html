@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -1000,6 +999,14 @@ nav button[data-page="add"] .icon {
 }
 
 </style>
+<!-- Glaze Studio 9.0 PWA -->
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Glaze Studio">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 
 <body>
@@ -5083,5 +5090,74 @@ start();
 
 <!-- ENDE GLAZE STUDIO 8.1 -->
 
+<!-- GLAZE STUDIO 9.0 – PWA -->
+<style>
+.pwa-card { background:var(--sage-light); border:1px solid #d4dece; border-radius:22px; padding:22px; margin:22px 0 18px; }
+.pwa-header { display:flex; align-items:center; gap:14px; }
+.pwa-logo { width:58px; height:58px; border-radius:16px; flex-shrink:0; }
+.pwa-card h3 { font-size:24px; margin:4px 0; }
+.pwa-card p { color:var(--sage-dark); font-size:14px; margin:12px 0; }
+.pwa-install { width:100%; display:flex; align-items:center; justify-content:center; gap:9px; }
+.pwa-note { text-align:center; font-size:12px !important; }
+.pwa-instructions { background:var(--paper); border-radius:14px; padding:15px; margin-top:15px; font-size:14px; }
+.pwa-instructions li { margin:8px 0; }
+.pwa-close { background:transparent; color:var(--sage-dark); display:block; margin:auto; font-size:12px; }
+.pwa-close:hover { background:#d4dece; }
+.pwa-version { text-align:center; color:var(--muted); font-size:11px; padding:15px 0; }
+@media(max-width:700px) { .pwa-card { padding:17px; } }
+</style>
+<script>
+(function () {
+  'use strict';
+  let deferredPrompt = null;
+  const standalone = window.matchMedia('(display-mode: standalone)');
+  const installed = () => standalone.matches || navigator.standalone === true;
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const card = document.createElement('div');
+  card.className = 'pwa-card';
+  card.id = 'pwaInstallCard';
+  card.innerHTML = `<div class="pwa-header"><img class="pwa-logo" src="./icon-192.png" alt="Glaze Studio"><div><div class="eyebrow">DEIN MOBILES TÖPFERATELIER</div><h3>Glaze Studio als App</h3></div></div><p>Deine Glasurideen immer griffbereit. Installiere Glaze Studio kostenlos auf deinem Smartphone.</p><button type="button" class="pwa-install">App installieren</button><div class="pwa-instructions" hidden></div><p class="pwa-note" role="status">Kein App Store erforderlich.</p><button type="button" class="pwa-close">Später installieren</button>`;
+  const installButton = card.querySelector('.pwa-install');
+  const instructions = card.querySelector('.pwa-instructions');
+  const status = card.querySelector('.pwa-note');
+  const hero = document.querySelector('#gallery .hero');
+  if (hero) hero.after(card); else document.getElementById('gallery').prepend(card);
+  card.hidden = installed();
+  card.querySelector('.pwa-close').onclick = () => { card.hidden = true; };
+  function showInstructions() {
+    instructions.replaceChildren();
+    const title = document.createElement('strong');
+    title.textContent = ios ? 'Installation auf iPhone oder iPad' : 'Glaze Studio installieren';
+    const list = document.createElement('ol');
+    const steps = ios ? ['Öffne Glaze Studio in Safari.', 'Tippe auf das Teilen-Symbol.', 'Wähle „Zum Home-Bildschirm“.', 'Falls angezeigt, aktiviere „Als Web-App öffnen“.', 'Tippe auf „Hinzufügen“.'] : ['Öffne Glaze Studio in Chrome oder einem kompatiblen Browser.', 'Öffne das Browser-Menü.', 'Wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“.', 'Bestätige die Installation.'];
+    for (const step of steps) { const li = document.createElement('li'); li.textContent = step; list.append(li); }
+    instructions.append(title,list); instructions.hidden = false;
+    status.textContent = 'Die Menübezeichnungen können je nach Gerät variieren.';
+  }
+  window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); deferredPrompt = event; });
+  installButton.onclick = async () => {
+    if (installed()) { card.hidden = true; return; }
+    if (!deferredPrompt) { showInstructions(); return; }
+    const event = deferredPrompt; deferredPrompt = null; installButton.disabled = true;
+    try { await event.prompt(); const result = await event.userChoice; status.textContent = result.outcome === 'accepted' ? 'Installation bestätigt.' : 'Du kannst die App auch später installieren.'; }
+    catch (error) { showInstructions(); }
+    finally { installButton.disabled = false; }
+  };
+  window.addEventListener('appinstalled', () => { deferredPrompt = null; card.hidden = true; });
+  if (standalone.addEventListener) standalone.addEventListener('change', () => { if (installed()) card.hidden = true; });
+  async function register() {
+    if (!('serviceWorker' in navigator)) return;
+    try { const registration = await navigator.serviceWorker.register('./sw.js', {scope:'./', updateViaCache:'none'}); console.log('Glaze Studio PWA registriert', registration.scope); }
+    catch (error) { console.error('Service Worker Fehler:', error); }
+  }
+  if (document.readyState === 'complete') register(); else window.addEventListener('load', register, {once:true});
+  function connection() { if (!navigator.onLine) msg('globalMessage','Du bist offline. Zum Laden und Speichern von Community-Inhalten benötigst du Internet.',true); }
+  window.addEventListener('offline',connection);
+  window.addEventListener('online',() => msg('globalMessage','Du bist wieder online. Bei Bedarf die App neu laden.'));
+  connection();
+  document.getElementById('profile').append(node('div','Glaze Studio · Version 9.0 · PWA','pwa-version'));
+})();
+</script>
+<!-- ENDE GLAZE STUDIO 9.0 -->
 </body>
 </html>
