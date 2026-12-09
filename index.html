@@ -4663,5 +4663,425 @@ start();
 
 </script>
 
+<!-- GLAZE STUDIO 8.1 – KOMBINATIONSFILTER -->
+
+<style>
+.combo-filter {
+  background: var(--paper, #fffefa);
+  border: 1px solid var(--line, #e2e3da);
+  border-radius: 20px;
+  padding: 20px;
+  margin-top: 18px;
+}
+
+.combo-filter h3 {
+  margin: 0 0 8px;
+  font-size: 23px;
+}
+
+.combo-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.combo-filter-field {
+  min-width: 0;
+}
+
+.combo-filter-field input {
+  margin-bottom: 5px;
+}
+
+.combo-filter-field select {
+  margin-top: 0;
+}
+
+.combo-filter-exact {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: normal;
+  font-size: 13px;
+}
+
+.combo-filter-exact input {
+  width: auto;
+  margin: 0;
+}
+
+.combo-filter-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+@media(max-width: 700px) {
+  .combo-filter-grid {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .combo-filter {
+    padding: 16px;
+  }
+
+  #gallery .filters {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<script>
+(function () {
+
+  'use strict';
+
+  const originalFilter = $('filter');
+
+  // Bisherigen Einzelfilter behalten,
+  // aber durch den neuen Filter ersetzen.
+  originalFilter.hidden = true;
+
+  const filterBar = originalFilter.parentElement;
+
+  filterBar.style.gridTemplateColumns =
+    'repeat(auto-fit, minmax(min(100%, 230px), 1fr))';
+
+  const panel = node('div', null, 'combo-filter');
+
+  panel.append(
+    node('div', 'DEINE GLASUREN', 'eyebrow'),
+    node('h3', 'Glasurkombination finden'),
+    node('p',
+      'Wähle bis zu drei Glasuren. ' +
+      'Die Reihenfolge spielt keine Rolle.',
+      'muted'
+    )
+  );
+
+  const fields = node(
+    'div', null, 'combo-filter-grid'
+  );
+
+  const selections = ['', '', ''];
+  const searches = [];
+  const selects = [];
+
+  // Drei durchsuchbare Auswahlfelder erstellen.
+  for (let i = 0; i < 3; i++) {
+
+    const field = node(
+      'div', null, 'combo-filter-field'
+    );
+
+    const label = node(
+      'label',
+      'Glasur ' + (i + 1) +
+      (i > 0 ? ' (optional)' : '')
+    );
+
+    label.htmlFor = 'comboFilter' + i;
+
+    const search = node('input');
+
+    search.type = 'search';
+    search.placeholder = 'Glasur suchen …';
+
+    search.setAttribute(
+      'aria-label',
+      'Glasur ' + (i + 1) + ' suchen'
+    );
+
+    const select = node('select');
+
+    select.id = 'comboFilter' + i;
+
+    select.add(
+      new Option('Keine Glasur ausgewählt', '')
+    );
+
+    searches.push(search);
+    selects.push(select);
+
+    search.oninput = () => {
+      refreshOptions();
+    };
+
+    select.onchange = () => {
+
+      selections[i] = select.value;
+
+      searches[i].value = '';
+
+      refreshOptions();
+      applyFilters();
+    };
+
+    field.append(label, search, select);
+    fields.append(field);
+  }
+
+  panel.append(fields);
+
+  // Optional nur exakte Kombinationen anzeigen.
+  const exactLabel = node(
+    'label', null, 'combo-filter-exact'
+  );
+
+  const exact = node('input');
+
+  exact.type = 'checkbox';
+  exact.checked = false;
+
+  exactLabel.append(
+    exact,
+    node('span',
+      'Nur Kombinationen mit exakt ' +
+      'diesen Glasuren anzeigen'
+    )
+  );
+
+  panel.append(exactLabel);
+
+  const bottom = node(
+    'div', null, 'combo-filter-bottom'
+  );
+
+  const status = node(
+    'span', 'Keine Glasur ausgewählt', 'muted'
+  );
+
+  const reset = button(
+    'Filter zurücksetzen',
+    'secondary',
+
+    () => {
+
+      clearSelections();
+
+      $('gallerySearch').value = '';
+      $('gallerySort').value = 'new';
+
+      applyFilters();
+    }
+  );
+
+  bottom.append(status, reset);
+  panel.append(bottom);
+
+  filterBar.after(panel);
+
+  exact.onchange = applyFilters;
+
+  // Auswahlfelder mit Glasuren füllen.
+  function refreshOptions() {
+
+    for (let i = 0; i < 3; i++) {
+
+      const q = searches[i].value
+        .trim().toLowerCase();
+
+      const select = selects[i];
+
+      const selected = selections[i];
+
+      const used = selections.filter(
+        (id, index) => index !== i && id
+      );
+
+      select.replaceChildren(
+        new Option('Keine Glasur ausgewählt', '')
+      );
+
+      glazes.forEach(g => {
+
+        const id = String(g.id);
+
+        // Dieselbe Glasur nicht doppelt auswählen.
+        if (used.includes(id)) return;
+
+        const name =
+          g.brand + ' – ' + g.name +
+          (g.code ? ' (' + g.code + ')' : '');
+
+        if (
+          id !== selected &&
+          !name.toLowerCase().includes(q)
+        ) return;
+
+        select.add(new Option(name, id));
+      });
+
+      select.value = selected;
+
+      if (select.selectedIndex < 0) {
+
+        selections[i] = '';
+        select.value = '';
+      }
+    }
+
+    const count = selections.filter(Boolean).length;
+
+    status.textContent = count
+      ? count + ' von 3 Glasuren ausgewählt'
+      : 'Keine Glasur ausgewählt';
+
+    exact.disabled = count === 0;
+  }
+
+  function clearSelections() {
+
+    selections.fill('');
+
+    searches.forEach(s => s.value = '');
+
+    originalFilter.value = '';
+
+    exact.checked = false;
+
+    refreshOptions();
+  }
+
+  function applyFilters() {
+
+    galleryLimit = 24;
+
+    renderGallery();
+  }
+
+  // Neue Suchlogik.
+  function matchesCombination(c) {
+
+    const wanted = selections.filter(Boolean);
+
+    if (!wanted.length) return true;
+
+    // Jede Glasur nur einmal zählen.
+    // Anzahl und Reihenfolge der Schichten
+    // spielen für die Suche keine Rolle.
+    const available = new Set(
+      (c.combination_layers || [])
+        .map(l => String(l.glaze_id))
+    );
+
+    // Alle ausgewählten Glasuren müssen vorkommen.
+    const containsAll = wanted.every(
+      id => available.has(id)
+    );
+
+    if (!containsAll) return false;
+
+    // Im exakten Modus keine weiteren Glasuren.
+    if (exact.checked) {
+
+      return available.size === wanted.length;
+    }
+
+    return true;
+  }
+
+  // Bestehende Galerie behalten und erweitern.
+  const previousRenderGallery = renderGallery;
+
+  renderGallery = function () {
+
+    if (galleryLoading) return;
+
+    // Auswahl aus der Glasurbibliothek übernehmen.
+    if (originalFilter.value) {
+
+      clearSelectionsFromLibrary(
+        originalFilter.value
+      );
+    }
+
+    const allCombinations = galleryRows;
+
+    try {
+
+      galleryRows = allCombinations.filter(
+        matchesCombination
+      );
+
+      // Bisherige Suche, Sortierung,
+      // Likes, Kommentare und Karten beibehalten.
+      previousRenderGallery();
+
+    } finally {
+
+      galleryRows = allCombinations;
+    }
+  };
+
+  function clearSelectionsFromLibrary(id) {
+
+    clearSelections();
+
+    selections[0] = String(id);
+
+    refreshOptions();
+  }
+
+  // Neue Glasuren automatisch übernehmen.
+  const previousLoadGlazes = loadGlazes;
+
+  loadGlazes = async function () {
+
+    await previousLoadGlazes();
+
+    refreshOptions();
+  };
+
+  // Nach Veröffentlichung einer Kombination
+  // die Glasurfilter zurücksetzen.
+  $('comboForm').addEventListener(
+    'submit',
+
+    function () {
+
+      const oldEditingId = editingId;
+
+      const timer = setInterval(() => {
+
+        if (busy) return;
+
+        clearInterval(timer);
+
+        if (
+          currentPage === 'gallery' &&
+          !oldEditingId &&
+          !editingId
+        ) {
+
+          clearSelections();
+          applyFilters();
+        }
+
+      }, 300);
+
+      setTimeout(
+        () => clearInterval(timer),
+        120000
+      );
+    }
+  );
+
+  refreshOptions();
+
+  console.log(
+    'Glaze Studio 8.1 – Kombinationsfilter aktiv'
+  );
+
+})();
+</script>
+
+<!-- ENDE GLAZE STUDIO 8.1 -->
+
 </body>
 </html>
