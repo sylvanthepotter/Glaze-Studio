@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7f5ef">
-<meta name="description" content="Glaze Studio – die Community für kreative Töpfer und einzigartige Glasurkombinationen.">
+<meta name="description" content="Glaze Studio – discover and share glaze combinations with potters worldwide.">
 
 <title>Glaze Studio – Pottery Community</title>
 
@@ -1021,7 +1021,7 @@ nav button[data-page="add"] .icon {
 
     <button id="headerProfile"
       class="header-profile"
-      aria-label="Mein Profil">
+      aria-label="My profile">
     </button>
 
   </div>
@@ -1042,19 +1042,17 @@ nav button[data-page="add"] .icon {
     <div class="hero-content">
 
       <div class="eyebrow">
-        Entdecken · Kreieren · Teilen
+        Discover. Share. Get inspired.
       </div>
 
-      <h2>Deine nächste Glasuridee beginnt hier.</h2>
+      <h2>Your next glaze idea starts here.</h2>
 
       <p>
-        Entdecke einzigartige Glasurkombinationen,
-        teile deine Ergebnisse und lass dich
-        von anderen Töpfern inspirieren.
+        Discover inspiring glaze combinations, share your own and find new ideas for your next firing.
       </p>
 
       <button id="heroAdd">
-        + Kombination teilen
+        + Share combination
       </button>
 
     </div>
@@ -1066,25 +1064,25 @@ nav button[data-page="add"] .icon {
     <div class="search-box">
       <span data-icon="search"></span>
       <input id="gallerySearch"
-        placeholder="Kombinationen suchen …"
-        aria-label="Kombinationen suchen">
+        placeholder="Search combinations …"
+        aria-label="Search combinations">
     </div>
 
-    <select id="filter" aria-label="Glasur filtern">
-      <option value="">Alle Glasuren</option>
+    <select id="filter" aria-label="Filter by glaze">
+      <option value="">All glazes</option>
     </select>
 
-    <select id="gallerySort" aria-label="Sortierung">
-      <option value="new">Neueste zuerst</option>
-      <option value="likes">Beliebteste</option>
-      <option value="comments">Meistkommentiert</option>
+    <select id="gallerySort" aria-label="Sort order">
+      <option value="new">Newest first</option>
+      <option value="likes">Most popular</option>
+      <option value="comments">Most commented</option>
       <option value="name">Name A–Z</option>
     </select>
 
   </div>
 
   <div class="section-heading">
-    <h2>Aus der Community</h2>
+    <h2>From the community</h2>
     <span id="galleryStatus" class="muted"></span>
   </div>
 
@@ -1092,7 +1090,7 @@ nav button[data-page="add"] .icon {
 
   <button id="moreGallery"
     class="secondary full" hidden>
-    Weitere Kombinationen laden
+    Load more combinations
   </button>
 
 </section>
@@ -1102,9 +1100,9 @@ nav button[data-page="add"] .icon {
 <section id="glazes" hidden>
 
   <div class="page-heading">
-    <div class="eyebrow">Dein Glasurarchiv</div>
-    <h2>Glasurbibliothek</h2>
-    <p>Entdecke Glasuren verschiedener Hersteller.</p>
+    <div class="eyebrow">Your glaze archive</div>
+    <h2>Glaze library</h2>
+    <p>Discover glazes from different brands.</p>
   </div>
 
   <div class="filters"
@@ -1113,11 +1111,11 @@ nav button[data-page="add"] .icon {
     <div class="search-box">
       <span data-icon="search"></span>
       <input id="search"
-        placeholder="Name oder Produktnummer">
+        placeholder="Name or product code">
     </div>
 
     <select id="brand">
-      <option value="">Alle Hersteller</option>
+      <option value="">All brands</option>
     </select>
 
   </div>
@@ -1126,11 +1124,11 @@ nav button[data-page="add"] .icon {
 
     <details class="card">
 
-      <summary>+ Neue Glasur hinzufügen</summary>
+      <summary>+ Add a glaze</summary>
 
       <form id="glazeForm">
 
-        <label>Hersteller
+        <label>Brand
           <input name="brand" required maxlength="100">
         </label>
 
@@ -1138,11 +1136,11 @@ nav button[data-page="add"] .icon {
           <input name="name" required maxlength="100">
         </label>
 
-        <label>Produktnummer
+        <label>Product code
           <input name="code" maxlength="50">
         </label>
 
-        <button>Glasur speichern</button>
+        <button>Save glaze</button>
 
       </form>
 
@@ -1163,17 +1161,16 @@ nav button[data-page="add"] .icon {
 <section id="add" class="narrow" hidden>
 
   <div class="page-heading">
-    <div class="eyebrow">Deine Kreativität</div>
-    <h2 id="editorTitle">Kombination teilen</h2>
-    <p>Dokumentiere dein Glasurergebnis.</p>
+    <div class="eyebrow">Your creativity</div>
+    <h2 id="editorTitle">Share combination</h2>
+    <p>Document your glaze results.</p>
   </div>
 
   <div id="loginNotice" class="notice">
-    Melde dich an, um deine Glasurkombination
-    mit der Community zu teilen.
+    Sign in to share your glaze combination with the community.
 
     <button id="addLogin" class="full">
-      Anmelden
+      Sign in
     </button>
   </div>
 
@@ -1181,68 +1178,67 @@ nav button[data-page="add"] .icon {
 
     <fieldset id="comboFields">
 
-      <label>Name der Kombination
+      <label>Combination name
         <input name="title"
-          placeholder="z.B. Forest Green"
+          placeholder="e.g. Forest Green"
           required maxlength="150">
       </label>
 
-      <h3>Glasurschichten</h3>
+      <h3>Glaze layers</h3>
 
       <p class="muted">
-        Reihenfolge von unten nach oben.
+        Order from bottom to top.
       </p>
 
       <div id="layers"></div>
 
       <button type="button" id="addLayer"
         class="secondary full">
-        + Weitere Glasur
+        + Add another glaze
       </button>
 
       <p class="muted">
-        Fehlende Glasuren kannst du in der
-        Glasurbibliothek ergänzen.
+        Add missing glazes to the glaze library.
       </p>
 
-      <h3>Brenndetails</h3>
+      <h3>Firing details</h3>
 
-      <label>Tonsorte
+      <label>Clay body
         <input name="clay_body"
-          placeholder="z.B. Steinzeug"
+          placeholder="e.g. Stoneware"
           maxlength="150">
       </label>
 
-      <label>Brenntemperatur (°C)
+      <label>Firing temperature (°C)
         <input name="firing_temperature"
           type="number" min="1" max="1800">
       </label>
 
-      <label>Brennprogramm
+      <label>Firing schedule
         <textarea name="firing_schedule"
           maxlength="2000"></textarea>
       </label>
 
-      <label>Brennatmosphäre
+      <label>Firing atmosphere
         <input name="firing_atmosphere"
-          placeholder="z.B. Oxidation"
+          placeholder="e.g. Oxidation"
           maxlength="100">
       </label>
 
-      <label>Notizen und Erfahrungen
+      <label>Notes and results
         <textarea name="description"
-          placeholder="Was macht diese Kombination besonders?"
+          placeholder="What makes this combination special?"
           maxlength="4000"></textarea>
       </label>
 
-      <h3>Deine Fotos</h3>
+      <h3>Your photos</h3>
 
       <div id="existingPhotoSection" hidden>
-        <p class="muted">Bestehende Fotos</p>
+        <p class="muted">Existing photos</p>
         <div id="existingPhotos"></div>
       </div>
 
-      <label>Fotos auswählen
+      <label>Choose photos
         <input id="files" type="file"
           accept="image/jpeg,image/png,image/webp"
           multiple>
@@ -1251,25 +1247,23 @@ nav button[data-page="add"] .icon {
       <p id="photoCount" class="muted"></p>
 
       <p class="muted">
-        Maximal 5 Fotos mit je 5 MB.
-        JPG, PNG oder WebP.
+        Up to 5 photos, 5 MB each. JPG, PNG or WebP.
       </p>
 
       <label>
         <input type="checkbox" required>
-        Ich darf diese Fotos veröffentlichen
-        und möchte den Beitrag öffentlich teilen.
+        I have permission to publish these photos and want to share this post publicly.
       </label>
 
       <div class="actions">
 
         <button id="saveCombo">
-          Kombination veröffentlichen
+          Publish combination
         </button>
 
         <button type="button" id="cancelEdit"
           class="secondary" hidden>
-          Abbrechen
+          Cancel
         </button>
 
       </div>
@@ -1291,14 +1285,13 @@ nav button[data-page="add"] .icon {
     <div class="hero-content">
 
       <div class="eyebrow">
-        Gemeinsam kreativ
+        Inspired by potters
       </div>
 
-      <h2>Menschen hinter der Keramik.</h2>
+      <h2>Meet the potters behind the pottery.</h2>
 
       <p>
-        Entdecke andere Töpfer, ihre Ateliers
-        und ihre persönlichen Glasurideen.
+        Discover other potters and the glaze combinations they share.
       </p>
 
     </div>
@@ -1310,7 +1303,7 @@ nav button[data-page="add"] .icon {
   <div class="search-box" style="margin-top:20px">
     <span data-icon="search"></span>
     <input id="peopleSearch"
-      placeholder="Benutzername oder Wohnort suchen">
+      placeholder="Search by username or location">
   </div>
 
   <p id="communityStatus" class="muted"></p>
@@ -1324,14 +1317,14 @@ nav button[data-page="add"] .icon {
 <section id="publicProfile" hidden>
 
   <button id="backCommunity" class="secondary">
-    ← Zur Community
+    ← Back to community
   </button>
 
   <div id="publicProfileCard"
     class="narrow" style="margin-top:18px"></div>
 
   <div class="section-heading">
-    <h2>Glasurkombinationen</h2>
+    <h2>Glaze combinations</h2>
     <span id="publicStatus" class="muted"></span>
   </div>
 
@@ -1344,15 +1337,15 @@ nav button[data-page="add"] .icon {
 <section id="favorites" hidden>
 
   <div class="page-heading">
-    <div class="eyebrow">Deine Sammlung</div>
-    <h2>Meine Favoriten</h2>
-    <p>Speichere Inspirationen für dein nächstes Projekt.</p>
+    <div class="eyebrow">Your collection</div>
+    <h2>My favourites</h2>
+    <p>Save inspiration for your next project.</p>
   </div>
 
   <div id="favoriteNotice" class="notice" hidden>
-    Melde dich an, um Favoriten zu speichern.
+    Sign in to save favourites.
     <button id="favoriteLogin" class="full">
-      Anmelden
+      Sign in
     </button>
   </div>
 
@@ -1368,44 +1361,45 @@ nav button[data-page="add"] .icon {
 
   <div id="authForm" class="card narrow">
 
-    <div class="eyebrow">Willkommen</div>
+    <div class="eyebrow">Welcome</div>
 
-    <h2>Werde Teil der Community.</h2>
+    <h2>Join the community.</h2>
 
     <p class="muted">
-      Teile deine Glasurideen und entdecke
-      die kreative Welt der Keramik.
+      Discover and share your favourite glaze combinations.
     </p>
 
-    <label>Benutzername
+    <label>Username
       <input id="username"
         autocomplete="nickname"
         maxlength="100"
-        placeholder="Für neue Konten">
+        placeholder="For new accounts">
     </label>
 
-    <label>E-Mail-Adresse
+    <label>Email address
       <input id="email" type="email"
         autocomplete="email">
     </label>
 
-    <label>Passwort
+    <label>Password
       <input id="password" type="password"
         autocomplete="current-password">
     </label>
 
     <button id="login" class="full">
-      Anmelden
+      Sign in
     </button>
 
+      <button type="button" id="forgotPassword" class="secondary full">Forgot your password?</button>
+
     <div class="notice" id="registrationRules">
-      <p><strong>Nur für neue Konten</strong></p>
-      <label><input type="checkbox" id="ageConfirmed"> Ich bin mindestens 18 Jahre alt.</label>
-      <label><input type="checkbox" id="termsAccepted"> Ich akzeptiere die <a href="#legalTerms" data-legal="legalTerms">Nutzungsbedingungen</a> und <a href="#legalCommunity" data-legal="legalCommunity">Community-Regeln</a>.</label>
-      <label><input type="checkbox" id="privacyRead"> Ich habe die <a href="#legalPrivacy" data-legal="legalPrivacy">Datenschutzerklärung</a> zur Kenntnis genommen.</label>
+      <p><strong>For new accounts only</strong></p>
+      <label><input type="checkbox" id="ageConfirmed"> I am at least 18 years old.</label>
+      <label><input type="checkbox" id="termsAccepted"> I accept the <a href="#legalTerms" data-legal="legalTerms">Terms of use</a> and <a href="#legalCommunity" data-legal="legalCommunity">Community guidelines</a>.</label>
+      <label><input type="checkbox" id="privacyRead"> I have read the <a href="#legalPrivacy" data-legal="legalPrivacy">Privacy notice</a>.</label>
     </div>
     <button id="register" class="secondary full">
-      Neues Konto erstellen
+      Create an account
     </button>
 
   </div>
@@ -1423,39 +1417,39 @@ nav button[data-page="add"] .icon {
 
         <div class="stat">
           <strong id="ownCount">0</strong>
-          Kombinationen
+          Combinations
         </div>
 
         <div class="stat">
           <strong id="profileFavoriteCount">0</strong>
-          Favoriten
+          Favourites
         </div>
 
       </div>
 
       <button id="editProfileButton" class="full">
-        Profil bearbeiten
+        Edit profile
       </button>
 
       <button id="viewMyProfile"
         class="secondary full">
-        Öffentliches Profil ansehen
+        View public profile
       </button>
 
       <button id="openFavorites"
         class="secondary full">
-        Meine Favoriten
+        My favourites
       </button>
 
       <button id="logout" class="secondary full">
-        Abmelden
+        Sign out
       </button>
 
     </div>
 
     <div class="section-heading">
-      <h2>Meine Kombinationen</h2>
-      <button id="newCombination">+ Neu</button>
+      <h2>My combinations</h2>
+      <button id="newCombination">+ New</button>
     </div>
 
     <p id="ownStatus" class="muted"></p>
@@ -1467,29 +1461,29 @@ nav button[data-page="add"] .icon {
   <p id="authMessage" class="narrow" role="status"></p>
   <div class="card narrow" id="legalInfo">
     <div class="eyebrow">Glaze Studio</div>
-    <h2>Information &amp; Rechtliches</h2>
-    <details id="legalPrivacy"><summary>Datenschutzerklärung</summary>
-      <p class="muted">Entwurf 1.0 – vor öffentlicher Freigabe zu überprüfen</p>
-      <h3>Verantwortlicher</h3><p>Sylvan Bürki, Schweiz. Kontakt: <a href="mailto:sylvan.buerki@gmail.com">sylvan.buerki@gmail.com</a>.</p>
-      <h3>Welche Daten wir verarbeiten</h3><p>Bei der Registrierung verarbeiten wir E-Mail-Adresse, Benutzername, Authentifizierungsdaten sowie deine Bestätigungen zu Alter und Regeln. Bei der Nutzung verarbeiten wir Profilangaben, Bilder, Glasurkombinationen, Kommentare, Likes und Favoriten. Technische Verbindungsdaten wie IP-Adressen können bei den beteiligten Diensten anfallen.</p>
-      <h3>Öffentliche Inhalte</h3><p>Benutzername, freiwillige Profilangaben, Profilbilder, veröffentlichte Kombinationen, Fotos und Kommentare sind öffentlich zugänglich. Likes können mit Benutzerkennungen verknüpft sein. E-Mail-Adressen und persönliche Favoriten sind nicht zur öffentlichen Anzeige bestimmt. Veröffentliche keine vertraulichen Angaben.</p>
-      <h3>Zwecke und Rechtsgrundlagen</h3><p>Wir verarbeiten Daten zur Bereitstellung des Kontos und der Community, zur Sicherheit und zur Bearbeitung von Anfragen. Soweit die DSGVO anwendbar ist, kommen Vertragserfüllung, berechtigte Interessen und gesetzliche Pflichten als Rechtsgrundlagen in Betracht; freiwillige Einwilligungen werden nur dort verwendet, wo sie erforderlich sind.</p>
-      <h3>Technische Dienstleister</h3><p>GitHub Pages stellt die Website bereit. Supabase stellt Anmeldung, Datenbank und Bildspeicher bereit. Die Supabase-Bibliothek wird über jsDelivr geladen. Dabei können technische Verbindungsdaten an diese Dienste übermittelt werden. Serverstandorte, internationale Übermittlungen und Schutzmassnahmen werden vor der öffentlichen Freigabe abschliessend dokumentiert.</p>
-      <h3>Lokale Speicherung</h3><p>Die App verwendet lokale Browserspeicherung für die Anmeldung und einen Service Worker für technische App-Dateien und die Offline-Hinweisseite. Glaze Studio enthält keine von uns eingebauten Werbetracker und ist kostenlos und werbefrei.</p>
-      <h3>Speicherung und Löschung</h3><p>Daten werden grundsätzlich so lange verarbeitet, wie sie für die genannten Zwecke erforderlich sind. Konkrete Fristen für Protokolle und Sicherungskopien sind noch zu überprüfen. Du kannst dein Konto im Profil löschen oder eine Löschung per E-Mail beantragen. Öffentlich geteilte Inhalte können von Dritten kopiert worden sein.</p>
-      <h3>Deine Rechte</h3><p>Je nach anwendbarem Recht kannst du Auskunft, Berichtigung, Löschung, Einschränkung, Datenherausgabe oder Widerspruch verlangen und eine erteilte Einwilligung widerrufen. Du kannst dich auch an die zuständige Datenschutzaufsicht wenden, in der Schweiz an den EDÖB. Kontaktiere uns für Datenschutzanfragen per E-Mail.</p>
+    <h2>Information & legal</h2>
+    <details id="legalPrivacy"><summary>Privacy notice</summary>
+      <p class="muted">Draft 1.0 – to be reviewed before public release</p>
+      <h3>Data controller</h3><p>Sylvan Bürki, Switzerland. Contact: <a href="mailto:sylvan.buerki@gmail.com">sylvan.buerki@gmail.com</a>.</p>
+      <h3>Data we process</h3><p>When you register, we process your email address, username, authentication data and confirmations of age and rules. When you use the service, we process profile information, images, glaze combinations, comments, likes and favourites. Technical connection data such as IP addresses may be collected by the services involved.</p>
+      <h3>Public content</h3><p>Usernames, optional profile information, profile pictures, published combinations, photos and comments are publicly accessible. Likes may be linked to user identifiers. Email addresses and personal favourites are not intended for public display. Do not publish confidential information.</p>
+      <h3>Purposes and legal bases</h3><p>We process data to provide accounts and the community, maintain security and respond to requests. Where the GDPR applies, performance of a contract, legitimate interests and legal obligations may be relevant legal bases; voluntary consent is used only where required.</p>
+      <h3>Technical service providers</h3><p>GitHub Pages hosts the website. Supabase provides authentication, database and image storage. The Supabase library is loaded through jsDelivr. Technical connection data may be transmitted to these services. Server locations, international transfers and safeguards will be documented before public release.</p>
+      <h3>Local storage</h3><p>The app uses local browser storage for authentication and a service worker for technical app files and the offline notice page. Glaze Studio contains no advertising trackers installed by us and is free and ad-free.</p>
+      <h3>Retention and deletion</h3><p>Data is generally processed for as long as necessary for the stated purposes. Specific retention periods for logs and backups still need to be reviewed. You can delete your account in your profile or request deletion by email. Publicly shared content may have been copied by third parties.</p>
+      <h3>Your rights</h3><p>Depending on applicable law, you may request access, correction, deletion, restriction, data portability or object to processing, and withdraw consent. You may also contact the relevant data protection authority, in Switzerland the FDPIC. Contact us by email for privacy requests.</p>
     </details>
-    <details id="legalTerms"><summary>Nutzungsbedingungen</summary>
-      <p class="muted">Version 1.0</p><p>Glaze Studio ist eine kostenlose, werbefreie Community von Sylvan Bürki für Personen ab 18 Jahren.</p>
-      <p>Du bist für dein Konto und deine veröffentlichten Inhalte verantwortlich. Teile nur Inhalte, an denen du die erforderlichen Rechte besitzt. Deine Rechte bleiben bei dir. Du gestattest Glaze Studio, deine Inhalte für die Darstellung und den technischen Betrieb der Community zu speichern und öffentlich anzuzeigen, solange sie veröffentlicht sind.</p>
-      <p>Glasurrezepte sind Erfahrungsberichte und keine Garantie für Brennergebnisse oder Lebensmittelechtheit. Beachte Herstellerangaben und prüfe die Eignung selbst. Eine ununterbrochene Verfügbarkeit wird nicht zugesichert. Zwingende gesetzliche Ansprüche bleiben unberührt.</p>
-      <p>Verstösse gegen die Community-Regeln können zur Entfernung von Inhalten oder Einschränkung des Kontos führen. Kontakt und Einwände sind per E-Mail möglich. Wesentliche Änderungen der Bedingungen werden mitgeteilt.</p>
+    <details id="legalTerms"><summary>Terms of use</summary>
+      <p class="muted">Version 1.0</p><p>Glaze Studio is a free, ad-free community operated by Sylvan Bürki for people aged 18 or older.</p>
+      <p>You are responsible for your account and published content. Only share content for which you hold the necessary rights. You retain your rights. You allow Glaze Studio to store and publicly display your content for the presentation and technical operation of the community for as long as it remains published.</p>
+      <p>Glaze recipes reflect individual results and do not guarantee firing outcomes or food safety. Follow manufacturer instructions and verify suitability yourself. Uninterrupted availability is not guaranteed. Mandatory statutory rights remain unaffected.</p>
+      <p>Violations of the community guidelines may result in content removal or account restrictions. You may contact us or raise objections by email. Material changes to the terms will be communicated.</p>
     </details>
-    <details id="legalCommunity"><summary>Community-Regeln</summary>
-      <p class="muted">Version 1.0</p><ul><li>Behandle andere respektvoll. Keine Belästigung, Drohungen oder Diskriminierung.</li><li>Teile eigene oder rechtmässig verwendete Fotos und Inhalte.</li><li>Veröffentliche keine privaten Daten anderer Personen.</li><li>Keine rechtswidrigen Inhalte, Spam, Betrug oder irreführende Werbung.</li><li>Beschreibe Glasuren und Brennergebnisse möglichst korrekt; kennzeichne Unsicherheiten.</li><li>Melde problematische Inhalte vorerst per E-Mail an den Betreiber.</li></ul>
+    <details id="legalCommunity"><summary>Community guidelines</summary>
+      <p class="muted">Version 1.0</p><ul><li>Treat others respectfully. No harassment, threats or discrimination.</li><li>Share your own photos and content or those you are legally permitted to use.</li><li>Do not publish other people's private information.</li><li>No unlawful content, spam, fraud or misleading advertising.</li><li>Describe glazes and firing results as accurately as possible; indicate uncertainties.</li><li>Report problematic content to the operator by email for now.</li></ul>
     </details>
-    <details><summary>Kontakt und Benutzerkonto löschen</summary><p>Für Fragen, Meldungen oder die Löschung deines Kontos schreibe an <a href="mailto:sylvan.buerki@gmail.com">sylvan.buerki@gmail.com</a>. Sende niemals dein Passwort. Angemeldete Mitglieder können die Kontolöschung auch im Profil starten. Sicherungskopien und technische Protokolle können vorübergehend bestehen bleiben.</p></details>
-    <p class="muted">Mit Liebe zur Keramik entwickelt in der Schweiz.</p>
+    <details><summary>Contact and account deletion</summary><p>For questions, reports or account deletion, email <a href="mailto:sylvan.buerki@gmail.com">sylvan.buerki@gmail.com</a>. Never send your password. Signed-in members can also start account deletion in their profile. Backups and technical logs may remain temporarily.</p></details>
+    <p class="muted">Made with a love of pottery in Switzerland.</p>
   </div>
 
 </section>
@@ -1499,8 +1493,8 @@ nav button[data-page="add"] .icon {
 <section id="editProfile" class="narrow" hidden>
 
   <div class="page-heading">
-    <div class="eyebrow">Dein Töpferprofil</div>
-    <h2>Profil bearbeiten</h2>
+    <div class="eyebrow">Your potter profile</div>
+    <h2>Edit profile</h2>
   </div>
 
   <form id="profileForm" class="card">
@@ -1510,53 +1504,51 @@ nav button[data-page="add"] .icon {
       <div id="avatarPreview"
         class="profile-center"></div>
 
-      <label>Neues Profilbild
+      <label>New profile picture
         <input id="avatarFile" type="file"
           accept="image/jpeg,image/png,image/webp">
       </label>
 
       <p class="muted">
-        Maximal 2 MB. JPG, PNG oder WebP.
+        Up to 2 MB. JPG, PNG or WebP.
       </p>
 
       <button type="button" id="removeAvatar"
         class="danger">
-        Profilbild entfernen
+        Remove profile picture
       </button>
 
-      <label>Benutzername
+      <label>Username
         <input name="username"
           required maxlength="100">
       </label>
 
-      <label>Über mich
+      <label>About me
         <textarea name="bio"
           maxlength="1000"></textarea>
       </label>
 
-      <label>Wohnort (freiwillig)
+      <label>Location (optional)
         <input name="location" maxlength="100">
       </label>
 
-      <label>Instagram (freiwillig)
+      <label>Instagram (optional)
         <input name="instagram"
           maxlength="31"
-          placeholder="@benutzername">
+          placeholder="@username">
       </label>
 
       <p class="muted">
-        Diese Profilangaben sind öffentlich.
-        Bitte keine privaten Adressen,
-        Telefonnummern oder E-Mail-Adressen eintragen.
+        This profile information is public. Do not enter private addresses, phone numbers or email addresses.
       </p>
 
       <div class="actions">
 
-        <button>Profil speichern</button>
+        <button>Save profile</button>
 
         <button type="button" id="cancelProfile"
           class="secondary">
-          Abbrechen
+          Cancel
         </button>
 
       </div>
@@ -1573,21 +1565,21 @@ nav button[data-page="add"] .icon {
 
 <!-- NAVIGATION -->
 
-<nav aria-label="Hauptnavigation">
+<nav aria-label="Main navigation">
 
   <button data-page="gallery" class="active">
     <span data-icon="home"></span>
-    Entdecken
+    Discover
   </button>
 
   <button data-page="glazes">
     <span data-icon="layers"></span>
-    Glasuren
+    Glazes
   </button>
 
   <button data-page="add">
     <span data-icon="plus"></span>
-    Neu
+    New
   </button>
 
   <button data-page="community">
@@ -1597,12 +1589,12 @@ nav button[data-page="add"] .icon {
 
   <button data-page="favorites">
     <span data-icon="bookmark"></span>
-    Favoriten
+    Favourites
   </button>
 
   <button data-page="profile">
     <span data-icon="user"></span>
-    Profil
+    Profile
   </button>
 
 </nav>
@@ -1615,6 +1607,15 @@ nav button[data-page="add"] .icon {
    SUPABASE
 ========================================= */
 
+// Capture recovery intent before Supabase consumes the URL fragment.
+const recoveryUrl = new URL(location.href);
+const recoveryHash = new URLSearchParams(recoveryUrl.hash.slice(1));
+const recoveryIntent = recoveryUrl.searchParams.get('reset') === '1' || recoveryHash.get('type') === 'recovery';
+const recoveryError = recoveryHash.has('error') || recoveryUrl.searchParams.has('error');
+let recoveryActive = recoveryIntent;
+let recoveryVerified = false;
+let recoveryUserId = null;
+let recoveryWorking = false;
 const db = window.supabase.createClient(
   'https://fgmvaabvreanhessomkc.supabase.co',
   'sb_publishable_qk7llPaddRku0OMxms1xog_n-Xt69oD'
@@ -1801,9 +1802,9 @@ function setProtectedPhoto(img,path) {
   async function load(){
     try {
       const {data,error}=await db.storage.from(bucket).createSignedUrl(path,120);
-      if(error || !data?.signedUrl) throw error || Error('Foto nicht verfügbar');
+      if(error || !data?.signedUrl) throw error || Error('Photo unavailable');
       img.src=data.signedUrl;
-    } catch(e) { img.alt='Foto nicht verfügbar'; }
+    } catch(e) { img.alt='Photo unavailable'; }
   }
   img.addEventListener('error',()=>{if(!retried){retried=true;load();}});
   load();
@@ -1875,7 +1876,7 @@ async function removeFiles(
   const unique = [...new Set(paths)];
 
   if (unique.some(p => !p.startsWith(prefix))) {
-    throw Error('Unerwarteter Dateipfad.');
+    throw Error('Unexpected file path.');
   }
 
   if (!unique.length) return;
@@ -1891,7 +1892,7 @@ function requireLogin() {
   page('profile');
 
   msg('authMessage',
-    'Bitte melde dich zuerst an.');
+    'Please sign in first.');
 
   return false;
 }
@@ -1902,6 +1903,7 @@ function requireLogin() {
 
 function page(id) {
 
+  if (recoveryActive) return;
   if (busy && id !== currentPage) return;
 
   currentPage = id;
@@ -1972,7 +1974,7 @@ $('newCombination').onclick = () => {
   if (busy) return;
 
   if (editingId &&
-      !confirm('Bearbeitung verwerfen?')) return;
+      !confirm('Discard editing?')) return;
 
   resetEditor();
   page('add');
@@ -2015,7 +2017,7 @@ async function loadGlazes() {
   const old = $('brand').value;
 
   $('brand').replaceChildren(
-    new Option('Alle Hersteller','')
+    new Option('All brands','')
   );
 
   [...new Set(glazes.map(g => g.brand))]
@@ -2027,11 +2029,11 @@ async function loadGlazes() {
     $('brand').selectedIndex = 0;
   }
 
-  fill($('filter'),glazes,'Alle Glasuren');
+  fill($('filter'),glazes,'All glazes');
 
   document.querySelectorAll('.layer select')
     .forEach(s =>
-      fill(s,glazes,'Glasur auswählen')
+      fill(s,glazes,'Select glaze')
     );
 
   renderGlazes();
@@ -2068,7 +2070,7 @@ function renderGlazes() {
     }
 
     c.append(button(
-      'Kombinationen entdecken',
+      'Discover combinations',
       'secondary full',
       () => {
 
@@ -2088,11 +2090,11 @@ function renderGlazes() {
 
   if (!rows.length) {
     $('glazeGrid').append(
-      emptyState('Keine passenden Glasuren gefunden.')
+      emptyState('No matching glazes found.')
     );
   }
 
-  msg('count',rows.length+' Glasuren');
+  msg('count',rows.length+' glazes');
 }
 
 $('search').oninput = renderGlazes;
@@ -2118,7 +2120,7 @@ $('glazeForm').onsubmit = async e => {
     }
 
     if (!d.brand || !d.name) {
-      throw Error('Hersteller und Name fehlen.');
+      throw Error('Brand and name are required.');
     }
 
     if (glazes.some(g =>
@@ -2127,7 +2129,7 @@ $('glazeForm').onsubmit = async e => {
         d[k].toLowerCase()
       )
     )) {
-      throw Error('Diese Glasur existiert bereits.');
+      throw Error('This glaze already exists.');
     }
 
     check(await db.from('glazes').insert(d));
@@ -2136,7 +2138,7 @@ $('glazeForm').onsubmit = async e => {
 
     await loadGlazes();
 
-    msg('glazeMessage','Glasur gespeichert.');
+    msg('glazeMessage','Glaze saved.');
 
   } catch(e) {
 
@@ -2172,7 +2174,7 @@ function profileFor(id) {
 
   return profiles.get(id) || {
     id,
-    username:'Community-Mitglied',
+    username:'Community member',
     bio:'',
     location:'',
     instagram:'',
@@ -2199,7 +2201,7 @@ function avatar(p,size='') {
 
   const img = node('img',null,cls);
 
-  img.alt = 'Profilbild von '+p.username;
+  img.alt = 'Profile picture of '+p.username;
   img.loading = 'lazy';
 
   img.src = publicUrl(avatarBucket,p.avatar_path);
@@ -2275,7 +2277,7 @@ function renderCommunity() {
   $('peopleGrid').replaceChildren();
 
   msg('communityStatus',
-    rows.length+' Töpferprofile');
+    rows.length+' potter profiles');
 
   rows.forEach(p => {
 
@@ -2300,7 +2302,7 @@ function renderCommunity() {
     }
 
     c.append(button(
-      'Profil entdecken',
+      'Explore profile',
       'secondary full',
       () => openPublicProfile(p.id)
     ));
@@ -2311,7 +2313,7 @@ function renderCommunity() {
   if (!rows.length) {
 
     $('peopleGrid').append(
-      emptyState('Keine passenden Profile gefunden.')
+      emptyState('No matching profiles found.')
     );
   }
 }
@@ -2350,7 +2352,7 @@ async function renderPublicProfile() {
   card.append(profileContent(p));
 
   const total = node(
-    'p','Kombinationen werden geladen …',
+    'p','Loading combinations …',
     'muted profile-center'
   );
 
@@ -2359,7 +2361,7 @@ async function renderPublicProfile() {
   if (user && id === user.id) {
 
     card.append(button(
-      'Profil bearbeiten',
+      'Edit profile',
       'secondary full',
       openProfileEditor
     ));
@@ -2380,13 +2382,13 @@ async function renderPublicProfile() {
         .order('id')
     ),
 
-    'Noch keine Kombinationen veröffentlicht.'
+    'No combinations published yet.'
   );
 
   if (rows && publicUserId === id) {
 
     total.textContent =
-      rows.length+' Glasurkombinationen';
+      rows.length+' glaze combinations';
   }
 }
 
@@ -2417,7 +2419,7 @@ function renderMyProfile() {
   const p = myProfile || {
     id:user.id,
     username:
-      user.user_metadata?.username || 'Töpfer'
+      user.user_metadata?.username || 'Potter'
   };
 
   $('myProfileCard').replaceChildren(
@@ -2457,7 +2459,7 @@ function renderAvatarPreview() {
 
   const p = myProfile || {
     id:user?.id,
-    username:'Töpfer'
+    username:'Potter'
   };
 
   $('avatarPreview').replaceChildren();
@@ -2468,7 +2470,7 @@ function renderAvatarPreview() {
 
     const img = node('img',null,'avatar large');
 
-    img.alt = 'Profilbild-Vorschau';
+    img.alt = 'Profile picture preview';
     img.src = avatarPreviewUrl;
 
     $('avatarPreview').append(img);
@@ -2492,7 +2494,7 @@ function openProfileEditor() {
   if (!myProfile) {
 
     msg('globalMessage',
-      'Profil noch nicht geladen.',true);
+      'Profile not loaded yet.',true);
 
     return;
   }
@@ -2530,7 +2532,7 @@ $('avatarFile').onchange = () => {
     $('avatarFile').value = '';
 
     msg('profileMessage',
-      'Ungültiges Bild oder grösser als 2 MB.',
+      'Invalid image or larger than 2 MB.',
       true);
 
   } else {
@@ -2556,7 +2558,7 @@ $('cancelProfile').onclick = () => {
 
   if (busy) return;
 
-  if (!confirm('Änderungen verwerfen?')) return;
+  if (!confirm('Discard changes?')) return;
 
   clearAvatarPreview();
 
@@ -2592,24 +2594,24 @@ $('profileForm').onsubmit = async e => {
     }
 
     if (!d.username) {
-      throw Error('Benutzername fehlt.');
+      throw Error('Username is required.');
     }
 
     if (d.instagram &&
         !instagramName(d.instagram)) {
 
-      throw Error('Ungültiger Instagram-Name.');
+      throw Error('Invalid Instagram username.');
     }
 
     d.instagram = instagramName(d.instagram);
 
     if (file && !validImage(file,2)) {
-      throw Error('Ungültiges Profilbild.');
+      throw Error('Invalid profile picture.');
     }
 
     setBusy(true);
 
-    msg('profileMessage','Speichern …');
+    msg('profileMessage','Saving …');
 
     if (file) {
 
@@ -2628,7 +2630,7 @@ $('profileForm').onsubmit = async e => {
     }
 
     if (v !== authVersion) {
-      throw Error('Anmeldung hat sich geändert.');
+      throw Error('Your sign-in session has changed.');
     }
 
     updateAttempted = true;
@@ -2661,7 +2663,7 @@ $('profileForm').onsubmit = async e => {
       } catch {
 
         warning =
-          ' Altes Profilbild konnte nicht entfernt werden.';
+          ' The old profile picture could not be removed.';
       }
     }
 
@@ -2682,7 +2684,7 @@ $('profileForm').onsubmit = async e => {
     page('profile');
 
     msg('globalMessage',
-      'Profil gespeichert!'+warning,!!warning);
+      'Profile saved!'+warning,!!warning);
 
   } catch(e) {
 
@@ -2699,7 +2701,7 @@ $('profileForm').onsubmit = async e => {
     msg('profileMessage',
       e.message+
       (updateAttempted
-        ? ' Bitte gespeichertes Profil überprüfen.'
+        ? ' Please check your saved profile.'
         : ''),
       true);
 
@@ -2721,8 +2723,8 @@ function updateFavoriteButton(b) {
   b.classList.toggle('saved',saved);
 
   b.title = saved
-    ? 'Aus Favoriten entfernen'
-    : 'Als Favorit speichern';
+    ? 'Remove from favourites'
+    : 'Save to favourites';
 
   b.setAttribute('aria-label',b.title);
   b.setAttribute('aria-pressed',String(saved));
@@ -2777,7 +2779,7 @@ async function loadFavoriteIds() {
     if (v === authVersion) {
 
       msg('globalMessage',
-        'Favoritenfehler: '+e.message,true);
+        'Favourites error: '+e.message,true);
     }
   }
 }
@@ -2823,8 +2825,8 @@ async function toggleFavorite(id) {
     else favoriteIds.add(id);
 
     msg('globalMessage',saved
-      ? 'Aus deiner Sammlung entfernt.'
-      : 'In deiner Sammlung gespeichert.');
+      ? 'Removed from your collection.'
+      : 'Saved to your collection.');
 
     if (currentPage === 'favorites') {
       await loadFavoriteGallery();
@@ -2909,7 +2911,7 @@ function updateSocialUI(id) {
       b.replaceChildren(
         icon('comment'),
         node('span',
-          s ? s.comments+' Kommentare' : 'Kommentare')
+          s ? s.comments+' comments' : 'Comments')
       );
     });
 }
@@ -2961,7 +2963,7 @@ async function toggleLike(id) {
     if (v === authVersion) {
 
       msg('globalMessage',
-        'Like-Fehler: '+e.message,true);
+        'Like error: '+e.message,true);
 
       try {
         await loadSocial([id]);
@@ -2986,7 +2988,7 @@ async function toggleLike(id) {
 function formatDate(value) {
 
   return new Date(value).toLocaleString(
-    'de-CH',{
+    'en-GB',{
       day:'2-digit',
       month:'2-digit',
       year:'numeric',
@@ -3007,7 +3009,7 @@ async function loadComments(id,panel) {
   panel.dataset.request = String(seq);
 
   panel.replaceChildren(
-    node('p','Kommentare werden geladen …','muted')
+    node('p','Loading comments …','muted')
   );
 
   try {
@@ -3038,13 +3040,13 @@ async function loadComments(id,panel) {
         panel.dataset.request !== String(seq)) return;
 
     panel.replaceChildren(
-      node('h3','Kommentare')
+      node('h3','Comments')
     );
 
     if (!rows.length) {
 
       panel.append(node('p',
-        'Noch keine Kommentare. Schreibe den ersten!',
+        'No comments yet. Be the first to comment!',
         'muted'
       ));
     }
@@ -3060,7 +3062,7 @@ async function loadComments(id,panel) {
     } else {
 
       panel.append(button(
-        'Anmelden, um zu kommentieren',
+        'Sign in to comment',
         'secondary full',
         () => requireLogin()
       ));
@@ -3074,7 +3076,7 @@ async function loadComments(id,panel) {
 
     panel.replaceChildren(
       node('p',e.message,'error'),
-      button('Erneut laden','secondary',
+      button('Reload','secondary',
         () => loadComments(id,panel))
     );
   }
@@ -3091,7 +3093,7 @@ async function refreshComments(id,panel) {
   } catch {
 
     msg('globalMessage',
-      'Kommentaranzahl konnte nicht aktualisiert werden.',
+      'Could not update comment count.',
       true);
   }
 }
@@ -3102,15 +3104,15 @@ function makeCommentForm(id,panel) {
   const input = node('textarea');
 
   input.placeholder =
-    'Schreibe einen freundlichen Kommentar …';
+    'Write a friendly comment …';
 
   input.maxLength = 1000;
   input.required = true;
 
-  input.setAttribute('aria-label','Kommentar');
+  input.setAttribute('aria-label','Comment');
 
   const submit = node(
-    'button','Kommentar veröffentlichen','full'
+    'button','Post comment','full'
   );
 
   const status = node('p',null,'muted');
@@ -3128,7 +3130,7 @@ function makeCommentForm(id,panel) {
     if (!content || content.length > 1000) {
 
       status.textContent =
-        'Bitte 1 bis 1000 Zeichen eingeben.';
+        'Please enter 1 to 1000 characters.';
 
       return;
     }
@@ -3139,7 +3141,7 @@ function makeCommentForm(id,panel) {
     submit.disabled = true;
     input.disabled = true;
 
-    status.textContent = 'Wird veröffentlicht …';
+    status.textContent = 'Publishing …';
 
     try {
 
@@ -3187,7 +3189,7 @@ function makeComment(c,id,panel) {
     head,
     node('div',
       formatDate(c.created_at)+
-      (c.updated_at ? ' · Bearbeitet' : ''),
+      (c.updated_at ? ' · Edited' : ''),
       'comment-date'
     ),
     node('p',c.content,'comment-text')
@@ -3200,19 +3202,19 @@ function makeComment(c,id,panel) {
     );
 
     const edit = button(
-      'Bearbeiten','secondary',
+      'Edit','secondary',
       () => editComment(c,id,panel,box)
     );
 
     const del = button(
-      'Löschen','danger',
+      'Delete','danger',
 
       async () => {
 
         if (!user || user.id !== c.user_id) return;
 
         if (!confirm(
-          'Diesen Kommentar endgültig löschen?'
+          'Permanently delete this comment?'
         )) return;
 
         const uid = user.id;
@@ -3263,10 +3265,10 @@ function editComment(c,id,panel,box) {
   input.maxLength = 1000;
   input.required = true;
 
-  const save = node('button','Speichern');
+  const save = node('button','Save');
 
   const cancel = button(
-    'Abbrechen','secondary',
+    'Cancel','secondary',
     () => box.replaceWith(
       makeComment(c,id,panel)
     )
@@ -3289,7 +3291,7 @@ function editComment(c,id,panel,box) {
     if (!content || content.length > 1000) {
 
       status.textContent =
-        'Bitte 1 bis 1000 Zeichen eingeben.';
+        'Please enter 1 to 1000 characters.';
 
       return;
     }
@@ -3360,7 +3362,7 @@ function makeSocialBar(id) {
 
   const commentsButton = iconButton(
     'comment',
-    s ? s.comments+' Kommentare' : 'Kommentare',
+    s ? s.comments+' comments' : 'Comments',
     'social-button comments-button',
 
     async () => {
@@ -3424,7 +3426,7 @@ function makeCombinationCard(c) {
 
       photoWrap.append(node('div',
         photos.childElementCount+
-        ' Fotos · Wischen',
+        ' photos · Swipe',
         'photo-count'
       ));
     }
@@ -3502,7 +3504,7 @@ function makeCombinationCard(c) {
   const recipe = node('div',null,'recipe');
 
   recipe.append(node(
-    'div','Glasurrezept','recipe-title'
+    'div','Glaze recipe','recipe-title'
   ));
 
   for (const l of [...(c.combination_layers || [])]
@@ -3519,7 +3521,7 @@ function makeCombinationCard(c) {
         g
           ? g.brand+' – '+g.name+
             (g.code ? ' ('+g.code+')' : '')
-          : 'Unbekannte Glasur'
+          : 'Unknown glaze'
       )
     );
 
@@ -3533,13 +3535,13 @@ function makeCombinationCard(c) {
     const details = node('details');
 
     details.append(node(
-      'summary','Brenndetails und Notizen'
+      'summary','Firing details and notes'
     ));
 
     if (c.firing_schedule) {
 
       details.append(node('p',
-        'Brennprogramm: '+c.firing_schedule,
+        'Firing schedule: '+c.firing_schedule,
         'detail-text'
       ));
     }
@@ -3559,19 +3561,19 @@ function makeCombinationCard(c) {
   if (user && c.user_id === user.id) {
 
     body.append(node(
-      'p','Deine Kombination','muted'
+      'p','Your combination','muted'
     ));
 
     const actions = node('div',null,'actions');
 
     const edit = iconButton(
-      'edit','Bearbeiten',
+      'edit','Edit',
       'secondary owner-action',
       () => editCombination(c.id)
     );
 
     const del = button(
-      'Löschen',
+      'Delete',
       'danger owner-action',
       () => deleteCombination(c.id)
     );
@@ -3606,7 +3608,7 @@ async function loadGallery() {
 
   $('moreGallery').hidden = true;
 
-  msg('galleryStatus','Laden …');
+  msg('galleryStatus','Loading …');
 
   try {
 
@@ -3629,7 +3631,7 @@ async function loadGallery() {
     } catch(e) {
 
       msg('globalMessage',
-        'Likes konnten nicht vollständig geladen werden: '+
+        'Could not load all likes: '+
         e.message,true);
     }
 
@@ -3650,7 +3652,7 @@ async function loadGallery() {
       msg('galleryStatus',e.message,true);
 
       $('galleryGrid').replaceChildren(
-        button('Galerie erneut laden',
+        button('Reload gallery',
           'secondary',loadGallery)
       );
     }
@@ -3730,12 +3732,12 @@ function renderGallery() {
     $('galleryGrid').append(makeCombinationCard(c))
   );
 
-  msg('galleryStatus',rows.length+' Beiträge');
+  msg('galleryStatus',rows.length+' posts');
 
   if (!rows.length) {
 
     $('galleryGrid').append(
-      emptyState('Keine passenden Kombinationen gefunden.')
+      emptyState('No matching combinations found.')
     );
   }
 
@@ -3781,7 +3783,7 @@ async function renderCards(
 
   $(gridId).replaceChildren();
 
-  msg(statusId,'Laden …');
+  msg(statusId,'Loading …');
 
   try {
 
@@ -3804,7 +3806,7 @@ async function renderCards(
     if (requests[key] !== seq ||
         v !== authVersion) return null;
 
-    msg(statusId,rows.length+' Kombinationen');
+    msg(statusId,rows.length+' combinations');
 
     rows.forEach(c =>
       $(gridId).append(makeCombinationCard(c))
@@ -3818,7 +3820,7 @@ async function renderCards(
     if (socialError) {
 
       $(gridId).prepend(button(
-        'Likes erneut laden',
+        'Reload likes',
         'secondary',
         async () => {
 
@@ -3860,7 +3862,7 @@ async function loadFavoriteGallery() {
     $('favoritesGrid').replaceChildren();
 
     msg('favoritesStatus',user
-      ? 'Favoriten werden geladen …'
+      ? 'Loading favourites …'
       : '');
 
     return;
@@ -3891,7 +3893,7 @@ async function loadFavoriteGallery() {
       );
     },
 
-    'Deine Sammlung ist noch leer.'
+    'Your collection is empty.'
   );
 }
 
@@ -3921,7 +3923,7 @@ async function loadOwnCombinations() {
         .order('id')
     ),
 
-    'Teile deine erste Glasurkombination!'
+    'Share your first glaze combination!'
   );
 
   if (rows && v === authVersion) {
@@ -3959,9 +3961,9 @@ function addLayer(glazeId='',coats=1) {
 
   s.required = true;
 
-  s.setAttribute('aria-label','Glasur');
+  s.setAttribute('aria-label','Glaze');
 
-  fill(s,glazes,'Glasur auswählen');
+  fill(s,glazes,'Select glaze');
 
   s.value = glazeId;
 
@@ -3969,7 +3971,7 @@ function addLayer(glazeId='',coats=1) {
     s.selectedIndex = 0;
   }
 
-  const label = node('label','Anzahl Schichten');
+  const label = node('label','Number of coats');
   const n = node('input');
 
   n.type = 'number';
@@ -3984,7 +3986,7 @@ function addLayer(glazeId='',coats=1) {
 
   actions.append(
 
-    button('↑ Nach oben','secondary',() => {
+    button('↑ Move up','secondary',() => {
 
       const prev = row.previousElementSibling;
 
@@ -3993,7 +3995,7 @@ function addLayer(glazeId='',coats=1) {
       }
     }),
 
-    button('↓ Nach unten','secondary',() => {
+    button('↓ Move down','secondary',() => {
 
       const next = row.nextElementSibling;
 
@@ -4002,7 +4004,7 @@ function addLayer(glazeId='',coats=1) {
       }
     }),
 
-    button('Entfernen','danger',() => {
+    button('Remove','danger',() => {
 
       if ($('layers').children.length > 1) {
         row.remove();
@@ -4027,7 +4029,7 @@ function updatePhotoCount() {
     keptPhotos.length+$('files').files.length;
 
   msg('photoCount',
-    total+' von maximal 5 Fotos',
+    total+' of up to 5 photos',
     total > 5);
 }
 
@@ -4050,13 +4052,13 @@ function renderExistingPhotos() {
 
     const img = node('img');
 
-    img.alt = 'Bestehendes Foto';
+    img.alt = 'Existing photo';
     setProtectedPhoto(img,path);
 
     if (!keep) img.style.opacity = '.35';
 
     const b = button(
-      keep ? 'Entfernen' : 'Behalten',
+      keep ? 'Remove' : 'Keep',
       keep ? 'danger' : 'secondary',
 
       () => {
@@ -4097,10 +4099,10 @@ function resetEditor() {
   addLayer();
 
   $('editorTitle').textContent =
-    'Kombination teilen';
+    'Share combination';
 
   $('saveCombo').textContent =
-    'Kombination veröffentlichen';
+    'Publish combination';
 
   $('cancelEdit').hidden = true;
 
@@ -4113,7 +4115,7 @@ $('cancelEdit').onclick = () => {
 
   if (busy) return;
 
-  if (!confirm('Änderungen verwerfen?')) return;
+  if (!confirm('Discard changes?')) return;
 
   resetEditor();
 
@@ -4129,7 +4131,7 @@ async function editCombination(id) {
   if (!user || busy) return;
 
   if (editingId &&
-      !confirm('Bearbeitung verwerfen?')) return;
+      !confirm('Discard editing?')) return;
 
   const uid = user.id;
   const v = authVersion;
@@ -4178,10 +4180,10 @@ async function editCombination(id) {
     keptPhotos = [...originalPhotos];
 
     $('editorTitle').textContent =
-      'Kombination bearbeiten';
+      'Edit combination';
 
     $('saveCombo').textContent =
-      'Änderungen speichern';
+      'Save changes';
 
     $('cancelEdit').hidden = false;
 
@@ -4244,7 +4246,7 @@ $('comboForm').onsubmit = async e => {
         )) {
 
       throw Error(
-        'Bitte Titel und gültige Glasurschichten angeben.'
+        'Please enter a title and valid glaze layers.'
       );
     }
 
@@ -4252,20 +4254,20 @@ $('comboForm').onsubmit = async e => {
         files.some(f => !validImage(f,5))) {
 
       throw Error(
-        'Maximal fünf JPG-, PNG- oder WebP-Fotos '+
-        'mit je 5 MB.'
+        'Up to five JPG, PNG or WebP photos '+
+        'of 5 MB each.'
       );
     }
 
     setBusy(true);
 
-    msg('comboMessage','Speichern …');
+    msg('comboMessage','Saving …');
 
     for (const file of files) {
 
       if (v !== authVersion) {
 
-        throw Error('Anmeldung hat sich geändert.');
+        throw Error('Your sign-in session has changed.');
       }
 
       const path = uid+'/'+id+'/' +
@@ -4284,7 +4286,7 @@ $('comboForm').onsubmit = async e => {
 
     if (v !== authVersion) {
 
-      throw Error('Anmeldung hat sich geändert.');
+      throw Error('Your sign-in session has changed.');
     }
 
     saveAttempted = true;
@@ -4320,7 +4322,7 @@ $('comboForm').onsubmit = async e => {
     } catch {
 
       warning =
-        ' Alte Bilddateien konnten nicht entfernt werden.';
+        ' Old image files could not be removed.';
     }
 
     if (v !== authVersion) return;
@@ -4341,8 +4343,8 @@ $('comboForm').onsubmit = async e => {
 
     msg('globalMessage',
       (isEdit
-        ? 'Änderungen gespeichert!'
-        : 'Deine Kombination wurde veröffentlicht!')+
+        ? 'Changes saved!'
+        : 'Your combination has been published!')+
       warning,
       !!warning);
 
@@ -4360,13 +4362,13 @@ $('comboForm').onsubmit = async e => {
       } catch {
 
         warning =
-          ' Neue Bilddateien konnten nicht entfernt werden.';
+          ' New image files could not be removed.';
       }
 
     } else if (saveAttempted) {
 
       warning =
-        ' Bitte prüfen, ob die Kombination gespeichert wurde.';
+        ' Please check whether the combination was saved.';
     }
 
     msg('comboMessage',
@@ -4403,10 +4405,10 @@ async function deleteCombination(id) {
     if (v !== authVersion) return;
 
     if (!confirm(
-      'Möchtest du "'+c.title+
-      '" endgültig löschen?\n\n'+
-      'Auch alle zugehörigen Likes und Kommentare '+
-      'werden gelöscht.'
+      'Do you want to permanently delete "'+c.title+
+      '"?\n\n'+
+      'All associated likes and comments '+
+      'will also be deleted.'
     )) return;
 
     check(await db.rpc(
@@ -4427,7 +4429,7 @@ async function deleteCombination(id) {
     } catch {
 
       warning =
-        ' Einige Bilddateien müssen noch entfernt werden.';
+        ' Some image files still need to be removed.';
     }
 
     if (v !== authVersion) return;
@@ -4442,7 +4444,7 @@ async function deleteCombination(id) {
     await refreshViews();
 
     msg('globalMessage',
-      'Kombination gelöscht.'+warning,
+      'Combination deleted.'+warning,
       !!warning);
 
   } catch(e) {
@@ -4461,15 +4463,15 @@ async function deleteCombination(id) {
 
 async function auth(action) {
 
-  if (busy) return;
+  if (busy || recoveryActive) return;
 
   const buttons = [
-    $('login'),$('register'),$('logout')
+    $('login'),$('register'),$('logout'),$('forgotPassword')
   ];
 
   buttons.forEach(b => b.disabled = true);
 
-  msg('authMessage','Bitte warten …');
+  msg('authMessage','Please wait …');
 
   try {
 
@@ -4479,7 +4481,7 @@ async function auth(action) {
 
       $('password').value = '';
 
-      msg('authMessage','Abgemeldet.');
+      msg('authMessage','Signed out.');
 
       return;
     }
@@ -4493,21 +4495,21 @@ async function auth(action) {
         !password) {
 
       throw Error(
-        'Bitte gültige E-Mail und Passwort eingeben.'
+        'Please enter a valid email address and password.'
       );
     }
 
     if (action === 'register') {
       if (!$('ageConfirmed').checked || !$('termsAccepted').checked || !$('privacyRead').checked) {
-        throw Error('Bitte bestätige dein Mindestalter, die Regeln und die Kenntnisnahme der Datenschutzerklärung.');
+        throw Error('Please confirm your age, acceptance of the rules and acknowledgement of the privacy notice.');
       }
 
 
       if (!username || password.length < 12) {
 
         throw Error(
-          'Benutzername und mindestens '+
-          '12 Zeichen Passwort erforderlich.'
+          'A username and a password of at least '+
+          '12 characters are required.'
         );
       }
 
@@ -4523,8 +4525,8 @@ async function auth(action) {
       }));
 
       msg('authMessage',data.session
-        ? 'Konto erstellt.'
-        : 'Bitte bestätige deine E-Mail-Adresse.');
+        ? 'Account created.'
+        : 'Please confirm your email address.');
 
     } else {
 
@@ -4532,7 +4534,7 @@ async function auth(action) {
         email,password
       }));
 
-      msg('authMessage','Angemeldet.');
+      msg('authMessage','Signed in.');
     }
 
     $('password').value = '';
@@ -4636,7 +4638,7 @@ async function sessionChanged(session) {
         id:user.id,
 
         username:
-          user.user_metadata?.username || 'Töpfer'
+          user.user_metadata?.username || 'Potter'
 
       },{
 
@@ -4653,7 +4655,7 @@ async function sessionChanged(session) {
       if (v === authVersion) {
 
         msg('authMessage',
-          'Profilfehler: '+e.message,true);
+          'Profile error: '+e.message,true);
       }
     }
 
@@ -4671,7 +4673,7 @@ async function sessionChanged(session) {
   } catch(e) {
 
     msg('globalMessage',
-      'Community-Fehler: '+e.message,true);
+      'Community error: '+e.message,true);
   }
 
   if (v !== authVersion) return;
@@ -4683,38 +4685,112 @@ async function sessionChanged(session) {
    APP STARTEN
 ========================================= */
 
-async function start() {
-
-  resetEditor();
-
-  try {
-
-    await loadGlazes();
-
-  } catch(e) {
-
-    msg('globalMessage',
-      'Glasuren konnten nicht geladen werden: '+
-      e.message,true);
+// Password recovery: only a PASSWORD_RECOVERY event authorises the reset UI.
+const resetDialog = document.createElement('dialog');
+resetDialog.style.cssText = 'width:min(92vw,480px);border:1px solid #e2e3da;border-radius:18px;padding:22px;color:#354638';
+resetDialog.innerHTML = `<h2>Reset your password</h2>
+<p id="resetHelp">Checking your recovery link …</p>
+<form id="resetForm" hidden>
+<label>New password<input id="resetPassword" type="password" autocomplete="new-password" minlength="12" required></label>
+<label>Confirm new password<input id="resetConfirm" type="password" autocomplete="new-password" minlength="12" required></label>
+<button id="resetSave" class="full">Save new password</button>
+</form><p id="resetStatus" role="status" aria-live="polite"></p>
+<button type="button" id="resetCancel" class="secondary full">Back to sign in</button>`;
+document.body.append(resetDialog);
+function cleanRecoveryUrl() {
+  const url = new URL(location.href);
+  for (const key of ['reset','code','error','error_code','error_description','type','token_hash']) url.searchParams.delete(key);
+  url.hash = '';
+  history.replaceState(history.state,'',url.pathname+url.search);
+}
+function showRecovery(valid, session) {
+  recoveryActive = true;
+  recoveryVerified = valid && !!session?.user;
+  recoveryUserId = recoveryVerified ? session.user.id : null;
+  $('resetForm').hidden = !recoveryVerified;
+  $('resetHelp').textContent = recoveryVerified ? 'Choose a new password with at least 12 characters.' : 'This recovery link is invalid or expired. Return to sign in and request a new link.';
+  if (!resetDialog.open) resetDialog.showModal();
+}
+async function leaveRecovery(message) {
+  // Do not leave a recovery session signed in, even on cancellation.
+  const result = await db.auth.signOut({scope:'local'});
+  if (result.error) throw result.error;
+  recoveryVerified = false; recoveryUserId = null; recoveryActive = false;
+  $('resetPassword').value = ''; $('resetConfirm').value = '';
+  cleanRecoveryUrl(); resetDialog.close();
+  await sessionChanged(null); page('profile'); msg('authMessage',message);
+}
+$('resetCancel').onclick = async () => {
+  if (recoveryWorking) return;
+  recoveryWorking = true; $('resetCancel').disabled = true; $('resetSave').disabled = true;
+  try { await leaveRecovery('Request a new recovery link if needed.'); }
+  catch(e) { $('resetStatus').textContent = 'Could not sign out. Please try again.'; }
+  finally { recoveryWorking = false; $('resetCancel').disabled = false; $('resetSave').disabled = false; }
+};
+resetDialog.addEventListener('cancel',e=>e.preventDefault());
+$('resetForm').onsubmit = async e => {
+  e.preventDefault();
+  if (!recoveryVerified || recoveryWorking) return;
+  const password = $('resetPassword').value;
+  if (password.length < 12 || password !== $('resetConfirm').value) {
+    $('resetStatus').textContent = 'Use at least 12 characters and make sure both passwords match.'; return;
   }
-
+  recoveryWorking = true; $('resetSave').disabled = true; $('resetCancel').disabled = true;
+  try {
+    const {session} = check(await db.auth.getSession());
+    if (!session || session.user.id !== recoveryUserId) throw Error('Your recovery session has expired. Request a new link.');
+    check(await db.auth.updateUser({password}));
+    $('resetForm').hidden = true; recoveryVerified = false;
+    $('resetHelp').textContent = 'Your password has been updated.';
+    $('resetPassword').value = ''; $('resetConfirm').value = '';
+    await leaveRecovery('Password updated. Sign in with your new password.');
+  } catch(e) { $('resetStatus').textContent = e.message; }
+  finally { recoveryWorking = false; $('resetSave').disabled = false; $('resetCancel').disabled = false; }
+};
+$('forgotPassword').onclick = async () => {
+  if (busy || recoveryActive) return;
+  const email = $('email').value.trim();
+  if (!email || !$('email').validity.valid) { msg('authMessage','Enter your email address first.',true); $('email').focus(); return; }
+  const buttons = ['login','register','forgotPassword'].map($);
+  buttons.forEach(b=>b.disabled=true);
+  try {
+    check(await db.auth.resetPasswordForEmail(email,{redirectTo:URL_APP+'?reset=1'}));
+    msg('authMessage','If an account exists for this email address, a password reset link will be sent. Check your inbox and spam folder.');
+  } catch(e) { msg('authMessage','Could not send the request. Please wait and try again.',true); }
+  finally { buttons.forEach(b=>b.disabled=false); }
+};
+async function start() {
+  resetEditor();
+  if (recoveryIntent) {
+    resetDialog.showModal();
+    if (recoveryError) showRecovery(false,null);
+  }
+  let glazesReady;
+  const ready = new Promise(resolve=>{glazesReady=resolve;});
+  // Subscribe before any network requests, so the recovery event is not missed.
   db.auth.onAuthStateChange((event,session) => {
-
-    setTimeout(() => {
-
-      sessionChanged(session).catch(e => {
-
-        msg('globalMessage',
-          'Sitzungsfehler: '+e.message,true);
-      });
-
-    },0);
-
-    if (event === 'SIGNED_IN' && location.hash) {
-
-      page('profile');
+    if (event === 'PASSWORD_RECOVERY') {
+      showRecovery(true,session);
+      return;
     }
+    if (recoveryActive) {
+      if (event === 'INITIAL_SESSION' && !recoveryVerified) {
+        // Allow the recovery event queued by the auth client to arrive first.
+        setTimeout(()=>{if(recoveryActive && !recoveryVerified && !recoveryWorking) showRecovery(false,null);},500);
+      }
+      if (event === 'SIGNED_OUT' && recoveryVerified && !recoveryWorking) showRecovery(false,null);
+      return;
+    }
+    setTimeout(async () => {
+      await ready;
+      if (recoveryActive) return;
+      sessionChanged(session).catch(e => msg('globalMessage','Session error: '+e.message,true));
+    },0);
+    if (event === 'SIGNED_IN' && location.hash) page('profile');
   });
+  try { await loadGlazes(); }
+  catch(e) { msg('globalMessage','Could not load glazes: '+e.message,true); }
+  finally { glazesReady(); }
 }
 
 start();
@@ -4814,10 +4890,10 @@ start();
 
   panel.append(
     node('div', 'DEINE GLASUREN', 'eyebrow'),
-    node('h3', 'Glasurkombination finden'),
+    node('h3', 'Find glaze combinations'),
     node('p',
-      'Wähle bis zu drei Glasuren. ' +
-      'Die Reihenfolge spielt keine Rolle.',
+      'Choose up to three glazes. ' +
+      'The order does not matter.',
       'muted'
     )
   );
@@ -4839,7 +4915,7 @@ start();
 
     const label = node(
       'label',
-      'Glasur ' + (i + 1) +
+      'Glaze ' + (i + 1) +
       (i > 0 ? ' (optional)' : '')
     );
 
@@ -4848,11 +4924,11 @@ start();
     const search = node('input');
 
     search.type = 'search';
-    search.placeholder = 'Glasur suchen …';
+    search.placeholder = 'Search glaze …';
 
     search.setAttribute(
       'aria-label',
-      'Glasur ' + (i + 1) + ' suchen'
+      'Glaze ' + (i + 1) + ' search'
     );
 
     const select = node('select');
@@ -4860,7 +4936,7 @@ start();
     select.id = 'comboFilter' + i;
 
     select.add(
-      new Option('Keine Glasur ausgewählt', '')
+      new Option('No glaze selected', '')
     );
 
     searches.push(search);
@@ -4899,8 +4975,8 @@ start();
   exactLabel.append(
     exact,
     node('span',
-      'Nur Kombinationen mit exakt ' +
-      'diesen Glasuren anzeigen'
+      'Only show combinations with exactly ' +
+      'these glazes'
     )
   );
 
@@ -4911,11 +4987,11 @@ start();
   );
 
   const status = node(
-    'span', 'Keine Glasur ausgewählt', 'muted'
+    'span', 'No glaze selected', 'muted'
   );
 
   const reset = button(
-    'Filter zurücksetzen',
+    'Reset filters',
     'secondary',
 
     () => {
@@ -4953,7 +5029,7 @@ start();
       );
 
       select.replaceChildren(
-        new Option('Keine Glasur ausgewählt', '')
+        new Option('No glaze selected', '')
       );
 
       glazes.forEach(g => {
@@ -4987,8 +5063,8 @@ start();
     const count = selections.filter(Boolean).length;
 
     status.textContent = count
-      ? count + ' von 3 Glasuren ausgewählt'
-      : 'Keine Glasur ausgewählt';
+      ? count + ' of 3 glazes selected'
+      : 'No glaze selected';
 
     exact.disabled = count === 0;
   }
@@ -5133,7 +5209,7 @@ start();
   refreshOptions();
 
   console.log(
-    'Glaze Studio 8.1 – Kombinationsfilter aktiv'
+    'Glaze Studio 8.1 – combination filter active'
   );
 
 })();
@@ -5167,7 +5243,7 @@ start();
   const card = document.createElement('div');
   card.className = 'pwa-card';
   card.id = 'pwaInstallCard';
-  card.innerHTML = `<div class="pwa-header"><img class="pwa-logo" src="./icon-192.png" alt="Glaze Studio"><div><div class="eyebrow">DEIN MOBILES TÖPFERATELIER</div><h3>Glaze Studio als App</h3></div></div><p>Deine Glasurideen immer griffbereit. Installiere Glaze Studio kostenlos auf deinem Smartphone.</p><button type="button" class="pwa-install">App installieren</button><div class="pwa-instructions" hidden></div><p class="pwa-note" role="status">Kein App Store erforderlich.</p><button type="button" class="pwa-close">Später installieren</button>`;
+  card.innerHTML = `<div class="pwa-header"><img class="pwa-logo" src="./icon-192.png" alt="Glaze Studio"><div><div class="eyebrow">YOUR MOBILE POTTERY STUDIO</div><h3>Glaze Studio as an app</h3></div></div><p>Keep glaze ideas at your fingertips. Install Glaze Studio on your phone for free.</p><button type="button" class="pwa-install">Install app</button><div class="pwa-instructions" hidden></div><p class="pwa-note" role="status">No app store required.</p><button type="button" class="pwa-close">Install later</button>`;
   const installButton = card.querySelector('.pwa-install');
   const instructions = card.querySelector('.pwa-instructions');
   const status = card.querySelector('.pwa-note');
@@ -5178,19 +5254,19 @@ start();
   function showInstructions() {
     instructions.replaceChildren();
     const title = document.createElement('strong');
-    title.textContent = ios ? 'Installation auf iPhone oder iPad' : 'Glaze Studio installieren';
+    title.textContent = ios ? 'Install on iPhone or iPad' : 'Install Glaze Studio';
     const list = document.createElement('ol');
-    const steps = ios ? ['Öffne Glaze Studio in Safari.', 'Tippe auf das Teilen-Symbol.', 'Wähle „Zum Home-Bildschirm“.', 'Falls angezeigt, aktiviere „Als Web-App öffnen“.', 'Tippe auf „Hinzufügen“.'] : ['Öffne Glaze Studio in Chrome oder einem kompatiblen Browser.', 'Öffne das Browser-Menü.', 'Wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“.', 'Bestätige die Installation.'];
+    const steps = ios ? ['Open Glaze Studio in Safari.', 'Tap the Share icon.', 'Choose Add to Home Screen.', 'If shown, enable Open as Web App.', 'Tap Add.'] : ['Open Glaze Studio in Chrome or a compatible browser.', 'Open the browser menu.', 'Choose Install app or Add to Home screen.', 'Confirm installation.'];
     for (const step of steps) { const li = document.createElement('li'); li.textContent = step; list.append(li); }
     instructions.append(title,list); instructions.hidden = false;
-    status.textContent = 'Die Menübezeichnungen können je nach Gerät variieren.';
+    status.textContent = 'Menu labels may vary by device.';
   }
   window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); deferredPrompt = event; });
   installButton.onclick = async () => {
     if (installed()) { card.hidden = true; return; }
     if (!deferredPrompt) { showInstructions(); return; }
     const event = deferredPrompt; deferredPrompt = null; installButton.disabled = true;
-    try { await event.prompt(); const result = await event.userChoice; status.textContent = result.outcome === 'accepted' ? 'Installation bestätigt.' : 'Du kannst die App auch später installieren.'; }
+    try { await event.prompt(); const result = await event.userChoice; status.textContent = result.outcome === 'accepted' ? 'Installation confirmed.' : 'You can install the app later.'; }
     catch (error) { showInstructions(); }
     finally { installButton.disabled = false; }
   };
@@ -5198,15 +5274,15 @@ start();
   if (standalone.addEventListener) standalone.addEventListener('change', () => { if (installed()) card.hidden = true; });
   async function register() {
     if (!('serviceWorker' in navigator)) return;
-    try { const registration = await navigator.serviceWorker.register('./sw.js', {scope:'./', updateViaCache:'none'}); console.log('Glaze Studio PWA registriert', registration.scope); }
-    catch (error) { console.error('Service Worker Fehler:', error); }
+    try { const registration = await navigator.serviceWorker.register('./sw.js', {scope:'./', updateViaCache:'none'}); console.log('Glaze Studio PWA registered', registration.scope); }
+    catch (error) { console.error('Service worker error:', error); }
   }
   if (document.readyState === 'complete') register(); else window.addEventListener('load', register, {once:true});
-  function connection() { if (!navigator.onLine) msg('globalMessage','Du bist offline. Zum Laden und Speichern von Community-Inhalten benötigst du Internet.',true); }
+  function connection() { if (!navigator.onLine) msg('globalMessage','You are offline. Internet access is required to load and save community content.',true); }
   window.addEventListener('offline',connection);
-  window.addEventListener('online',() => msg('globalMessage','Du bist wieder online. Bei Bedarf die App neu laden.'));
+  window.addEventListener('online',() => msg('globalMessage','You are back online. Reload the app if needed.'));
   connection();
-  document.getElementById('profile').append(node('div','Glaze Studio · Version 10.4 · PWA','pwa-version'));
+  document.getElementById('profile').append(node('div','Glaze Studio · Version 10.5 · PWA','pwa-version'));
 })();
 </script>
 <!-- ENDE GLAZE STUDIO 9.0 -->
@@ -5223,24 +5299,24 @@ document.querySelectorAll('[data-legal]').forEach(link => {
 <script>
 (function(){
  const panel=node('div',null,'card narrow'); panel.hidden=true;
- const launch=button('Administratorbereich','secondary full',()=>{panel.hidden=false; load();}); launch.hidden=true;
+ const launch=button('Admin area','secondary full',()=>{panel.hidden=false; load();}); launch.hidden=true;
  const list=node('div'); const status=node('p');
- panel.append(node('h2','Community-Moderation'),button('Aktualisieren','secondary',load),button('Schliessen','secondary',()=>{panel.hidden=true;list.replaceChildren();}),status,list);
+ panel.append(node('h2','Community moderation'),button('Refresh','secondary',load),button('Close','secondary',()=>{panel.hidden=true;list.replaceChildren();}),status,list);
  $('profile').append(launch,panel);
- const reasons={spam:'Spam / Werbung',abuse:'Unangemessene Inhalte',copyright:'Urheberrecht',privacy:'Privatsphäre',other:'Sonstiges'};
+ const reasons={spam:'Spam / advertising',abuse:'Inappropriate content',copyright:'Copyright',privacy:'Privacy',other:'Other'};
  function report(kind,id){
  if(!requireLogin())return;
  const uid=user.id; const d=node('dialog'); d.style.cssText='width:min(92vw,480px);border:1px solid #e2e3da;border-radius:18px;padding:22px;color:#354638';
- const s=node('select'); s.setAttribute('aria-label','Meldungsgrund'); Object.entries(reasons).forEach(([k,v])=>s.add(new Option(v,k)));
- const t=node('textarea');t.maxLength=1000;t.placeholder='Weitere Informationen (freiwillig)';t.setAttribute('aria-label','Weitere Informationen');
- const m=node('p'); const send=button('Meldung absenden','',async()=>{if(user?.id!==uid){d.close();return;}send.disabled=true;try{check(await db.rpc('gs_report',{p_kind:kind,p_target:id,p_reason:s.value,p_note:t.value}));d.close();msg('globalMessage','Meldung übermittelt. Vielen Dank.');}catch(e){m.textContent=e.message;send.disabled=false;}});
- d.append(node('h3','Inhalt melden'),s,t,m,send,button('Abbrechen','secondary',()=>d.close()));document.body.append(d);d.addEventListener('close',()=>d.remove());d.showModal();
+ const s=node('select'); s.setAttribute('aria-label','Reason for report'); Object.entries(reasons).forEach(([k,v])=>s.add(new Option(v,k)));
+ const t=node('textarea');t.maxLength=1000;t.placeholder='Additional information (optional)';t.setAttribute('aria-label','Additional information');
+ const m=node('p'); const send=button('Submit report','',async()=>{if(user?.id!==uid){d.close();return;}send.disabled=true;try{check(await db.rpc('gs_report',{p_kind:kind,p_target:id,p_reason:s.value,p_note:t.value}));d.close();msg('globalMessage','Report submitted. Thank you.');}catch(e){m.textContent=e.message;send.disabled=false;}});
+ d.append(node('h3','Report content'),s,t,m,send,button('Cancel','secondary',()=>d.close()));document.body.append(d);d.addEventListener('close',()=>d.remove());d.showModal();
  }
- const oldCard=makeCombinationCard;makeCombinationCard=function(c){const card=oldCard(c);card.querySelector('.combo-body').append(button('Beitrag melden','link',()=>report('combination',c.id)));return card;};
- const oldComment=makeComment;makeComment=function(c,id,p){const box=oldComment(c,id,p);box.append(button('Kommentar melden','link',()=>report('comment',c.id)));return box;};
+ const oldCard=makeCombinationCard;makeCombinationCard=function(c){const card=oldCard(c);card.querySelector('.combo-body').append(button('Report post','link',()=>report('combination',c.id)));return card;};
+ const oldComment=makeComment;makeComment=function(c,id,p){const box=oldComment(c,id,p);box.append(button('Report comment','link',()=>report('comment',c.id)));return box;};
  let generation=0;
  async function admin(){const g=++generation;launch.hidden=true;panel.hidden=true;list.replaceChildren();status.textContent='';if(!user)return;const uid=user.id;try{const yes=check(await db.rpc('gs_is_admin'));if(g===generation&&user?.id===uid)launch.hidden=!yes;}catch(e){console.error(e);}}
- async function load(){const g=generation;list.replaceChildren();status.textContent='Lade Meldungen …';try{const rows=check(await db.rpc('gs_list_reports'));if(g!==generation||panel.hidden)return;status.textContent=rows.length+' Meldungen (max. 200)';for(const r of rows){const c=node('div',null,'card');c.append(node('h3',r.kind==='comment'?'Kommentar':'Glasurkombination'),node('p',reasons[r.reason]||r.reason),node('p',r.note),node('p',r.content||'Inhalt nicht mehr vorhanden','detail-text'),node('p',formatDate(r.created_at)+' · '+({open:'Offen',dismissed:'Abgewiesen',removed:'Ausgeblendet'}[r.status]),'muted'));if(r.status==='open'){for(const remove of [false,true])c.append(button(remove?'Inhalt ausblenden':'Meldung abweisen',remove?'danger':'secondary',async()=>{if(!confirm(remove?'Inhalt wirklich aus der Community ausblenden?':'Meldung abweisen?'))return;try{check(await db.rpc('gs_resolve',{p_id:r.id,p_remove:remove}));await load();await refreshViews();}catch(e){status.textContent=e.message;}}));}list.append(c);}}catch(e){if(g===generation)status.textContent=e.message;}}
+ async function load(){const g=generation;list.replaceChildren();status.textContent='Loading reports …';try{const rows=check(await db.rpc('gs_list_reports'));if(g!==generation||panel.hidden)return;status.textContent=rows.length+' reports (max. 200)';for(const r of rows){const c=node('div',null,'card');c.append(node('h3',r.kind==='comment'?'Comment':'Glaze combination'),node('p',reasons[r.reason]||r.reason),node('p',r.note),node('p',r.content||'Content no longer available','detail-text'),node('p',formatDate(r.created_at)+' · '+({open:'Open',dismissed:'Dismissed',removed:'Hidden'}[r.status]),'muted'));if(r.status==='open'){for(const remove of [false,true])c.append(button(remove?'Hide content':'Dismiss report',remove?'danger':'secondary',async()=>{if(!confirm(remove?'Hide this content from the community?':'Dismiss report?'))return;try{check(await db.rpc('gs_resolve',{p_id:r.id,p_remove:remove}));await load();await refreshViews();}catch(e){status.textContent=e.message;}}));}list.append(c);}}catch(e){if(g===generation)status.textContent=e.message;}}
  db.auth.onAuthStateChange(()=>{launch.hidden=true;panel.hidden=true;list.replaceChildren();generation++;setTimeout(admin,0);});
  setTimeout(admin,0);
 })();
@@ -5248,43 +5324,43 @@ document.querySelectorAll('[data-legal]').forEach(link => {
 </script>
 <script>
 (function(){
- const launch=button('Benutzerkonto endgültig löschen','danger full',openDelete);
+ const launch=button('Permanently delete account','danger full',openDelete);
  $('userProfile').append(launch);
  function openDelete(){
   if(!user||busy)return;
   const uid=user.id,email=user.email;
   const d=node('dialog');d.style.cssText='width:min(92vw,480px);border:1px solid #e2e3da;border-radius:18px;padding:22px;color:#354638';
-  const pw=node('input');pw.type='password';pw.autocomplete='current-password';pw.placeholder='Aktuelles Passwort';pw.setAttribute('aria-label','Aktuelles Passwort');
-  const word=node('input');word.placeholder='LÖSCHEN';word.setAttribute('aria-label','Zur Bestätigung LÖSCHEN eingeben');
+  const pw=node('input');pw.type='password';pw.autocomplete='current-password';pw.placeholder='Current password';pw.setAttribute('aria-label','Current password');
+  const word=node('input');word.placeholder='DELETE';word.setAttribute('aria-label','Type DELETE to confirm');
   const status=node('p');status.setAttribute('role','status');
-  const cancel=button('Abbrechen','secondary',()=>d.close());
-  const go=button('Konto unwiderruflich löschen','danger',async()=>{
-   if(word.value.trim()!=='LÖSCHEN'||!pw.value||user?.id!==uid||busy)return;
-   if(!confirm('Konto und eigene Inhalte wirklich endgültig löschen?'))return;
+  const cancel=button('Cancel','secondary',()=>d.close());
+  const go=button('Permanently delete account','danger',async()=>{
+   if(word.value.trim()!=='DELETE'||!pw.value||user?.id!==uid||busy)return;
+   if(!confirm('Permanently delete your account and content?'))return;
    go.disabled=true;cancel.disabled=true;pw.disabled=true;word.disabled=true;setBusy(true);
    try{
-    status.textContent='Passwort wird überprüft …';
+    status.textContent='Verifying password …';
     const data=check(await db.auth.signInWithPassword({email,password:pw.value}));pw.value='';
-    if(data.user?.id!==uid)throw Error('Falsches Konto.');
+    if(data.user?.id!==uid)throw Error('Wrong account.');
     for(let i=0;i<1000;i++){
      const files=check(await db.rpc('gs_account_files'));
      if(!files.length)break;
-     status.textContent='Hochgeladene Dateien werden gelöscht …';
+     status.textContent='Deleting uploaded files …';
      for(const b of [bucket,avatarBucket]){
       const paths=files.filter(f=>f.bucket===b).map(f=>f.path);
       if(paths.length)await removeFiles(b,paths,uid);
      }
-     if(i===999)throw Error('Bitte Löschung erneut starten.');
+     if(i===999)throw Error('Please restart account deletion.');
     }
-    status.textContent='Benutzerkonto wird gelöscht …';
+    status.textContent='Deleting account …';
     check(await db.rpc('gs_delete_account'));
     try{await db.auth.signOut({scope:'local'});}catch(e){console.error(e);}
-    d.close();setBusy(false);await sessionChanged(null);page('profile');msg('authMessage','Dein Konto wurde gelöscht.');
-   }catch(e){status.textContent='Löschung nicht abgeschlossen: '+e.message+' Bereits entfernte Dateien bleiben gelöscht. Du kannst es erneut versuchen oder den Betreiber kontaktieren.';}
+    d.close();setBusy(false);await sessionChanged(null);page('profile');msg('authMessage','Your account has been deleted.');
+   }catch(e){status.textContent='Deletion incomplete: '+e.message+' Files already removed remain deleted. You can try again or contact the operator.';}
    finally{pw.value='';setBusy(false);go.disabled=true;cancel.disabled=false;pw.disabled=false;word.disabled=false;}
   });
-  go.disabled=true;const update=()=>{go.disabled=word.value.trim()!=='LÖSCHEN'||!pw.value;};pw.oninput=word.oninput=update;
-  d.append(node('h2','Konto endgültig löschen'),node('p','Dein Profil, deine Kombinationen, Fotos, Kommentare, Likes und Favoriten werden entfernt. Kommentare anderer Mitglieder unter deinen gelöschten Beiträgen entfallen ebenfalls. Die Glasurbibliothek bleibt erhalten.'),node('p','Dieser Vorgang kann nicht rückgängig gemacht werden. Bei einem Fehler können bereits gelöschte Dateien nicht wiederhergestellt werden.'),pw,word,status,go,cancel);
+  go.disabled=true;const update=()=>{go.disabled=word.value.trim()!=='DELETE'||!pw.value;};pw.oninput=word.oninput=update;
+  d.append(node('h2','Permanently delete account'),node('p','Your profile, combinations, photos, comments, likes and favourites will be removed. Comments by other members on your deleted posts will also be removed. The glaze library will remain.'),node('p','This action cannot be undone. If an error occurs, files already deleted cannot be restored.'),pw,word,status,go,cancel);
   d.addEventListener('cancel',e=>{if(busy)e.preventDefault();});d.addEventListener('close',()=>{pw.value='';d.remove();});document.body.append(d);d.showModal();
  }
 })();
