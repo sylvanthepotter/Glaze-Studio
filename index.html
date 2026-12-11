@@ -440,6 +440,7 @@ main {
 }
 
 .photos img {
+  background: var(--sand);
   width: 100%;
   aspect-ratio: 4/4.3;
   object-fit: cover;
@@ -1653,7 +1654,7 @@ let profileRequest = 0;
 let sessionInitialized = false;
 
 let galleryRows = [];
-let galleryLimit = 24;
+let galleryLimit = 12;
 let galleryLoading = false;
 
 const requests = {};
@@ -1795,19 +1796,94 @@ function emptyState(text) {
   return e;
 }
 
-// Short-lived URLs for the private glaze photo bucket.
-function setProtectedPhoto(img,path) {
-  img.loading='eager';
-  let retried=false;
-  async function load(){
+// Private photos: request URLs only near the viewport; batch by session.
+const photoPending = new Map();
+let photoTimer = null;
+function signedPhoto(path) {
+  const version = authVersion;
+  return new Promise((resolve,reject) => {
+    const key = version + ':' + path;
+    if (!photoPending.has(key)) photoPending.set(key,{path,version,waiters:[]});
+    photoPending.get(key).waiters.push({resolve,reject});
+    if (photoTimer === null) photoTimer = setTimeout(flushPhotos,20);
+  });
+}
+async function flushPhotos() {
+  photoTimer = null;
+  const batch = [...photoPending.values()];
+  photoPending.clear();
+  const version = authVersion;
+  const fail = (entry,error) => entry.waiters.forEach(w=>w.reject(error));
+  const active = batch.filter(e=>{
+    if(e.version===version) return true;
+    fail(e,Error('Session changed')); return false;
+  });
+  for(let i=0;i<active.length;i+=40) {
+    const entries=active.slice(i,i+40);
     try {
-      const {data,error}=await db.storage.from(bucket).createSignedUrl(path,120);
-      if(error || !data?.signedUrl) throw error || Error('Photo unavailable');
-      img.src=data.signedUrl;
+      if(version!==authVersion) throw Error('Session changed');
+      const {data,error}=await db.storage.from(bucket).createSignedUrls(entries.map(e=>e.path),120);
+      if(error || version!==authVersion) throw error || Error('Session changed');
+      const urls=new Map((data||[]).filter(x=>x.signedUrl && !x.error).map(x=>[x.path,x.signedUrl]));
+      for(const e of entries) {
+        const url=urls.get(e.path);
+        if(url) e.waiters.forEach(w=>w.resolve(url));
+        else fail(e,Error('Photo unavailable'));
+      }
+    } catch(error) { entries.forEach(e=>fail(e,error)); }
+  }
+}
+const photoObserver = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries=>{
+  for(const e of entries) if(e.isIntersecting) {
+    photoObserver.unobserve(e.target);
+    e.target._loadProtectedPhoto?.();
+  }
+},{rootMargin:'180px 0px',threshold:0.01}) : null;
+function setProtectedPhoto(img,path) {
+  const version=authVersion;
+  let retried=false;
+  img.loading='eager'; // Observer controls both signing and download.
+  img.decoding='async';
+  async function load(){
+    if(!img.isConnected || version!==authVersion) return;
+    try {
+      const url=await signedPhoto(path);
+      if(img.isConnected && version===authVersion) img.src=url;
     } catch(e) { img.alt='Photo unavailable'; }
   }
   img.addEventListener('error',()=>{if(!retried){retried=true;load();}});
-  load();
+  img._loadProtectedPhoto=load;
+  if(photoObserver) photoObserver.observe(img);
+  else requestAnimationFrame(load);
+}
+// Release observations when cards are removed by filtering or navigation.
+if(photoObserver) new MutationObserver(records=>{
+  for(const r of records) for(const n of r.removedNodes) if(n.nodeType===1 && !n.isConnected) {
+    if(n._loadProtectedPhoto) photoObserver.unobserve(n);
+    n.querySelectorAll('img').forEach(img=>{if(img._loadProtectedPhoto) photoObserver.unobserve(img);});
+  }
+}).observe(document.body,{childList:true,subtree:true});
+
+// Resize new uploads locally; retain the original if encoding is not smaller.
+async function compressGlazePhoto(file) {
+  const url=URL.createObjectURL(file);
+  try {
+    const img=new Image();
+    img.src=url;
+    await img.decode();
+    const scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+    canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+    const ctx=canvas.getContext('2d');
+    if(!ctx) return file;
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',0.85));
+    canvas.width=canvas.height=1;
+    if(blob && blob.type==='image/webp' && blob.size>0 && blob.size<file.size) return blob;
+    return file;
+  } catch(e) { return file; }
+  finally { URL.revokeObjectURL(url); }
 }
 
 function publicUrl(bucketName,path) {
@@ -2077,7 +2153,7 @@ function renderGlazes() {
         $('filter').value = g.id;
         $('gallerySearch').value = '';
 
-        galleryLimit = 24;
+        galleryLimit = 12;
 
         renderGallery();
 
@@ -3754,7 +3830,7 @@ for (const id of [
 
     () => {
 
-      galleryLimit = 24;
+      galleryLimit = 12;
 
       renderGallery();
     }
@@ -3763,7 +3839,7 @@ for (const id of [
 
 $('moreGallery').onclick = () => {
 
-  galleryLimit += 24;
+  galleryLimit += 12;
 
   renderGallery();
 };
@@ -4270,16 +4346,18 @@ $('comboForm').onsubmit = async e => {
         throw Error('Your sign-in session has changed.');
       }
 
+      const optimized = await compressGlazePhoto(file);
+      if (v !== authVersion) throw Error('Your sign-in session has changed.');
       const path = uid+'/'+id+'/' +
         crypto.randomUUID()+'.'+
-        imageExtension(file);
+        imageExtension(optimized);
 
       uploaded.push(path);
 
       check(await db.storage
         .from(bucket)
-        .upload(path,file,{
-          contentType:file.type,
+        .upload(path,optimized,{
+          contentType:optimized.type,
           upsert:false
         }));
     }
@@ -4333,7 +4411,7 @@ $('comboForm').onsubmit = async e => {
     $('gallerySearch').value = '';
     $('gallerySort').value = 'new';
 
-    galleryLimit = 24;
+    galleryLimit = 12;
 
     await refreshViews();
 
@@ -4585,7 +4663,7 @@ async function sessionChanged(session) {
   social.clear();
 
   galleryRows = [];
-  galleryLimit = 24;
+  galleryLimit = 12;
   galleryLoading = true;
 
   favoritesReady = false;
@@ -5084,7 +5162,7 @@ start();
 
   function applyFilters() {
 
-    galleryLimit = 24;
+    galleryLimit = 12;
 
     renderGallery();
   }
@@ -5282,7 +5360,7 @@ start();
   window.addEventListener('offline',connection);
   window.addEventListener('online',() => msg('globalMessage','You are back online. Reload the app if needed.'));
   connection();
-  document.getElementById('profile').append(node('div','Glaze Studio · Version 10.5 · PWA','pwa-version'));
+  document.getElementById('profile').append(node('div','Glaze Studio · Version 10.6 · PWA','pwa-version'));
 })();
 </script>
 <!-- ENDE GLAZE STUDIO 9.0 -->
