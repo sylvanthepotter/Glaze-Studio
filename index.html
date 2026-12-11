@@ -1471,7 +1471,7 @@ nav button[data-page="add"] .icon {
       <h3>Purposes and legal bases</h3><p>We process data to provide accounts and the community, maintain security and respond to requests. Where the GDPR applies, performance of a contract, legitimate interests and legal obligations may be relevant legal bases; voluntary consent is used only where required.</p>
       <h3>Technical service providers</h3><p>GitHub Pages hosts the website. Supabase provides authentication, database and image storage. The Supabase library is loaded through jsDelivr. Technical connection data may be transmitted to these services. Server locations, international transfers and safeguards will be documented before public release.</p>
       <h3>Local storage</h3><p>The app uses local browser storage for authentication and a service worker for technical app files and the offline notice page. Glaze Studio contains no advertising trackers installed by us and is free and ad-free.</p>
-      <h3>Retention and deletion</h3><p>Data is generally processed for as long as necessary for the stated purposes. Specific retention periods for logs and backups still need to be reviewed. You can delete your account in your profile or request deletion by email. Publicly shared content may have been copied by third parties.</p>
+      <h3>Visit statistics</h3><p>We count approximate browser-session visits using a session storage flag and daily aggregate counts in Supabase. Our counter stores no visitor identifiers or IP addresses, and only administrators can view the statistics. Technical providers may still process connection data. Daily aggregate counts are retained indefinitely for historical statistics.</p><h3>Retention and deletion</h3><p>Data is generally processed for as long as necessary for the stated purposes. Specific retention periods for logs and backups still need to be reviewed. You can delete your account in your profile or request deletion by email. Publicly shared content may have been copied by third parties.</p>
       <h3>Your rights</h3><p>Depending on applicable law, you may request access, correction, deletion, restriction, data portability or object to processing, and withdraw consent. You may also contact the relevant data protection authority, in Switzerland the FDPIC. Contact us by email for privacy requests.</p>
     </details>
     <details id="legalTerms"><summary>Terms of use</summary>
@@ -5360,7 +5360,7 @@ start();
   window.addEventListener('offline',connection);
   window.addEventListener('online',() => msg('globalMessage','You are back online. Reload the app if needed.'));
   connection();
-  document.getElementById('profile').append(node('div','Glaze Studio · Version 10.6 · PWA','pwa-version'));
+  document.getElementById('profile').append(node('div','Glaze Studio · Version 10.7 · PWA','pwa-version'));
 })();
 </script>
 <!-- ENDE GLAZE STUDIO 9.0 -->
@@ -5442,6 +5442,40 @@ document.querySelectorAll('[data-legal]').forEach(link => {
   d.addEventListener('cancel',e=>{if(busy)e.preventDefault();});d.addEventListener('close',()=>{pw.value='';d.remove();});document.body.append(d);d.showModal();
  }
 })();
+</script>
+<script>
+(function(){
+ const panel=node('div',null,'card narrow'); panel.hidden=true;
+ const launch=button('Admin statistics','secondary full',()=>{panel.hidden=false;load();}); launch.hidden=true;
+ const status=node('p');status.setAttribute('role','status');const content=node('div');
+ let generation=0, counting=false, counted=false;
+ panel.append(node('h2','Glaze Studio Analytics'),node('p','Estimated browser-session visits · UTC dates','muted'),button('Refresh','secondary',load),button('Close','secondary',()=>{panel.hidden=true;content.replaceChildren();}),status,content);
+ $('profile').append(launch,panel);
+ async function record(){
+  if(counting||counted)return;
+  try{if(sessionStorage.getItem('gs_visit_v107'))return;}catch(e){/* storage unavailable */}
+  counting=true;
+  try{const yes=check(await db.rpc('gs_record_visit'));if(yes){counted=true;try{sessionStorage.setItem('gs_visit_v107','1');}catch(e){}}}catch(e){console.warn('Visit counter unavailable',e);}finally{counting=false;}
+ }
+ async function sync(){
+  const g=++generation;launch.hidden=true;panel.hidden=true;content.replaceChildren();status.textContent='';
+  try{const s=check(await db.auth.getSession());if(g!==generation)return;
+   if(s.session){const yes=check(await db.rpc('gs_is_admin'));if(g!==generation)return;launch.hidden=!yes;if(yes)return;}
+   await record();
+  }catch(e){console.warn('Statistics unavailable',e);}
+ }
+ function chart(rows,key,label){
+  const wrap=node('div');wrap.append(node('h3',label));const max=Math.max(1,...rows.map(r=>Number(r[key])||0));
+  for(const r of rows){const line=node('div');line.style.cssText='display:grid;grid-template-columns:88px minmax(0,1fr) 48px;gap:8px;align-items:center;margin:5px 0;font-size:12px';const track=node('div');track.style.cssText='background:#eee8dd;border-radius:4px;height:12px';const bar=node('div');bar.style.cssText='background:#64785d;height:100%;border-radius:4px';bar.style.width=(100*(Number(r[key])||0)/max)+'%';track.append(bar);line.append(node('span',r.day),track,node('span',String(r[key])));wrap.append(line);}return wrap;
+ }
+ async function load(){const g=generation;content.replaceChildren();status.textContent='Loading statistics …';try{const data=check(await db.rpc('gs_admin_statistics'));if(g!==generation||panel.hidden)return;
+ const grid=node('div');grid.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0';
+ for(const [key,label] of Object.entries({today:'Visits today',week:'Last 7 days',month:'Last 30 days',total:'Total visits',members:'Registered members',combinations:'Published combinations',glazes:'Glazes',comments:'Visible comments',likes:'Likes on published posts'})){const tile=node('div');tile.style.cssText='background:#f7f5ef;border-radius:12px;padding:12px;overflow-wrap:anywhere';tile.append(node('p',label,'muted'),node('h2',Number(data[key]).toLocaleString('en')));grid.append(tile);}
+ content.append(grid,chart(data.daily.slice(-7),'visits','Visits – last 7 days'),chart(data.daily,'visits','Visits – last 30 days'),chart(data.daily,'members','New members – last 30 days'),node('p','New member counts reflect accounts still present. Visits are estimates, not unique people.','muted'));status.textContent='';
+ }catch(e){if(g===generation)status.textContent='Statistics unavailable: '+e.message;}}
+ db.auth.onAuthStateChange((event)=>{if(event==='TOKEN_REFRESHED')return;generation++;launch.hidden=true;panel.hidden=true;content.replaceChildren();setTimeout(sync,0);});
+})();
+
 </script>
 </body>
 </html>
