@@ -2113,6 +2113,7 @@ async function loadGlazes() {
     );
 
   renderGlazes();
+  document.dispatchEvent(new Event('gs:glazes-loaded'));
 }
 
 function renderGlazes() {
@@ -5240,15 +5241,8 @@ start();
     refreshOptions();
   }
 
-  // Neue Glasuren automatisch übernehmen.
-  const previousLoadGlazes = loadGlazes;
-
-  loadGlazes = async function () {
-
-    await previousLoadGlazes();
-
-    refreshOptions();
-  };
+  // Refresh after every successful catalogue load, including startup.
+  document.addEventListener('gs:glazes-loaded', refreshOptions);
 
   // Nach Veröffentlichung einer Kombination
   // die Glasurfilter zurücksetzen.
@@ -5360,7 +5354,7 @@ start();
   window.addEventListener('offline',connection);
   window.addEventListener('online',() => msg('globalMessage','You are back online. Reload the app if needed.'));
   connection();
-  document.getElementById('profile').append(node('div','Glaze Studio · Version 10.7 · PWA','pwa-version'));
+  document.getElementById('profile').append(node('div','Glaze Studio · Version 10.7.1 · PWA','pwa-version'));
 })();
 </script>
 <!-- ENDE GLAZE STUDIO 9.0 -->
