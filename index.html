@@ -5022,7 +5022,9 @@ start();
     selects.push(select);
 
     search.oninput = () => {
+      selections[i] = '';
       refreshOptions();
+      applyFilters();
     };
 
     select.onchange = () => {
@@ -5124,7 +5126,7 @@ start();
 
         if (
           id !== selected &&
-          !name.toLowerCase().includes(q)
+          !q.split(/\s+/).every(word => name.toLowerCase().includes(word))
         ) return;
 
         select.add(new Option(name, id));
@@ -5139,10 +5141,10 @@ start();
       }
     }
 
-    const count = selections.filter(Boolean).length;
+    const count = selections.filter((id,i) => id || searches[i].value.trim()).length;
 
     status.textContent = count
-      ? count + ' of 3 glazes selected'
+      ? count + ' of 3 glaze filters active'
       : 'No glaze selected';
 
     exact.disabled = count === 0;
@@ -5171,32 +5173,31 @@ start();
   // Neue Suchlogik.
   function matchesCombination(c) {
 
-    const wanted = selections.filter(Boolean);
-
+    const wanted = selections.map((id,i) => ({
+      id, q: searches[i].value.trim().toLowerCase()
+    })).filter(f => f.id || f.q);
     if (!wanted.length) return true;
 
-    // Jede Glasur nur einmal zählen.
-    // Anzahl und Reihenfolge der Schichten
-    // spielen für die Suche keine Rolle.
-    const available = new Set(
-      (c.combination_layers || [])
-        .map(l => String(l.glaze_id))
-    );
-
-    // Alle ausgewählten Glasuren müssen vorkommen.
-    const containsAll = wanted.every(
-      id => available.has(id)
-    );
-
-    if (!containsAll) return false;
-
-    // Im exakten Modus keine weiteren Glasuren.
-    if (exact.checked) {
-
-      return available.size === wanted.length;
+    const available = new Map();
+    for (const layer of c.combination_layers || []) {
+      const id = String(layer.glaze_id);
+      const g = layer.glazes || glazes.find(g => String(g.id) === id) || {};
+      available.set(id, [g.brand, g.name, g.code].join(' ').toLowerCase());
     }
-
-    return true;
+    if (exact.checked && available.size !== wanted.length) return false;
+    // Each active filter must match a distinct glaze, regardless of layer order.
+    function match(index, used) {
+      if (index === wanted.length) return true;
+      const f = wanted[index];
+      for (const [id, text] of available) {
+        if (used.has(id) || (f.id ? id !== f.id : !f.q.split(/\s+/).every(word => text.includes(word)))) continue;
+        used.add(id);
+        if (match(index + 1, used)) return true;
+        used.delete(id);
+      }
+      return false;
+    }
+    return match(0, new Set());
   }
 
   // Bestehende Galerie behalten und erweitern.
@@ -5354,7 +5355,7 @@ start();
   window.addEventListener('offline',connection);
   window.addEventListener('online',() => msg('globalMessage','You are back online. Reload the app if needed.'));
   connection();
-  document.getElementById('profile').append(node('div','Glaze Studio · Version 10.7.1 · PWA','pwa-version'));
+  document.getElementById('profile').append(node('div','Glaze Studio · Version 10.7.2 · PWA','pwa-version'));
 })();
 </script>
 <!-- ENDE GLAZE STUDIO 9.0 -->
